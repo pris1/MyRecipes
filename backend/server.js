@@ -1,3 +1,4 @@
+
 //importing the express module
 const express = require('express');
 const mongodb = require('mongodb');
@@ -26,6 +27,7 @@ app.get('/user', function (req, res) {
 });
 
 //app is listening on the port below
+
 app.listen(port, () =>
   console.log(`Server is start listening on port ${port}`)
 );
