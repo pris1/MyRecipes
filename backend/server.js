@@ -8,6 +8,10 @@ const uri = process.env.MONGODB_URI;
 const app = express();
 const port = 4000;
 
+
+//middleware/parser
+app.use(express.json());
+
 //___________database________________
 main()
   .then(() => console.log('Database is connected'))
