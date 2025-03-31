@@ -1,7 +1,5 @@
-
 //importing the express module
 const express = require('express');
-const mongodb = require('mongodb');
 const { default: mongoose } = require('mongoose');
 const uri = process.env.MONGODB_URI;
 
@@ -11,17 +9,17 @@ const port = 4000;
 
 
 //middleware/parser
-app.use(express.json());
+// app.use(express.json());
 
 //___________database________________
 main()
   .then(() => console.log('Database is connected'))
-  .catch((err) => console.log(err));
+  .catch((err) => console.log("Database connection failed", err));
 
 async function main() {
   await mongoose.connect(uri);
 }
-//testing
+//test Route GEt request
 app.get('/user', function (req, res) {
   res.send('halloP');
 });
