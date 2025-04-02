@@ -64,9 +64,23 @@ const recipeSchema = new mongoose.Schema(
       required: true,
     },
     recipeImage: {
-      type: String,
-      default: '.',
+      type: String, // Can be a URL or Base64 string
+      required: false, //image is optional
     }, // Optional field, can default to empty string if not provided
+    imageType: {
+      type: String,
+      enum: ['url', 'image_upload'],
+      required: function () {
+        //check if recipeImageexists (is not null or undefined)
+        if (this.recipeImage) {
+          //if recipeimage exists make imagetype required
+          return true;
+        } else {
+          //if recipeimage does not exist imagetype is not reuired
+          return false;
+        }
+      },
+    },
     sourceType: {
       type: String,
       enum: [
@@ -96,6 +110,12 @@ const recipeSchema = new mongoose.Schema(
 //________________recipe model____________
 const Recipe = mongoose.model('Recipe', recipeSchema);
 
+// Function to validate the recipe image URL
+const isValidUrl = (url) => {
+  const regex = /^(https?:\/\/)?([\w-]+)\.([a-z]{2,})/;
+  return regex.test(url);
+};
+
 //_____________post recipe________________________
 const createRecipe = async (req, res) => {
   try {
@@ -104,7 +124,8 @@ const createRecipe = async (req, res) => {
       recipeCategory,
       ingredients,
       steps,
-      recipeImage,
+      recipeImage, // URL of image
+      imageType, // url or image_upload
       sourceType,
       author,
       // author: const author = req.user._id this id will come from the token,
@@ -114,17 +135,18 @@ const createRecipe = async (req, res) => {
       recipeCategory,
       ingredients,
       steps,
-      recipeImage,
+      recipeImage: recipeImage || '', // Set to empty string if no image
+      imageType: recipeImage ? imageType : '', // Set type only if image exists
       sourceType,
       author,
       // author: const author = req.user._id this id will come from the token,
     });
     // Save the new recipe to the database
     await newRecipe.save();
-    res.send({ msg: 'Recipe is added', newRecipe });
+    res.status(201).json({ msg: 'Recipe is added', newRecipe });
   } catch (error) {
-    console.log(error);
-    res.send('Failed to add recipe');
+    console.error('Error creating recipe:', error);
+    res.status(500).json({ msg: 'Failed to add recipe', error });
   }
 };
 
