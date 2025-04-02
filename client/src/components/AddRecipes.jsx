@@ -1,14 +1,16 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 
-function AddREcipes() {
+function AddRecipes() {
   //Single State Object useState initializes the state [recipeInfo] with an object,
   const [recipeInfo, setRecipeInfo] = useState({
     recipeTitle: '',
     recipeCategory: '',
     ingredients: '',
     steps: '',
-    recipeImage: '',
+    recipeImage: '', //recipeImage: This field is used to store a URL if the user selects the "URL" option for the image type.
+    recipeImageFile: null, // For storing file input or This field is used to store the uploaded file if the user selects the "File Upload" option for the image type.
+    imageType: 'url', // Default to URL or imageType: This state decides whether to show the image as a URL input or a file input (it has two options: 'url' or 'image_upload').
     sourceType: '',
     author: '',
   });
@@ -16,32 +18,79 @@ function AddREcipes() {
   function handleChange(e) {
     //we need to extract the value but the name is necessary here to identify this input value out of many
     let { name, value } = e.target;
-    // Update the recipeInfo object in the state
-    //The name attribute helps you identify which field is being updated, and the value is the data entered or selected.
-    setRecipeInfo({ ...recipeInfo, [name]: value });
+
+    //Auto detect image type
+    if (name === 'recipeImage') {
+      const isUrl = value.startsWith('http'); //simple check fo urls
+      setRecipeInfo({
+        ...recipeInfo,
+        [name]: value,
+        imageType: isUrl ? 'url' : recipeInfo.imageType, //Auto set type
+      });
+    } else {
+      setRecipeInfo({ ...recipeInfo, [name]: value });
+
+      // Update the recipeInfo object in the state
+      //The name attribute helps you identify which field is being updated, and the value is the data entered or selected.
+      setRecipeInfo({ ...recipeInfo, [name]: value });
+    }
   }
+
+  function handleFileChange(e) {
+    //get the file object
+    const file = e.target.files[0];
+    //store the uploaded file and set the imageType to image to 'image_upload'
+    if (file) {
+      setRecipeInfo({
+        ...recipeInfo,
+        recipeImageFile: file,
+        recipeImage: URL.createObjectURL(file), // Display a preview for the image
+        imageType: 'image_upload', //mark as image upload
+      });
+    }
+  }
+
+  function handleImageTypeChange(e) {
+    const { value } = e.target;
+    setRecipeInfo({
+      ...recipeInfo,
+      imageType: value,
+      recipeImage: '',
+      recipeImageFile: null,
+    });
+  }
+
+  //handle form submission
   async function createRecipe(e) {
     e.preventDefault(); //dont submit the form unless we give you the data
+    console.log('Recipe Info:', recipeInfo);
+
     //creating a new object with updated states eg updated recipeTitle
 
     //validation logic
+    // Validation logic
     if (
       !recipeInfo.recipeTitle ||
       !recipeInfo.recipeCategory ||
       !recipeInfo.ingredients ||
       !recipeInfo.steps ||
       !recipeInfo.sourceType ||
-      !recipeInfo.author
+      !recipeInfo.author ||
+      (recipeInfo.imageType === 'url' && !recipeInfo.recipeImage) || // Require URL if imageType is 'url'
+      (recipeInfo.imageType === 'image_upload' && !recipeInfo.recipeImageFile) // Require file if imageType is 'image_upload'
     ) {
       alert('Please fill in all required fields.');
-      return; //prevent the form from submitting
+      return; // Prevent form submission
     }
+
+    //collect the data to send to the server
     let newRecipeInfo = {
       recipeTitle: recipeInfo.recipeTitle,
       recipeCategory: recipeInfo.recipeCategory,
       ingredients: recipeInfo.ingredients,
       steps: recipeInfo.steps,
       recipeImage: recipeInfo.recipeImage,
+      imageType: recipeInfo.imageType, //imageType: recipeInfo.imageType,
       sourceType: recipeInfo.sourceType,
       author: recipeInfo.author,
     };
@@ -52,21 +101,27 @@ function AddREcipes() {
         newRecipeInfo
       );
       console.log(res.data);
+      // Show an alert with the success message returned from the backend
+      if (res.data && res.data.msg) {
+        alert(res.data.msg); // Display the message from the backend
+      }
     } catch (error) {
       console.error('Error creating recipe:', error);
+      // You can also show an error alert if something goes wrong
+      alert('An error occurred while creating the recipe. Please try again.');
     }
   }
   return (
     <div>
       <h1>Create a new recipe</h1>
       <form onSubmit={createRecipe}>
-           {/* Recipe Title */}
+        {/* Recipe Title */}
         <div>
           <label htmlFor="recipeTitle">Recipe Title</label>
           <input
             type="text"
             id="recipeTitle"
-            placeholder="e.g Carrot cake"
+            placeholder="e.g Cornish pasty"
             name="recipeTitle"
             value={recipeInfo.recipeTitle}
             onChange={handleChange}
@@ -102,7 +157,7 @@ function AddREcipes() {
             onChange={handleChange}
           />
         </div>
-          {/* Steps */}
+        {/* Steps */}
         <div>
           <label htmlFor="steps">Steps</label>
           <input
@@ -116,29 +171,56 @@ function AddREcipes() {
         </div>
         {/* Recipe Image */}
         <div>
-          <label htmlFor="recipeImage">Recipe Image</label>
-          {/* Input for image URL */}
-          <input
-            type="text"
-            id="recipeImage"
-            placeholder="Enter image URL"
-            name="recipeImage"
-            value={recipeInfo.recipeImage}
-            onChange={handleChange}
-          />
-          <p>OR</p>
-          {/* Input for image file */}
-          <input type="file" id="recipeImageFile" name="recipeImageFile" />
+          <label>Choose image type:</label>
+          <select
+            name="imageType"
+            value={recipeInfo.imageType}
+            onChange={handleImageTypeChange}
+          >
+            <option value="url">URL</option>
+            <option value="image_upload">File Upload</option>
+          </select>
         </div>
-         {/* Source Type */}
+
+        {/* Image URL */}
+        {recipeInfo.imageType === 'url' && (
+          <div>
+            <label htmlFor="recipeImage">Recipe Image URL</label>
+            <input
+              type="text"
+              name="recipeImage"
+              value={recipeInfo.recipeImage || ''}
+              onChange={handleChange}
+              placeholder="Enter image URL"
+            />
+          </div>
+        )}
+
+        {/* Image File Upload */}
+        {recipeInfo.imageType === 'image_upload' && (
+          <div>
+            <label htmlFor="recipeImageFile">Upload Recipe Image</label>
+            <input
+              type="file"
+              name="recipeImageFile"
+              onChange={handleFileChange}
+            />
+            {recipeInfo.recipeImageFile && (
+              <div>
+                <img src={recipeInfo.recipeImage} alt="Preview" width="100" />
+              </div>
+            )}
+          </div>
+        )}
+        {/* Source Type */}
         <div>
           <label htmlFor="sourceType">Choose a source type:</label>
 
-          <select 
-          name="sourceType" 
-          id="sourceType"
-          value={recipeInfo.sourceType}
-          onChange={handleChange}
+          <select
+            name="sourceType"
+            id="sourceType"
+            value={recipeInfo.sourceType}
+            onChange={handleChange}
           >
             <option value="typing">typing</option>
             <option value="api">api</option>
@@ -171,4 +253,4 @@ function AddREcipes() {
   );
 }
 
-export default AddREcipes;
+export default AddRecipes;

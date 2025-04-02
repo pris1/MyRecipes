@@ -1,9 +1,7 @@
-import AddREcipes from "./components/AddRecipes";
+import AddRecipes from './components/AddRecipes';
 
 function App() {
-  return (
-    <AddREcipes />
-  );
+  return <AddRecipes />;
 }
 
 export default App;
