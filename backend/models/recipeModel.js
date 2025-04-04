@@ -5,7 +5,7 @@ const recipeSchema = new mongoose.Schema(
   {
     recipeTitle: {
       type: String,
-      required: true, // Making recipeTitle required
+      required: true, 
     },
     recipeCategory: {
       type: String,
@@ -21,23 +21,9 @@ const recipeSchema = new mongoose.Schema(
       required: true,
     },
     recipeImage: {
-      type: String, // Can be a URL or Base64 string
-      required: false, //image is optional
-    }, // Optional field, can default to empty string if not provided
-    imageType: {
-      type: String,
-      enum: ['url', 'image_upload'],
-      required: function () {
-        //check if recipeImageexists (is not null or undefined)
-        if (this.recipeImage) {
-          //if recipeimage exists make imagetype required
-          return true;
-        } else {
-          //if recipeimage does not exist imagetype is not reuired
-          return false;
-        }
-      },
-    },
+      type: String, //URL string
+      required: false, // Image is optional but should be a URL if provided
+    }, 
     sourceType: {
       type: String,
       enum: [
