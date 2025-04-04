@@ -8,9 +8,15 @@ const { default: mongoose } = require('mongoose');
 const Recipe = require('./models/recipeModel');
 const User = require('./models/userModel');
 
+const createRecipe = require("./controllers/recipeController");
+
+const recipeRoutes = require("./routes/recipeRoutes");
+
 //initializing the express and port
 const app = express();
-const port = 4000;
+
+// Use environment variable
+const port = process.env.PORT;
 
 //middleware/parser
 app.use(express.json());
@@ -24,42 +30,18 @@ const isValidUrl = (url) => {
 };
 
 //_____________post recipe________________________
-const createRecipe = async (req, res) => {
-  try {
-    const {
-      recipeTitle,
-      recipeCategory,
-      ingredients,
-      steps,
-      recipeImage, // URL of image
-      imageType, // url or image_upload
-      sourceType,
-      author,
-      // author: const author = req.user._id this id will come from the token,
-    } = req.body;
-    let newRecipe = new Recipe({
-      recipeTitle,
-      recipeCategory,
-      ingredients,
-      steps,
-      recipeImage: recipeImage || '', // Set to empty string if no image
-      imageType: recipeImage ? imageType : '', // Set type only if image exists
-      sourceType,
-      author,
-      // author: const author = req.user._id this id will come from the token,
-    });
-    // Save the new recipe to the database
-    await newRecipe.save();
-    res.status(201).json({ msg: 'Recipe is added', newRecipe });
-  } catch (error) {
-    console.error('Error creating recipe:', error);
-    res.status(500).json({ msg: 'Failed to add recipe', error });
-  }
-};
-
-app.post('/recipes/create', createRecipe);
+//using app.use to mount router files
+app.use("/recipes", recipeRoutes);
 
 //app is listening on the port below
-app.listen(port, () =>
-  console.log(`Server is start listening on port ${port}`)
-);
+// app.listen(port, () =>
+//   console.log(`Server is start listening on port ${port}`)
+// );
+
+app.listen(4000, (err) => {
+  if (err) {
+    console.error('Error starting server:', err);
+  } else {
+    console.log(`Server is start listening on port ${port}`);
+  }
+});
