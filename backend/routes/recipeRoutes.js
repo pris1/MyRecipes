@@ -5,6 +5,5 @@ const router = express.Router();
 const createRecipe = require('../controllers/recipeController');
 
 //_______________recipe routes______________
-// router.post('/recipes/create', createRecipe);
 router.post('/create', createRecipe);
 module.exports = router;
