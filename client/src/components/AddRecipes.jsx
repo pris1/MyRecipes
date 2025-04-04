@@ -2,115 +2,108 @@ import React, { useState } from 'react';
 import axios from 'axios';
 
 function AddRecipes() {
-  //Single State Object useState initializes the state [recipeInfo] with an object,
+  // Single State Object: Initialize state for recipe information
   const [recipeInfo, setRecipeInfo] = useState({
     recipeTitle: '',
     recipeCategory: '',
     ingredients: '',
     steps: '',
-    recipeImage: '', //recipeImage: This field is used to store a URL if the user selects the "URL" option for the image type.
-    recipeImageFile: null, // For storing file input or This field is used to store the uploaded file if the user selects the "File Upload" option for the image type.
-    imageType: 'url', // Default to URL or imageType: This state decides whether to show the image as a URL input or a file input (it has two options: 'url' or 'image_upload').
+    recipeImage: '',
     sourceType: '',
     author: '',
   });
 
+  // State for error and success messages
+  const [messages, setMessages] = useState({
+    success: '',
+    error: '',
+  });
+
+  const [errors, setErrors] = useState({
+    recipeTitle: '',
+    recipeCategory: '',
+    ingredients: '',
+    steps: '',
+    recipeImage: '',
+    sourceType: '',
+    author: ''
+  });
+
+  // Handle form input change
   function handleChange(e) {
-    //we need to extract the value but the name is necessary here to identify this input value out of many
     let { name, value } = e.target;
-
-    //Auto detect image type
-    if (name === 'recipeImage') {
-      const isUrl = value.startsWith('http'); //simple check fo urls
-      setRecipeInfo({
-        ...recipeInfo,
-        [name]: value,
-        imageType: isUrl ? 'url' : recipeInfo.imageType, //Auto set type
-      });
-    } else {
-      setRecipeInfo({ ...recipeInfo, [name]: value });
-
-      // Update the recipeInfo object in the state
-      //The name attribute helps you identify which field is being updated, and the value is the data entered or selected.
-      setRecipeInfo({ ...recipeInfo, [name]: value });
-    }
+    setRecipeInfo({ ...recipeInfo, [name]: value });
   }
 
-  function handleFileChange(e) {
-    //get the file object
-    const file = e.target.files[0];
-    //store the uploaded file and set the imageType to image to 'image_upload'
-    if (file) {
-      setRecipeInfo({
-        ...recipeInfo,
-        recipeImageFile: file,
-        recipeImage: URL.createObjectURL(file), // Display a preview for the image
-        imageType: 'image_upload', //mark as image upload
-      });
-    }
-  }
-
-  function handleImageTypeChange(e) {
-    const { value } = e.target;
-    setRecipeInfo({
-      ...recipeInfo,
-      imageType: value,
-      recipeImage: '',
-      recipeImageFile: null,
-    });
-  }
-
-  //handle form submission
+  // Handle form submission
   async function createRecipe(e) {
-    e.preventDefault(); //dont submit the form unless we give you the data
-    console.log('Recipe Info:', recipeInfo);
+    e.preventDefault(); // Prevent form submission until data is valid
 
-    //creating a new object with updated states eg updated recipeTitle
+    let isValid = true;
+    let formErrors = {};
 
-    //validation logic
     // Validation logic
-    if (
-      !recipeInfo.recipeTitle ||
-      !recipeInfo.recipeCategory ||
-      !recipeInfo.ingredients ||
-      !recipeInfo.steps ||
-      !recipeInfo.sourceType ||
-      !recipeInfo.author ||
-      (recipeInfo.imageType === 'url' && !recipeInfo.recipeImage) || // Require URL if imageType is 'url'
-      (recipeInfo.imageType === 'image_upload' && !recipeInfo.recipeImageFile) // Require file if imageType is 'image_upload'
-    ) {
-      alert('Please fill in all required fields.');
-      return; // Prevent form submission
+    if (!recipeInfo.recipeTitle) {
+      formErrors.recipeTitle = 'Recipe Title is required';
+      isValid = false;
+    }
+    if (!recipeInfo.recipeCategory) {
+      formErrors.recipeCategory = 'Category is required';
+      isValid = false;
+    }
+    if (!recipeInfo.ingredients) {
+      formErrors.ingredients = 'Ingredients are required';
+      isValid = false;
+    }
+    if (!recipeInfo.steps) {
+      formErrors.steps = 'Steps are required';
+      isValid = false;
+    }
+    if (!recipeInfo.sourceType) {
+      formErrors.sourceType = 'Source Type is required';
+      isValid = false;
+    }
+    if (!recipeInfo.author) {
+      formErrors.author = 'Author is required';
+      isValid = false;
+    }
+    if (!recipeInfo.recipeImage) {
+      formErrors.recipeImage = 'Recipe Image URL is required';
+      isValid = false;
     }
 
-    //collect the data to send to the server
-    let newRecipeInfo = {
-      recipeTitle: recipeInfo.recipeTitle,
-      recipeCategory: recipeInfo.recipeCategory,
-      ingredients: recipeInfo.ingredients,
-      steps: recipeInfo.steps,
-      recipeImage: recipeInfo.recipeImage,
-      imageType: recipeInfo.imageType, //imageType: recipeInfo.imageType,
-      sourceType: recipeInfo.sourceType,
-      author: recipeInfo.author,
+    // Set the error messages
+    setErrors(formErrors);
+
+    if (!isValid) {
+      return; // Prevent form submission if validation fails
+    }
+
+    //importing environmental variables
+    const apiUrl = import.meta.env.VITE_API_URL;
+    const newRecipeInfo = {
+      ...recipeInfo,
+      imageType: 'url', // Always 'url'
     };
 
     try {
-      let res = await axios.post(
-        'http://localhost:4000/recipes/create',
-        newRecipeInfo
-      );
-      console.log(res.data);
-      // Show an alert with the success message returned from the backend
+      let res = await axios.post(`${apiUrl}/recipes/create`, newRecipeInfo);
+
       if (res.data && res.data.msg) {
-        alert(res.data.msg); // Display the message from the backend
+        setMessages({
+          success: res.data.msg,
+          error: '', // Clear any previous error messages
+        });
       }
     } catch (error) {
       console.error('Error creating recipe:', error);
-      // You can also show an error alert if something goes wrong
-      alert('An error occurred while creating the recipe. Please try again.');
+      setMessages({
+        error: 'An error occurred while creating the recipe. Please try again.',
+        success: '', // Clear any previous success messages
+      });
     }
   }
+
   return (
     <div>
       <h1>Create a new recipe</h1>
@@ -126,16 +119,17 @@ function AddRecipes() {
             value={recipeInfo.recipeTitle}
             onChange={handleChange}
           />
+          {errors.recipeTitle && <p style={{ color: 'red' }}>{errors.recipeTitle}</p>}
         </div>
+
         {/* Recipe Category */}
         <div>
           <label htmlFor="recipeCategory">Choose a category:</label>
-
           <select
             name="recipeCategory"
             id="recipeCategory"
-            value={recipeInfo.recipeCategory} // Control the value
-            onChange={handleChange} //handle the change event
+            value={recipeInfo.recipeCategory}
+            onChange={handleChange}
           >
             <option value="Breakfast">Breakfast</option>
             <option value="Lunch">Lunch</option>
@@ -144,78 +138,54 @@ function AddRecipes() {
             <option value="Soup">Soup</option>
             <option value="Snack">Snack</option>
           </select>
+          {errors.recipeCategory && <p style={{ color: 'red' }}>{errors.recipeCategory}</p>}
         </div>
+
         {/* Ingredients */}
         <div>
           <label htmlFor="ingredients">Ingredients</label>
           <input
             type="text"
             id="ingredients"
-            placeholder="Enter e.g. tomato,onion, oil"
+            placeholder="Enter e.g. tomato, onion, oil"
             name="ingredients"
             value={recipeInfo.ingredients}
             onChange={handleChange}
           />
+          {errors.ingredients && <p style={{ color: 'red' }}>{errors.ingredients}</p>}
         </div>
+
         {/* Steps */}
         <div>
           <label htmlFor="steps">Steps</label>
           <input
             type="text"
             id="steps"
-            placeholder="Enter e.g. 1. Heat oil. 2 Cut onion."
+            placeholder="Enter e.g. 1. Heat oil. 2. Cut onion."
             name="steps"
             value={recipeInfo.steps}
             onChange={handleChange}
           />
+          {errors.steps && <p style={{ color: 'red' }}>{errors.steps}</p>}
         </div>
+
         {/* Recipe Image */}
         <div>
-          <label>Choose image type:</label>
-          <select
-            name="imageType"
-            value={recipeInfo.imageType}
-            onChange={handleImageTypeChange}
-          >
-            <option value="url">URL</option>
-            <option value="image_upload">File Upload</option>
-          </select>
+          <label htmlFor="recipeImage">Recipe Image URL</label>
+          <input
+            type="text"
+            id="recipeImage"
+            name="recipeImage"
+            placeholder="Enter image URL"
+            value={recipeInfo.recipeImage}
+            onChange={handleChange}
+          />
+          {errors.recipeImage && <p style={{ color: 'red' }}>{errors.recipeImage}</p>}
         </div>
 
-        {/* Image URL */}
-        {recipeInfo.imageType === 'url' && (
-          <div>
-            <label htmlFor="recipeImage">Recipe Image URL</label>
-            <input
-              type="text"
-              name="recipeImage"
-              value={recipeInfo.recipeImage || ''}
-              onChange={handleChange}
-              placeholder="Enter image URL"
-            />
-          </div>
-        )}
-
-        {/* Image File Upload */}
-        {recipeInfo.imageType === 'image_upload' && (
-          <div>
-            <label htmlFor="recipeImageFile">Upload Recipe Image</label>
-            <input
-              type="file"
-              name="recipeImageFile"
-              onChange={handleFileChange}
-            />
-            {recipeInfo.recipeImageFile && (
-              <div>
-                <img src={recipeInfo.recipeImage} alt="Preview" width="100" />
-              </div>
-            )}
-          </div>
-        )}
         {/* Source Type */}
         <div>
           <label htmlFor="sourceType">Choose a source type:</label>
-
           <select
             name="sourceType"
             id="sourceType"
@@ -233,11 +203,12 @@ function AddRecipes() {
             <option value="social_media">social_media</option>
             <option value="family_tradition">family_tradition</option>
           </select>
+          {errors.sourceType && <p style={{ color: 'red' }}>{errors.sourceType}</p>}
         </div>
+
         {/* Author */}
-        {/* at the moment i do not have a token so i can put an author here but later when i have a token i will remove author totally here bcoz the userId will come from the token */}
         <div>
-          <label htmlFor="author">Author</label>,
+          <label htmlFor="author">Author</label>
           <input
             type="text"
             id="author"
@@ -246,9 +217,16 @@ function AddRecipes() {
             value={recipeInfo.author}
             onChange={handleChange}
           />
+          {errors.author && <p style={{ color: 'red' }}>{errors.author}</p>}
         </div>
+
+        {/* Submit Button */}
         <button type="submit">Create Recipe</button>
       </form>
+
+      {/* Success/Error Message */}
+      {messages.success && <p style={{ color: 'green' }}>{messages.success}</p>}
+      {messages.error && <p style={{ color: 'red' }}>{messages.error}</p>}
     </div>
   );
 }
