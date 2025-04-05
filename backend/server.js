@@ -14,6 +14,11 @@ const recipeRoutes = require('./routes/recipeRoutes');
 //initializing the express and port
 const app = express();
 
+// Health check endpoint
+app.get('/health', (req, res) => {
+  res.status(200).send('OK'); // Respond with status 200 to confirm the server is healthy
+});
+
 // Use environment variable
 const port = process.env.PORT || 4000;
 

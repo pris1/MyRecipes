@@ -19,16 +19,6 @@ function AddRecipes() {
     error: '',
   });
 
-  const [errors, setErrors] = useState({
-    recipeTitle: '',
-    recipeCategory: '',
-    ingredients: '',
-    steps: '',
-    recipeImage: '',
-    sourceType: '',
-    author: ''
-  });
-
   // Handle form input change
   function handleChange(e) {
     let { name, value } = e.target;
@@ -72,34 +62,28 @@ function AddRecipes() {
       isValid = false;
     }
 
-    // Set the error messages
-    setErrors(formErrors);
-
+    // If validation fails, show errors and don't submit
     if (!isValid) {
-      return; // Prevent form submission if validation fails
+      setMessages({
+        error: 'Please fill in all required fields.',
+        success: '',
+      });
+      return;
     }
 
-    //importing environmental variables
-    const apiUrl = import.meta.env.VITE_API_URL;
-    const newRecipeInfo = {
-      ...recipeInfo,
-      imageType: 'url', // Always 'url'
-    };
-
+    // Send the form data to the backend
     try {
-      let res = await axios.post(`${apiUrl}/recipes/create`, newRecipeInfo);
+      const apiUrl = import.meta.env.VITE_API_URL; // Assuming you're using an environment variable for the API URL
+      const response = await axios.post(`${apiUrl}/recipes/create`, recipeInfo);
 
-      if (res.data && res.data.msg) {
-        setMessages({
-          success: res.data.msg,
-          error: '', // Clear any previous error messages
-        });
+      if (response.data && response.data.msg) {
+        setMessages({ success: response.data.msg, error: '' });
       }
     } catch (error) {
       console.error('Error creating recipe:', error);
       setMessages({
-        error: 'An error occurred while creating the recipe. Please try again.',
-        success: '', // Clear any previous success messages
+        error: 'An error occurred. Please try again.',
+        success: '',
       });
     }
   }
@@ -119,7 +103,6 @@ function AddRecipes() {
             value={recipeInfo.recipeTitle}
             onChange={handleChange}
           />
-          {errors.recipeTitle && <p style={{ color: 'red' }}>{errors.recipeTitle}</p>}
         </div>
 
         {/* Recipe Category */}
@@ -138,7 +121,6 @@ function AddRecipes() {
             <option value="Soup">Soup</option>
             <option value="Snack">Snack</option>
           </select>
-          {errors.recipeCategory && <p style={{ color: 'red' }}>{errors.recipeCategory}</p>}
         </div>
 
         {/* Ingredients */}
@@ -152,7 +134,6 @@ function AddRecipes() {
             value={recipeInfo.ingredients}
             onChange={handleChange}
           />
-          {errors.ingredients && <p style={{ color: 'red' }}>{errors.ingredients}</p>}
         </div>
 
         {/* Steps */}
@@ -166,7 +147,6 @@ function AddRecipes() {
             value={recipeInfo.steps}
             onChange={handleChange}
           />
-          {errors.steps && <p style={{ color: 'red' }}>{errors.steps}</p>}
         </div>
 
         {/* Recipe Image */}
@@ -180,7 +160,6 @@ function AddRecipes() {
             value={recipeInfo.recipeImage}
             onChange={handleChange}
           />
-          {errors.recipeImage && <p style={{ color: 'red' }}>{errors.recipeImage}</p>}
         </div>
 
         {/* Source Type */}
@@ -203,7 +182,6 @@ function AddRecipes() {
             <option value="social_media">social_media</option>
             <option value="family_tradition">family_tradition</option>
           </select>
-          {errors.sourceType && <p style={{ color: 'red' }}>{errors.sourceType}</p>}
         </div>
 
         {/* Author */}
@@ -217,7 +195,6 @@ function AddRecipes() {
             value={recipeInfo.author}
             onChange={handleChange}
           />
-          {errors.author && <p style={{ color: 'red' }}>{errors.author}</p>}
         </div>
 
         {/* Submit Button */}
