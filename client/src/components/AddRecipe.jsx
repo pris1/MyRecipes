@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import '../styles/AddRecipes.css';
 
 function AddRecipes() {
   // Single State Object: Initialize state for recipe information

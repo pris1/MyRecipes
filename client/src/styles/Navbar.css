@@ -1,0 +1,32 @@
+/* Set the background color for the navbar */
+.navbar {
+  background-color: #a6cb12;
+  display: flex;
+  justify-content: space-between; /* Distribute space between left and right items */
+  align-items: center;
+  padding: 10px 20px; /* Add padding for space inside the navbar */
+}
+
+/* Styling for the <ul> inside navbar */
+ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 20px; /* spacing between nav items */
+}
+
+/* Styling for individual links */
+a {
+  text-decoration: none; /* Remove underline from links */
+  color: white; /* Text color */
+  font-size: 16px;
+}
+
+/* Hover effect for links */
+a:hover {
+  color: #333; /* Change text color on hover */
+  background-color: #fff; /* Optional background color on hover */
+  padding: 5px 10px; /* Add padding on hover */
+  border-radius: 5px; /* Rounded corners on hover */
+}
