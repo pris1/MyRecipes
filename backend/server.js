@@ -2,14 +2,12 @@
 const express = require('express');
 const cors = require('cors');
 const dbconnection = require('./config/connection');
-const { default: mongoose } = require('mongoose');
+const mongoose = require('mongoose');
+
+const recipeRoutes = require('./routes/recipeRoutes');
 
 const Recipe = require('./models/recipeModel');
 const User = require('./models/userModel');
-
-const createRecipe = require('./controllers/recipeController');
-
-const recipeRoutes = require('./routes/recipeRoutes');
 
 //initializing the express and port
 const app = express();
@@ -27,9 +25,24 @@ app.use(express.json());
 // Enable CORS for all origins
 app.use(cors());
 
-//_____________post recipe________________________
+//_____________post/get recipe________________________
 //using app.use to mount router files
 app.use('/recipes', recipeRoutes);
+
+//____________get all from all users____________
+// const getAllRecipesOfOneUser = async (req, res) => {
+//   try {
+//     let retrievedRecipes = await Recipe.find();
+//     res
+//       .status(200)
+//       .json({ msg: 'Recipes succesfully retrieved', retrievedRecipes });
+//   } catch (error) {
+//     console.error(error);
+//     res.status(500).json({ msg: 'Error retrieving recipes', error });
+//   }
+// };
+
+// app.get('/recipes', getAllRecipesOfOneUser);
 
 //app is listening on the port below
 app.listen(4000, (err) => {

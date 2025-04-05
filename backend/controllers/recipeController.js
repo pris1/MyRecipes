@@ -1,5 +1,6 @@
 const Recipe = require("../models/recipeModel");
 
+//_____________post recipe________________________
 const createRecipe = async (req, res) => {
   try {
     const {
@@ -34,4 +35,19 @@ const createRecipe = async (req, res) => {
   }
 };
 
-module.exports =createRecipe;
+//___________get all recipes of one specific user_______
+const getAllRecipesOfOneUser = async (req, res) => {
+  try {
+    let retrievedRecipes = await Recipe.find();
+    res
+      .status(200)
+      .json({ msg: 'Recipes succesfully retrieved', retrievedRecipes });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ msg: 'Error retrieving recipes', error });
+  }
+};
+
+module.exports ={
+  createRecipe, 
+  getAllRecipesOfOneUser};
