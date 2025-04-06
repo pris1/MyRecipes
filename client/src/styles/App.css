@@ -1,0 +1,82 @@
+/* Ensure the body takes full height of the viewport */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%; /* Ensure the body takes up at least full viewport height */
+}
+
+/* Allow scrolling only when content exceeds the viewport */
+body {
+  display: flex; /* Flexbox layout */
+  flex-direction: column; /* Stack content vertically */
+  overflow-y: auto; /* Allow vertical scrolling if needed */
+}
+/* Set text color to black for all elements */
+/* * {
+  color: black !important; 
+} */
+
+/* Main container that holds navbar, content, and footer */
+.app-container {
+  display: flex; /* Use flexbox for layout */
+  flex-direction: column; /* Stack items vertically */
+  min-height: 100vh; /* Allow app-container to take at least full viewport height */
+  overflow: hidden; /* Hide any overflow from content */
+  color: black;
+}
+
+/* Ensure .main-content grows and takes the remaining space */
+.main-content {
+  padding-top: 80px; /* Adjust this if your navbar height changes */
+  flex-grow: 1; /* Content expands to fill available space */
+}
+
+/* Footer styling */
+.footer {
+  background-color: #333;
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+  width: 100%;
+  position: relative;
+  margin-top: auto; /* Ensures the footer is pushed to the bottom */
+}
+
+/* Navbar Styling */
+.navbar {
+  background-color: #a6cb12;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  width: 100%;
+  position: fixed; /* Keep navbar fixed at the top */
+  top: 0;
+  left: 0;
+  z-index: 1000; /* Ensure navbar is on top of other content */
+}
+
+.navbar .logo,
+.navbar ul,
+.navbar .logout {
+  display: flex;
+  align-items: center;
+}
+
+.navbar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 20px;
+}
+
+.navbar ul li {
+  margin: 0;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: white;
+  font-size: 16px;
+}

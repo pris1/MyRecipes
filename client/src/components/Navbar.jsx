@@ -41,17 +41,6 @@ function Navbar() {
         <Link to="/logout">Logout</Link>
       </div>
 
-      <ul>
-        <li>
-          <Link to="/about">About Us</Link>
-        </li>
-        <li>
-          <Link to="/contact">Contact Us</Link>
-        </li>
-        <li>
-          <Link to="/terms-privacy">Terms & Privacy</Link>
-        </li>
-      </ul>
     </div>
   );
 }

@@ -3,7 +3,9 @@ import { Link } from 'react-router-dom'; // Import Link from react-router-dom
 
 function Footer() {
   return (
-    <div className="footer">
+    <div 
+  style={{ backgroundColor: '#84253e' }} // Corrected here
+  className="footer">
       <div className="footer-links">
         <Link to="/contact" className="footer-link">
           Contact

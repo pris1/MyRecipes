@@ -1,5 +1,13 @@
+// Login.js
+
+import React from 'react';
+
 function Login() {
-  return <h1>halloP</h1>;
+  return (
+    <div className="main-content">
+      <h1>Hello P</h1>
+    </div>
+  );
 }
 
 export default Login;

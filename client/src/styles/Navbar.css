@@ -1,10 +1,20 @@
+body {
+  margin: 0; /* Remove default margin around the body */
+  padding: 0; /* Remove any default padding */
+}
+
 /* Set the background color for the navbar */
 .navbar {
   background-color: #a6cb12;
+  /* background-color: #e00543 !important; */
   display: flex;
-  justify-content: space-between; /* Distribute space between left and right items */
+  justify-content: space-between;
   align-items: center;
-  padding: 10px 20px; /* Add padding for space inside the navbar */
+  padding: 0;
+  width: 100%;
+  position: sticky; /* Or fixed, depending on your preference */
+  top: 0;
+  z-index: 1000; /* Ensure navbar stays on top */
 }
 
 /* Styling for the <ul> inside navbar */

@@ -205,6 +205,18 @@ function AddRecipes() {
       {/* Success/Error Message */}
       {messages.success && <p style={{ color: 'green' }}>{messages.success}</p>}
       {messages.error && <p style={{ color: 'red' }}>{messages.error}</p>}
+
+      {/* If the image URL exists, display the image */}
+      {recipeInfo.recipeImage && (
+        <div>
+          <h3>Recipe Image</h3>
+          <img 
+            src={recipeInfo.recipeImage} 
+            alt={recipeInfo.recipeTitle} 
+            style={{ width: '300px', height: 'auto' }} // You can adjust the size here
+          />
+        </div>
+      )}
     </div>
   );
 }
