@@ -1,4 +1,4 @@
-const Recipe = require("../models/recipeModel");
+const Recipe = require('../models/recipeModel');
 
 //_____________post recipe________________________
 const createRecipe = async (req, res) => {
@@ -36,7 +36,7 @@ const createRecipe = async (req, res) => {
 };
 
 //___________get all recipes of one specific user_______
-const getAllRecipesOfOneUser = async (req, res) => {
+const getRecipesFromAllUsers = async (req, res) => {
   try {
     let retrievedRecipes = await Recipe.find();
     res
@@ -48,6 +48,7 @@ const getAllRecipesOfOneUser = async (req, res) => {
   }
 };
 
-module.exports ={
-  createRecipe, 
-  getAllRecipesOfOneUser};
+module.exports = {
+  createRecipe,
+  getRecipesFromAllUsers,
+};
