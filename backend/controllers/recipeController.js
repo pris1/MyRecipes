@@ -38,10 +38,24 @@ const createRecipe = async (req, res) => {
 //___________get all recipes of one specific user_______
 const getRecipesFromAllUsers = async (req, res) => {
   try {
-    let retrievedRecipes = await Recipe.find();
-    res
-      .status(200)
-      .json({ msg: 'Recipes succesfully retrieved', retrievedRecipes });
+    const page = parseInt(req.query.page) || 1;
+    const limit = parseInt(req.query.limit) || 3;
+
+    const skip = (page - 1) * limit;
+
+    const totalCount = await Recipe.countDocuments();
+    const totalPages = Math.ceil(totalCount / limit);
+
+    const retrievedRecipes = await Recipe.find()
+      .skip(skip)
+      .limit(limit)
+      .sort({ createdAt: -1 });
+
+    res.status(200).json({
+      msg: 'Recipes succesfully retrieved',
+      retrievedRecipes,
+      totalPages,
+    });
   } catch (error) {
     console.error(error);
     res.status(500).json({ msg: 'Error retrieving recipes', error });
