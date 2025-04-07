@@ -1,3 +1,6 @@
+h3{
+  text-align: center;
+}
 /* Container for all recipes */
 .recipes-grid {
   display: grid;

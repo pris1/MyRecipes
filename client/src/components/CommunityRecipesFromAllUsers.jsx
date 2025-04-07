@@ -33,7 +33,7 @@ function CommunityRecipesFromAllUsers() {
 
   return (
     <div>
-      <h1>Welcome to our community's recipes!</h1>
+      <h3>Welcome to our community's recipes!</h3>
 
       <div className="search-container">
         <input type="text" id="search" placeholder="Search recipes..." />
