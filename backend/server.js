@@ -26,20 +26,27 @@ app.use(cors());
 //using app.use to mount router files
 app.use('/recipes', recipeRoutes);
 
-//____________get all from all users____________
-// const getAllRecipesOfOneUser = async (req, res) => {
-//   try {
-//     let retrievedRecipes = await Recipe.find();
-//     res
-//       .status(200)
-//       .json({ msg: 'Recipes succesfully retrieved', retrievedRecipes });
-//   } catch (error) {
-//     console.error(error);
-//     res.status(500).json({ msg: 'Error retrieving recipes', error });
-//   }
-// };
+//____________get recipes from one user____________
+const getRecipesFromOneUser = async (req, res) => {
+  try {
+// `author` is passed in req.body
+const {author} = req.body;
 
-// app.get('/recipes', getAllRecipesOfOneUser);
+if (!author) {
+  return res.status(400).json({msg:'Author is required'});
+}
+
+    let retrievedRecipes = await Recipe.find({author});
+    res
+      .status(200)
+      .json({ msg: 'Recipes succesfully retrieved', retrievedRecipes });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ msg: 'Error retrieving recipes', error });
+  }
+};
+
+app.get('/recipes', getRecipesFromOneUser);
 
 // General error handling (for unmatched routes)
 app.use((req, res, next) => {
