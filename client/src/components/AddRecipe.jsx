@@ -91,7 +91,7 @@ function AddRecipes() {
 
   return (
     <div>
-      <h2>Create a new recipe</h2>
+      <h3>Create a new recipe</h3>
       <form onSubmit={createRecipe}>
         {/* Recipe Title */}
         <div>
