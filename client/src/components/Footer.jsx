@@ -17,10 +17,6 @@ function Footer() {
           Terms & Privacy
         </Link>
       </div>
-      <p className="footer-credit">Designed and Developed by developerp</p>
-      <p className="footer-copyright">
-        © 2025 Your Company. All Rights Reserved.
-      </p>
     </div>
   );
 }
