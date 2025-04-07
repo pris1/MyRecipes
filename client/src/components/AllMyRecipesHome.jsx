@@ -7,7 +7,8 @@ function AllMyRecipesHome() {
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
 
-  const apiUrl = import.meta.env.VITE_API_URL;
+  //Accessing the environment variables in code
+  const apiUrl = import.meta.env.VITE_API_URL;//production environment
 
   async function getRecipesFromAllUsers(page = 1) {
     try {
