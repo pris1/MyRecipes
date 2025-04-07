@@ -1,6 +1,7 @@
 body {
   margin: 0; /* Remove default margin around the body */
   padding: 0; /* Remove any default padding */
+  overflow-x: hidden; /* Prevent horizontal scrolling */
 }
 
 /* Set the background color for the navbar */
@@ -10,10 +11,11 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0;
+  padding: 10px 0; /* Only top & bottom padding */
   width: 100%;
-  position: sticky; /* Or fixed, depending on your preference */
+  position: fixed; /* Or fixed, depending on your preference */
   top: 0;
+  left: 0;
   z-index: 1000; /* Ensure navbar stays on top */
 }
 

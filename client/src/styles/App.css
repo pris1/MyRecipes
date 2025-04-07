@@ -1,8 +1,13 @@
-/* Ensure the body takes full height of the viewport */
-html,
-body {
+/* no default margin/padding sneaks in from the browser or any element. */
+* {
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
+}
+
+/* Remove margin from body and html */
+html,
+body {
   height: 100%; /* Ensure the body takes up at least full viewport height */
 }
 
@@ -11,6 +16,7 @@ body {
   display: flex; /* Flexbox layout */
   flex-direction: column; /* Stack content vertically */
   overflow-y: auto; /* Allow vertical scrolling if needed */
+  background-color: #fdf1db;
 }
 /* Set text color to black for all elements */
 /* * {
@@ -30,6 +36,8 @@ body {
 .main-content {
   padding-top: 80px; /* Adjust this if your navbar height changes */
   flex-grow: 1; /* Content expands to fill available space */
+  padding-left: 0; /* Add if necessary */
+  padding-right: 0; /* Add if necessary */
 }
 
 /* Footer styling */
@@ -37,10 +45,11 @@ body {
   background-color: #333;
   color: white;
   text-align: center;
-  padding: 20px 0;
-  width: 100%;
+  padding: 20px 0; /* No left/right padding */
+  width: 100vw; /*Full width*/
+  margin: 0;
   position: relative;
-  margin-top: auto; /* Ensures the footer is pushed to the bottom */
+  margin-top: auto;
 }
 
 /* Navbar Styling */
@@ -49,12 +58,13 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 20px;
-  width: 100%;
-  position: fixed; /* Keep navbar fixed at the top */
+  padding: 10px 0; /* Only top & bottom padding */
+  width: 100vw;
+  /* margin: 0; */
+  position: fixed;
   top: 0;
   left: 0;
-  z-index: 1000; /* Ensure navbar is on top of other content */
+  z-index: 1000;
 }
 
 .navbar .logo,

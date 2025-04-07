@@ -1,11 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom'; // Import Link from react-router-dom
 
+import '../styles/Footer.css';
+
 function Footer() {
   return (
-    <div 
-  style={{ backgroundColor: '#84253e' }} // Corrected here
-  className="footer">
+    <div className="footer">
       <div className="footer-links">
         <Link to="/contact" className="footer-link">
           Contact
@@ -18,6 +18,9 @@ function Footer() {
         </Link>
       </div>
       <p className="footer-credit">Designed and Developed by developerp</p>
+      <p className="footer-copyright">
+        © 2025 Your Company. All Rights Reserved.
+      </p>
     </div>
   );
 }

@@ -1,51 +1,73 @@
 /* Overall container */
 div {
-  margin: 20px;
+  margin: 15px;
   font-family: Arial, sans-serif;
   color: #333;
 }
 
 /* Heading */
-h1 {
+h2 {
   text-align: center;
   margin-bottom: 20px;
   font-size: 2rem;
-  color: #4caf50;
+  color: black;
 }
 
-/* Form container */
+/* Centering the form on the page */
+body {
+  display: flex;
+  justify-content: center; /* Centers the content horizontally */
+  align-items: center; /* Centers the content vertically */
+  height: 100vh; /* Make the body take up the full height of the viewport */
+  margin: 0; /* Remove default margin */
+}
+
+/* Form container with adjusted padding */
 form {
   max-width: 600px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 0px 20px; /* Reduced padding on top/bottom */
   background-color: #f9f9f9;
   border-radius: 8px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Adjusted space between form controls */
+.form-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap; /* Allow the label and input to wrap if necessary */
+  gap: 20px; /* Add space between label and input */
+  margin-bottom: 15px; /* Space between each form group */
+}
+
+/* Label styles */
+.form-group label {
+  font-size: 1rem;
+  font-weight: bold;
+  color: #555;
+  width: 100px; /* Fixed width for label */
+  text-align: right; /* Align the label to the right */
+  margin-bottom: 5px; /* Add some space between label and input */
 }
 
 /* Input fields and select boxes */
-div > input,
-div > select {
+.form-group > input,
+.form-group > select {
   width: 100%;
   padding: 10px;
-  margin: 10px 0;
   border: 1px solid #ddd;
   border-radius: 4px;
   box-sizing: border-box;
+  margin-top: 5px; /* Add space between input and label */
 }
 
 /* Input placeholder styles */
 input::placeholder {
   color: #888;
-}
-
-/* Labels */
-div > label {
-  font-size: 1rem;
-  font-weight: bold;
-  margin-bottom: 8px;
-  display: block;
-  color: #555;
 }
 
 /* Error and success messages */
@@ -65,11 +87,12 @@ p.error {
 
 /* Submit button */
 button {
-  width: 100%;
-  padding: 12px;
-  background-color: #4caf50;
+  width: 126px;
+  padding: 8px;
+  margin-bottom: 10px;
+  background-color: #e00543;
   color: white;
-  font-size: 1.1rem;
+  font-size: 16px;
   border: none;
   border-radius: 4px;
   cursor: pointer;
@@ -81,6 +104,6 @@ button:hover {
 }
 
 /* Add spacing to the select inputs to make them more readable */
-select {
+/* select {
   padding: 12px;
-}
+} */
