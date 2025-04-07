@@ -6,9 +6,6 @@ const mongoose = require('mongoose');
 
 const recipeRoutes = require('./routes/recipeRoutes');
 
-const Recipe = require('./models/recipeModel');
-const User = require('./models/userModel');
-
 //initializing the express and port
 const app = express();
 
@@ -43,6 +40,17 @@ app.use('/recipes', recipeRoutes);
 // };
 
 // app.get('/recipes', getAllRecipesOfOneUser);
+
+// General error handling (for unmatched routes)
+app.use((req, res, next) => {
+  res.status(404).json({ msg: 'Route not found' });
+});
+
+// Global error handler
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).json({ msg: 'Something went wrong!', error: err.message });
+});
 
 //app is listening on the port below
 app.listen(4000, (err) => {

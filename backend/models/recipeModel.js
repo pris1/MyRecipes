@@ -1,11 +1,11 @@
-const mongoose = require("mongoose");
-  
-  //_______________recipe schema___________
+const mongoose = require('mongoose');
+
+//_______________recipe schema___________
 const recipeSchema = new mongoose.Schema(
   {
     recipeTitle: {
       type: String,
-      required: true, 
+      required: true,
     },
     recipeCategory: {
       type: String,
@@ -23,7 +23,8 @@ const recipeSchema = new mongoose.Schema(
     recipeImage: {
       type: String, //URL string
       required: false, // Image is optional but should be a URL if provided
-    }, 
+      match: [/^https?:\/\/[^\s]+$/, 'Invalid URL format'], // Validate URL format
+    },
     sourceType: {
       type: String,
       enum: [
