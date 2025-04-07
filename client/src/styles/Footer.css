@@ -1,21 +1,37 @@
-body .footer {
+/* Ensure .app-container takes full height and the footer is at the bottom */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Full viewport height */
+  overflow: hidden;
+}
+
+/* Footer Styling */
+.footer {
   background-color: #84253e !important;
   color: white;
-  padding: 20px;
   text-align: center;
+  padding: 20px 0; /* Top and bottom padding */
+  /* width: calc(100vw - 60px);  */
+  /* Full width minus 30px margin on both sides */
+  margin: 0 10px; /* 30px margin on left and right */
+  position: relative;
+  margin-top: auto; /* Pushes footer to the bottom if content is small */
 }
 
 .footer-links {
   display: flex;
   justify-content: center;
-  gap: 30px;
-  margin-bottom: 10px;
+  /* Space between links */
+  /* gap: 10px;  */
+  margin-bottom: 20px;
 }
 
 .footer-link {
   color: white;
   text-decoration: none;
   font-size: 16px;
+  margin: 0 10px; /* Adjust margin if necessary */
 }
 
 .footer-link:hover {
@@ -25,4 +41,10 @@ body .footer {
 .footer-credit {
   font-size: 14px;
   margin-top: 10px;
+}
+
+.footer-copyright {
+  font-size: 12px;
+  margin-top: 10px;
+  color: #fff;
 }
