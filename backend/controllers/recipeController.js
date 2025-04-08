@@ -35,7 +35,8 @@ const createRecipe = async (req, res) => {
   }
 };
 
-//___________get all recipes of one specific user_______
+//______________________get recipes____________________________
+//___________get recipes from all users_______
 const getRecipesFromAllUsers = async (req, res) => {
   try {
     const page = parseInt(req.query.page) || 1;
@@ -62,7 +63,27 @@ const getRecipesFromAllUsers = async (req, res) => {
   }
 };
 
+// Get recipes by a specific author with pagination
+const getRecipesByAuthor = async (req, res) => {
+  try {
+    const author = req.query.author?.trim();
+
+    // Build a query object only if author is provided
+    const query = author ? { author: new RegExp(`^${author}$`, 'i') } : {};
+
+    const recipes = await Recipe.find(query);
+
+    res.status(200).json({
+      msg: 'Recipes retrieved successfully',
+      recipes,
+    });
+  } catch (error) {
+    res.status(500).json({ msg: 'Error retrieving recipes', error });
+  }
+};
+
 module.exports = {
   createRecipe,
   getRecipesFromAllUsers,
+  getRecipesByAuthor,
 };

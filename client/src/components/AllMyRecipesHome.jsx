@@ -1,73 +1,112 @@
-import { useEffect, useState } from 'react';
+import { useState, useEffect } from 'react';
 import axios from 'axios';
 import '../styles/CommunityRecipesFromAllUsers.css';
 
 function AllMyRecipesHome() {
-  const [recipes, setRecipes] = useState([]);
-  const [page, setPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
+  const [recipes, setRecipes] = useState([]); // Initialize as an empty array
+  const [author, setAuthor] = useState(''); // Store author's username
+  const [loading, setLoading] = useState(false); // Loading state
+  const [error, setError] = useState(null); // Error state
 
-  //Accessing the environment variables in code
-  const apiUrl = import.meta.env.VITE_API_URL;//production environment
+  const apiUrl = import.meta.env.VITE_API_URL;
+  console.log('API URL:', apiUrl);
 
-  async function getRecipesFromAllUsers(page = 1) {
+  // Fetch recipes by the author's username
+  const getRecipesByAuthor = async () => {
+    if (!author.trim()) return; // Don't search if author is empty
+
+    setLoading(true);
+    setError(null); // Clear previous errors before fetching
     try {
-      const res = await axios.get(`${apiUrl}/recipes?page=${page}&limit=3`);
-      setRecipes(res.data.retrievedRecipes);
-      setTotalPages(res.data.totalPages);
-    } catch (error) {
-      console.error('Error fetching recipes:', error);
+      const response = await axios.get(`${apiUrl}/recipes/by-author`, {
+        params: { author },
+      });
+
+      // Check if response contains recipes and set state accordingly
+      if (
+        response.data &&
+        response.data.recipes &&
+        response.data.recipes.length > 0
+      ) {
+        setRecipes(response.data.recipes); // Set retrieved recipes
+      } else {
+        setError('No recipes found for this author');
+        setRecipes([]); // Clear recipes if no data is found
+      }
+    } catch (err) {
+      console.error('Error fetching recipes:', err);
+      setError('Error fetching recipes');
+      setRecipes([]); // Clear recipes on error
+    } finally {
+      setLoading(false);
     }
-  }
+  };
+
+  // Handle author name input change
+  const handleAuthorChange = (e) => {
+    setAuthor(e.target.value); // Update the author name
+  };
+
+  // Handle the search button click
+  const handleSearchClick = () => {
+    if (author.trim()) {
+      // Trigger the search if the author name is not empty
+      getRecipesByAuthor();
+    }
+  };
 
   useEffect(() => {
-    getRecipesFromAllUsers(page);
-  }, [page]);
-
-  const goToNextPage = () => {
-    if (page < totalPages) setPage((prev) => prev + 1);
-  };
-
-  const goToPrevPage = () => {
-    if (page > 1) setPage((prev) => prev - 1);
-  };
+    if (author.trim()) {
+      getRecipesByAuthor(); // Fetch recipes based on author
+    }
+  }, [author]); // Only trigger effect when `author` changes
 
   return (
     <div>
       <h3>My Recipes</h3>
 
+      {/* Author search input */}
       <div className="search-container">
-        <input type="text" id="search" placeholder="Search recipes..." />
-        <button className="get-api-button">Get API recipe</button>
-      </div>
-
-      <div className="recipes-grid">
-        {recipes.map((recipe) => (
-          <div className="recipe-card" key={recipe._id}>
-            <h3>{recipe.recipeTitle}</h3>
-            <img
-              src={recipe.recipeImage}
-              alt={recipe.recipeTitle}
-              className="image"
-            />
-            <button className="view-button">View</button>
-            <button className="edit-button">Edit</button>
-            <button className="delete-button">Delete</button>
-          </div>
-        ))}
-      </div>
-
-      <div className="pagination-controls">
-        <button onClick={goToPrevPage} disabled={page === 1}>
-          Previous
-        </button>
-        <span>
-          Page {page} of {totalPages}
-        </span>
-        <button onClick={goToNextPage} disabled={page === totalPages}>
-          Next
+        <input
+          type="text"
+          placeholder="Search by author's username"
+          value={author}
+          onChange={handleAuthorChange} // Handle change in input
+        />
+        <button onClick={handleSearchClick} className="search-button">
+          Search
         </button>
       </div>
+
+      {/* Display loading, error, or recipes */}
+      {loading && <p>Loading recipes...</p>}
+
+      {/* Show error message if there's an error */}
+      {error && <p>{error}</p>}
+
+      {/* Display recipes grid if available */}
+      {recipes.length > 0 && (
+        <div className="recipes-grid">
+          {recipes.map((recipe) => (
+            <div className="recipe-card" key={recipe._id}>
+              <h3>{recipe.recipeTitle}</h3>
+              <img
+                src={recipe.recipeImage}
+                alt={recipe.recipeTitle}
+                className="image"
+              />
+              <button className="view-button">View</button>
+              <button className="edit-button">Edit</button>
+              <button className="delete-button">Delete</button>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Display "No recipes found" message if no recipes exist */}
+      {!loading && !error && recipes.length === 0 && (
+        <p>No recipes found for this author.</p>
+      )}
     </div>
   );
 }
