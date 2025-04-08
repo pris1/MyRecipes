@@ -46,7 +46,10 @@ const recipeSchema = new mongoose.Schema(
     //   ref: 'User',
     //   required: true,
     // },
-    author: String,
+    author: {
+      type: String,
+      required: true, // Fix: moved required inside the author field object
+    },
   },
   { timestamps: true }
 );

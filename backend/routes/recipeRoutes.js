@@ -3,11 +3,14 @@ const router = express.Router();
 
 const {
   createRecipe,
-  getRecipesFromAllUsers, // Updated to match the function name in controller
+  getRecipesFromAllUsers,
+  getRecipesByAuthor, // Updated to match the function name in controller
 } = require('../controllers/recipeController');
 
 // Recipe routes
 router.post('/create', createRecipe);
+
 router.get('/', getRecipesFromAllUsers); // This matches the controller function name
+router.get('/by-author', getRecipesByAuthor);
 
 module.exports = router;
