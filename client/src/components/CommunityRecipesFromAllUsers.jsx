@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import '../styles/CommunityRecipesFromAllUsers.css';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 function CommunityRecipesFromAllUsers() {
   const [recipes, setRecipes] = useState([]);
@@ -51,7 +51,10 @@ function CommunityRecipesFromAllUsers() {
         {recipes.map((recipe) => (
           <div className="recipe-card" key={recipe._id}>
             <h3>{recipe.recipeTitle}</h3>
-            <img src={recipe.recipeImage} alt={recipe.recipeTitle} />
+            <img
+              src={recipe.recipeImage}
+              alt={`Image of ${recipe.recipeTitle}`}
+            />
             <button
               className="view-button"
               onClick={() => handleChange(recipe._id)}
