@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import '../styles/CommunityRecipesFromAllUsers.css';
+import { Navigate, useNavigate } from 'react-router-dom';
 
 function CommunityRecipesFromAllUsers() {
   const [recipes, setRecipes] = useState([]);
@@ -8,6 +9,12 @@ function CommunityRecipesFromAllUsers() {
   const [totalPages, setTotalPages] = useState(1);
 
   const apiUrl = import.meta.env.VITE_API_URL;
+
+  const navigate = useNavigate();
+
+  function handleChange(id) {
+    navigate(`/view-recipe/${id}`);
+  }
 
   async function getRecipesFromAllUsers(page = 1) {
     try {
@@ -44,12 +51,13 @@ function CommunityRecipesFromAllUsers() {
         {recipes.map((recipe) => (
           <div className="recipe-card" key={recipe._id}>
             <h3>{recipe.recipeTitle}</h3>
-            <img
-              src={recipe.recipeImage}
-              alt={recipe.recipeTitle}
-              className="image"
-            />
-            <button className="view-button">View</button>
+            <img src={recipe.recipeImage} alt={recipe.recipeTitle} />
+            <button
+              className="view-button"
+              onClick={() => handleChange(recipe._id)}
+            >
+              View
+            </button>
           </div>
         ))}
       </div>

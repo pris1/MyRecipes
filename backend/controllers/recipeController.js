@@ -82,8 +82,27 @@ const getRecipesByAuthor = async (req, res) => {
   }
 };
 
+//_______________get a single recipe by id_______________________________
+const getRecipeById = async (req, res) => {
+  try {
+    // const { id } = req.params;
+    const id = req.params.id;
+    const recipe = await Recipe.findById(id);
+
+    if (!recipe) {
+      return res.status(404).json({ msg: 'Recipe not found' });
+    }
+
+    res.status(200).json(recipe);
+  } catch (error) {
+    console.error('Error fetching recipe:', error);
+    res.status(500).json({ msg: 'Error retrieving recipe', error: error.message });
+  }
+};
+
 module.exports = {
   createRecipe,
   getRecipesFromAllUsers,
   getRecipesByAuthor,
+  getRecipeById,
 };
