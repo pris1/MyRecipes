@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
+
 import '../styles/CommunityRecipesFromAllUsers.css';
 
 function AllMyRecipesHome() {
@@ -10,6 +12,16 @@ function AllMyRecipesHome() {
 
   const apiUrl = import.meta.env.VITE_API_URL;
   console.log('API URL:', apiUrl);
+
+  const navigate = useNavigate();
+
+  function handleChange(id) {
+    navigate(`/view-recipe/${id}`);
+  }
+
+  const handleEditClick = (id) => {
+    navigate(`/edit-recipe/${id}`); // Redirects to EditRecipe component
+  };
 
   // Fetch recipes by the author's username
   const getRecipesByAuthor = async () => {
@@ -95,8 +107,18 @@ function AllMyRecipesHome() {
                 alt={recipe.recipeTitle}
                 className="image"
               />
-              <button className="view-button">View</button>
-              <button className="edit-button">Edit</button>
+              <button
+                className="view-button"
+                onClick={() => handleChange(recipe._id)}
+              >
+                View
+              </button>
+              <button
+                className="edit-button"
+                onClick={() => handleEditClick(recipe._id)} // Navigate to edit page
+              >
+                Edit
+              </button>
               <button className="delete-button">Delete</button>
             </div>
           ))}
