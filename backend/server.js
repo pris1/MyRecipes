@@ -5,6 +5,7 @@ const dbconnection = require('./config/connection');
 const mongoose = require('mongoose');
 
 const recipeRoutes = require('./routes/recipeRoutes');
+const userRoutes = require('./routes/userRoutes');
 
 //initializing the express and port
 const app = express();
@@ -25,6 +26,7 @@ app.use(cors());
 //_____________post/get recipe________________________
 //using app.use to mount router files
 app.use('/recipes', recipeRoutes);
+app.use('/users', userRoutes);
 
 // General error handling (for unmatched routes)
 app.use((req, res, next) => {
