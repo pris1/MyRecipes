@@ -89,14 +89,68 @@ const getRecipeById = async (req, res) => {
     const id = req.params.id;
     const recipe = await Recipe.findById(id);
 
-    if (!recipe) {
-      return res.status(404).json({ msg: 'Recipe not found' });
-    }
-
     res.status(200).json(recipe);
   } catch (error) {
     console.error('Error fetching recipe:', error);
-    res.status(500).json({ msg: 'Error retrieving recipe', error: error.message });
+    res
+      .status(500)
+      .json({ msg: 'Error retrieving recipe', error: error.message });
+  }
+};
+
+//___________update a recipe______________
+const updateRecipe = async (req, res) => {
+  try {
+    const recipeId = req.params.id;
+
+    // Get updated fields from the request body
+    const newValue = req.body;
+
+    isRecipeFound = await Recipe.findById(recipeId);
+    if (isRecipeFound) {
+      const updatedRecipe = await Recipe.findByIdAndUpdate(recipeId, newValue, {
+        new: true,
+      });
+
+      // If no recipe is found with the given ID
+      if (!updatedRecipe) {
+        return res.status(404).json({ msg: 'Recipe not found' });
+      }
+
+      return res
+        .status(200)
+        .json({ msg: 'Recipe updated successfully', updatedRecipe });
+    }
+  } catch (error) {
+    console.error('Error fetching recipe:', error);
+    return res.status(500).send({
+      msg: 'Unable to update the book. Our server is currently down. Please try again later.',
+      status: false,
+    });
+  }
+};
+
+const deleteRecipe = async (req, res) => {
+  try {
+    const id = req.params.id;
+    console.log('Deleting recipe with ID:', id); // Log the received ID
+
+    const isRecipeFound = await Recipe.findById(id);
+
+    if (isRecipeFound) {
+      const deletedRecipe = await Recipe.findByIdAndDelete(id);
+      return res
+        .status(200)
+        .json({ msg: 'Deleted successfully', deletedId: deletedRecipe._id });
+    } else {
+      return res.status(400).json({ msg: 'Recipe not found' });
+    }
+  } catch (error) {
+    return res.status(500).json({
+      msg: 'Unable to delete the recipe.Our server is currently down.',
+      status: false,
+      error: error.message,
+    });
   }
 };
 
@@ -105,4 +159,6 @@ module.exports = {
   getRecipesFromAllUsers,
   getRecipesByAuthor,
   getRecipeById,
+  updateRecipe,
+  deleteRecipe,
 };

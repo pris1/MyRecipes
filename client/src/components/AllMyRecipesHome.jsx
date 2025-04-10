@@ -23,6 +23,29 @@ function AllMyRecipesHome() {
     navigate(`/edit-recipe/${id}`); // Redirects to EditRecipe component
   };
 
+  const handleDelete = async (id) => {
+    try {
+      // Use the apiUrl from the environment variable to make the DELETE request
+      const response = await axios.delete(`${apiUrl}/recipes/delete/${id}`);
+
+      // Check if the response status is successful (status 200-299)
+      if (response.status === 200) {
+        console.log(response.data.msg); // "Deleted successfully"
+
+        alert('Recipe deleted successfully!'); // Show a success message
+        // Optionally, update your state to remove the deleted recipe
+        setRecipes((prevRecipes) =>
+          prevRecipes.filter((recipe) => recipe._id !== id)
+        );
+      } else {
+        console.error('Failed to delete recipe:', response.status);
+      }
+    } catch (error) {
+      // Handle any errors that occur during the request
+      console.error('Error deleting recipe:', error);
+    }
+  };
+
   // Fetch recipes by the author's username
   const getRecipesByAuthor = async () => {
     if (!author.trim()) return; // Don't search if author is empty
@@ -119,7 +142,12 @@ function AllMyRecipesHome() {
               >
                 Edit
               </button>
-              <button className="delete-button">Delete</button>
+              <button
+                className="delete-button"
+                onClick={() => handleDelete(recipe._id)}
+              >
+                Delete
+              </button>
             </div>
           ))}
         </div>
