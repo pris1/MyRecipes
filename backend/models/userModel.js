@@ -2,9 +2,22 @@ const mongoose = require("mongoose");
 
 //______________userSchema__________
 const userSchema = new mongoose.Schema({
-  username: String,
-  email: String,
-  password: String,
+  username: {
+    type: String,
+    required: true,
+    trim: true,
+  },
+  email: {
+    type: String,
+    required: true,
+    unique: true, // Helps enforce unique users (at DB level)
+    trim: true,
+    lowercase: true,
+  },
+  password: {
+    type: String,
+    required: true,
+  },
   role: {
     type: String,
     enum: ['user', 'admin'],
@@ -16,6 +29,9 @@ const userSchema = new mongoose.Schema({
       ref: 'Recipe',
     },
   ],
+},
+{
+  timestamps: true
 });
 
 //________________user model____________

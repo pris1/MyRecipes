@@ -19,7 +19,7 @@ const saltRounds = Number(process.env.SALT_ROUNDS) || 10;
 5. Return a success message confirming that the user has been successfully registered.
  */
 
-const createUser = async (req, res) => {
+const registerUser = async (req, res) => {
   try {
     const { username, email, password } = req.body;
     if (!username || !email || !password) {
@@ -49,9 +49,9 @@ const createUser = async (req, res) => {
 
     return res.status(200).json({ msg: 'Registered successfully' });
   } catch (error) {
-    console.error('Error creating user:', error);
-    res.status(500).json({ msg: 'Failed to create user', error });
+    console.error('Error registering user:', error);
+    res.status(500).json({ msg: 'Failed to register user', error });
   }
 };
 
-module.exports = { createUser };
+module.exports = { registerUser };
