@@ -40,14 +40,14 @@ function FullRecipeView() {
             className="image"
           />
           <div className="button-group">
-            <button className="edit-button">Edit</button>
+            {/* <button className="edit-button">Edit</button>
             <button className="delete-button">Delete</button>
             <button
               className="back-to-home-button"
               onClick={() => navigate(-1)}
             >
               Back to Home
-            </button>
+            </button> */}
           </div>
         </div>
 

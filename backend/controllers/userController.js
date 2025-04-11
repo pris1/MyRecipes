@@ -1,6 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const bcrypt = require('bcrypt');
+const jwt = require('jsonwebtoken');
 
 const User = require('../models/userModel');
 
@@ -54,4 +55,68 @@ const registerUser = async (req, res) => {
   }
 };
 
-module.exports = { registerUser };
+// ______________Login a user____________
+/**
+1. Check if both the email and password are provided.
+   - If either field is missing, return an error message stating that both fields are required.
+2. Check if there is a user in the database with the provided email.[PRISCA IF THE USER IS ALREADY REGISTERED FINDONE({EMAIL}) ]
+   - If no such user is found, return an error message saying "User not found, please register first."
+   - If the user is found, proceed to the next step.
+3. Compare the entered password with the hashed password stored in the database.
+   - If the passwords match, generate a session token (like a JWT) that includes the user's ID and username.
+   - Send the token back as part of the response. This token can be used for future authentication requests.
+   - If the password does not match, return an error message saying "Wrong password."
+ */
+
+const loginUser = async function (req, res) {
+  try {
+    const { email, password } = req.body;
+    if (!email || !password) {
+      return res.json({ msg: `All fields are required` });
+    }
+
+    // Check if the user exists
+    let alreadyRegisteredUser = await User.findOne({ email });
+
+    if (!alreadyRegisteredUser) {
+      return res
+        .status(404)
+        .json({ msg: 'User not found, please register first.' });
+    }
+
+    // Compare password
+    const isPasswordCorrect = await bcrypt.compare(
+      password,
+      alreadyRegisteredUser.password
+    );
+
+    if (!isPasswordCorrect) {
+      return res.status(401).json({
+        msg: 'Wrong password',
+      });
+    }
+
+    //_______________token_____________________
+    // Generate JWT token
+    let payload = {
+      userId: alreadyRegisteredUser._id,
+      email: alreadyRegisteredUser.email,
+    };
+
+    const token = jwt.sign(payload, process.env.SECRET_KEY, {
+      expiresIn: '1h',
+    });
+    res.status(200).json({
+      msg: 'Login successful',
+      token,
+    });
+  } catch (error) {
+    console.error('Error logging in:', error);
+    res.status(500).json({ msg: 'Login failed', error: error.message });
+  }
+};
+
+module.exports = {
+  registerUser,
+  loginUser,
+};
