@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import axios from 'axios';
 
+import '../styles/Register.css';
+
 function Register() {
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
@@ -40,7 +42,7 @@ function Register() {
       const res = await axios.post(`${apiUrl}/users/register`, newUserInfo);
       setMessage('Registration successful!'); // Show success message
 
-      // ✅ Clear input fields
+      // Clear input fields
       setUsername('');
       setEmail('');
       setPassword('');
@@ -53,8 +55,9 @@ function Register() {
   }
 
   return (
-    <div className="register-form">
+    <div>
       <form onSubmit={handleRegister}>
+        <h3>Register</h3>
         <input
           type="text"
           name="username"
@@ -77,6 +80,7 @@ function Register() {
           onChange={handleChange}
         />
         <input type="submit" value="Register" />
+        <p>Already have an account? Login</p>
       </form>
       {/* Display success or error messages */}
       {message && <p>{message}</p>}
