@@ -32,35 +32,15 @@ body {
   color: black;
 }
 
-/* Ensure .main-content grows and takes the remaining space */
-.main-content {
-  padding-top: 80px; /* Adjust this if your navbar height changes */
-  flex-grow: 1; /* Content expands to fill available space */
-  padding-left: 0; /* Add if necessary */
-  padding-right: 0; /* Add if necessary */
-}
-
-/* Footer styling */
-.footer {
-  background-color: #333;
-  color: white;
-  text-align: center;
-  padding: 20px 0; /* No left/right padding */
-  width: 100vw; /*Full width*/
-  margin: 0;
-  position: relative;
-  margin-top: auto;
-}
-
 /* Navbar Styling */
 .navbar {
+  width: 100vw; /* Full viewport width */
+  margin: 0;
+  padding: 10px 0; /* No side padding */
   background-color: #a6cb12;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 0; /* Only top & bottom padding */
-  width: 100vw;
-  /* margin: 0; */
   position: fixed;
   top: 0;
   left: 0;
@@ -89,4 +69,29 @@ body {
   text-decoration: none;
   color: white;
   font-size: 16px;
+}
+
+/* Ensure .main-content grows and takes the remaining space */
+.main-content {
+  padding-top: 100px; /* Match navbar height */
+  padding-left: 1rem;
+  padding-right: 1rem;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Center items horizontally if needed */
+  min-height: calc(100vh - 140px); /* Leave space for navbar and footer */
+  box-sizing: border-box;
+}
+
+/* Footer styling */
+.footer {
+  background-color: #333;
+  color: white;
+  text-align: center;
+  padding: 20px 0; /* No left/right padding */
+  width: 100vw; /*Full width*/
+  margin: 0;
+  position: relative;
+  margin-top: auto;
 }

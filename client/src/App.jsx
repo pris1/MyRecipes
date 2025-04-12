@@ -33,13 +33,10 @@ function App() {
             <Route path="/" element={<Navigate to="/home" />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
-            <Route path="/home" element={<AllMyRecipesHome />} />
+            <Route path="/myrecipes" element={<AllMyRecipesHome />} />
             <Route path="/favorites" element={<Favorites />} />
             <Route path="/add-recipe" element={<AddRecipe />} />
-            <Route
-              path="/community"
-              element={<CommunityRecipesFromAllUsers />}
-            />
+            <Route path="/home" element={<CommunityRecipesFromAllUsers />} />
             <Route path="/logout" element={<Logout />} />
             <Route path="/view-recipe/:id" element={<FullRecipeView />} />
             <Route path="/edit-recipe/:id" element={<EditRecipe />} />

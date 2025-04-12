@@ -21,7 +21,7 @@ function Navbar() {
 
       <ul className="my-recipes">
         <li>
-          <Link to="/home">Home (My Recipes)</Link>
+          <Link to="/myrecipes">My Recipes</Link>
         </li>
         <li>
           <Link to="/favorites">Favorites</Link>
@@ -33,14 +33,13 @@ function Navbar() {
 
       <ul>
         <li>
-          <Link to="/community">Community Recipes</Link>
+          <Link to="/home">Community Recipes</Link>
         </li>
       </ul>
 
       <div className="logout">
         <Link to="/logout">Logout</Link>
       </div>
-
     </div>
   );
 }
