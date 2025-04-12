@@ -12,10 +12,10 @@ function Login() {
 
   const navigate = useNavigate();
 
-    //handlechange text
-function handleTextRegister() {
-  navigate("/register");
-}
+  //handlechange text
+  function handleTextRegister() {
+    navigate('/register');
+  }
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -49,10 +49,12 @@ function handleTextRegister() {
       // Clear input fields
       setEmail('');
       setPassword('');
-
+      // console.log(res);
       // console.log(res.data);
       // console.log(res.data.msg);
-
+      console.log(res.data.token);
+      
+      localStorage.setItem('token', res.data.token);
       navigate('/myrecipes');
     } catch (error) {
       setMessage('An error occurred. Please try again.'); // Show error message
@@ -78,7 +80,10 @@ function handleTextRegister() {
           onChange={handleChange}
         />
         <input type="submit" value="Login" />
-        <p>Don`t have an account? <span onClick={handleTextRegister}>Register</span></p>
+        <p>
+          Don`t have an account?{' '}
+          <span onClick={handleTextRegister}>Register</span>
+        </p>
       </form>
       {/* Display success or error messages */}
       {message && <p>{message}</p>}
