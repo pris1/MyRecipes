@@ -97,7 +97,7 @@ function AllMyRecipesHome() {
   }, [author]); // Only trigger effect when `author` changes
 
   return (
-    <div>
+    <div className="main-content">
       <h3>My Recipes</h3>
 
       {/* Author search input */}

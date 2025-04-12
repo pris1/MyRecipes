@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 
 import '../styles/Register.css';
 
@@ -10,6 +11,13 @@ function Register() {
   const [message, setMessage] = useState('');
 
   const apiUrl = import.meta.env.VITE_API_URL;
+
+  const navigate = useNavigate();
+
+  //handlechange text
+  function handleTextLogin() {
+    navigate('/login');
+  }
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -80,7 +88,9 @@ function Register() {
           onChange={handleChange}
         />
         <input type="submit" value="Register" />
-        <p>Already have an account? Login</p>
+        <p>
+          Already have an account? <span onClick={handleTextLogin}>Login</span>
+        </p>
       </form>
       {/* Display success or error messages */}
       {message && <p>{message}</p>}

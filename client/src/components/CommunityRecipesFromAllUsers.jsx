@@ -40,7 +40,7 @@ function CommunityRecipesFromAllUsers() {
 
   return (
     <div>
-      <h3>Welcome to our community's recipes!</h3>
+      <h3>Community's recipes. Login to add, edit and delete</h3>
 
       <div className="search-container">
         <input type="text" id="search" placeholder="Search recipes..." />
