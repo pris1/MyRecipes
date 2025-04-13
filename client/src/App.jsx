@@ -11,6 +11,7 @@ import AllMyRecipesHome from './components/AllMyRecipesHome';
 import Favorites from './components/Favorites';
 import AddRecipe from './components/AddRecipe';
 import CommunityRecipesFromAllUsers from './components/CommunityRecipesFromAllUsers';
+import CommunityLanding from './components/CommunityLanding';
 import FullRecipeView from './components/FullRecipeView';
 import EditRecipe from './components/EditRecipe';
 import Logout from './components/Logout';
@@ -36,7 +37,12 @@ function App() {
             <Route path="/myrecipes" element={<AllMyRecipesHome />} />
             <Route path="/favorites" element={<Favorites />} />
             <Route path="/add-recipe" element={<AddRecipe />} />
-            <Route path="/home" element={<CommunityRecipesFromAllUsers />} />
+            <Route path="/home" element={<CommunityLanding />} />
+            <Route
+              path="/community-recipes"
+              element={<CommunityRecipesFromAllUsers />}
+            />
+
             <Route path="/logout" element={<Logout />} />
             <Route path="/view-recipe/:id" element={<FullRecipeView />} />
             <Route path="/edit-recipe/:id" element={<EditRecipe />} />
