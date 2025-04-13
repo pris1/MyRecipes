@@ -73,6 +73,7 @@ body {
 
 /* Ensure .main-content grows and takes the remaining space */
 .main-content {
+  margin-top: 20px; /* Adjust this based on the navbar height */
   padding-top: 100px; /* Match navbar height */
   padding-left: 1rem;
   padding-right: 1rem;

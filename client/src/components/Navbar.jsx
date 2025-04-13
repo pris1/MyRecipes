@@ -33,7 +33,7 @@ function Navbar() {
 
       <ul>
         <li>
-          <Link to="/home">Community Recipes</Link>
+          <Link to="/community-recipes">Community Recipes</Link>
         </li>
       </ul>
 
