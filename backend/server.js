@@ -1,4 +1,3 @@
-//importing the express module
 const express = require('express');
 const cors = require('cors');
 const dbconnection = require('./config/connection');
@@ -7,28 +6,32 @@ const mongoose = require('mongoose');
 const recipeRoutes = require('./routes/recipeRoutes');
 const userRoutes = require('./routes/userRoutes');
 
-//initializing the express and port
+// Initialize the express app
 const app = express();
+
+// Enable CORS with explicit configuration for your frontend domain
+const corsOptions = {
+  origin: 'https://myrecipesaregood.netlify.app', // your frontend domain
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  credentials: true, // if you need to send cookies or authorization headers
+};
+
+// Apply the CORS middleware globally
+app.use(cors(corsOptions));
 
 // Health check endpoint
 app.get('/health', (req, res) => {
-  res.status(200).send('OK'); // Respond with status 200 to confirm the server is healthy
+  res.status(200).send('OK');
 });
 
-// Use environment variable
-const port = process.env.PORT || 4000;
-
-//middleware/parser
+// Middleware to parse JSON bodies
 app.use(express.json());
-// Enable CORS for all origins
-app.use(cors());
 
-//_____________post/get recipe________________________
-//using app.use to mount router files
+// Use your routes
 app.use('/recipes', recipeRoutes);
 app.use('/users', userRoutes);
 
-// General error handling (for unmatched routes)
+// Handle unmatched routes
 app.use((req, res, next) => {
   res.status(404).json({ msg: 'Route not found' });
 });
@@ -39,11 +42,12 @@ app.use((err, req, res, next) => {
   res.status(500).json({ msg: 'Something went wrong!', error: err.message });
 });
 
-//app is listening on the port below
-app.listen(4000, (err) => {
+// Start the server
+const port = process.env.PORT || 4000;
+app.listen(port, (err) => {
   if (err) {
     console.error('Error starting server:', err);
   } else {
-    console.log(`Server is start listening on port ${port}`);
+    console.log(`Server is listening on port ${port}`);
   }
 });

@@ -70,6 +70,7 @@ const registerUser = async (req, res) => {
 
 const loginUser = async function (req, res) {
   try {
+    console.log('Login request:', req.body);
     const { email, password } = req.body;
     if (!email || !password) {
       return res.json({ msg: `All fields are required` });
