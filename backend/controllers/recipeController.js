@@ -1,8 +1,11 @@
 const Recipe = require('../models/recipeModel');
+const verifyToken = require('../authMiddelware/auth.js');
 
 //_____________post recipe________________________
 const createRecipe = async (req, res) => {
   try {
+    const userId = req.user.userId;
+
     const {
       recipeTitle,
       recipeCategory,
@@ -10,20 +13,17 @@ const createRecipe = async (req, res) => {
       steps,
       recipeImage, // URL of image
       sourceType,
-      author,
-      // author: const author = req.user._id this id will come from the token,
     } = req.body;
 
     // Create the new recipe with the provided data
     let newRecipe = new Recipe({
-      recipeTitle,
-      recipeCategory,
-      ingredients,
-      steps,
-      recipeImage: recipeImage || '', // Ensure recipeImage is a URL, or set to empty string if not provided
-      sourceType,
-      author,
-      // author: const author = req.user._id this id will come from the token,
+      recipeTitle, //from the req.body
+      recipeCategory, //from the req.body
+      ingredients, //from the req.body
+      steps, //from the req.body
+      recipeImage: recipeImage || '', // Ensure recipeImage is a URL, or set to empty string if not provided//from the req.body
+      sourceType, //from the req.body
+      author: userId, //from the token ie req.user=decodedToken=playload objecct added to the request object
     });
 
     // Save the new recipe to the database

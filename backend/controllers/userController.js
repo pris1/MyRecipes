@@ -100,6 +100,7 @@ const loginUser = async function (req, res) {
     // Generate JWT token
     let payload = {
       userId: alreadyRegisteredUser._id,
+      username: alreadyRegisteredUser.username,
       email: alreadyRegisteredUser.email,
     };
 

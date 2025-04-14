@@ -41,14 +41,10 @@ const recipeSchema = new mongoose.Schema(
       ],
       required: true,
     },
-    // author: {
-    //   type: mongoose.Types.ObjectId,
-    //   ref: 'User',
-    //   required: true,
-    // },
     author: {
-      type: String,
-      required: true, // Fix: moved required inside the author field object
+      type: mongoose.Types.ObjectId,
+      ref: 'User',
+      required: true,
     },
   },
   { timestamps: true }
