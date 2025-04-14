@@ -54,10 +54,6 @@ function AddRecipes() {
       formErrors.sourceType = 'Source Type is required';
       isValid = false;
     }
-    if (!recipeInfo.author) {
-      formErrors.author = 'Author is required';
-      isValid = false;
-    }
     if (!recipeInfo.recipeImage) {
       formErrors.recipeImage = 'Recipe Image URL is required';
       isValid = false;
@@ -75,7 +71,17 @@ function AddRecipes() {
     // Send the form data to the backend
     try {
       const apiUrl = import.meta.env.VITE_API_URL; // Assuming you're using an environment variable for the API URL
-      const response = await axios.post(`${apiUrl}/recipes/create`, recipeInfo);
+
+      //extracting the token from the localstorage/browser
+      const response = await axios.post(
+        `${apiUrl}/recipes/create`,
+        recipeInfo,
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('token')}`,
+          },
+        }
+      );
 
       if (response.data && response.data.msg) {
         setMessages({ success: response.data.msg, error: '' });
@@ -185,22 +191,14 @@ function AddRecipes() {
           </select>
         </div>
 
-        {/* Author */}
-        <div>
-          <label htmlFor="author">Author</label>
-          <input
-            type="text"
-            id="author"
-            placeholder="Enter e.g. Mary Petros"
-            name="author"
-            value={recipeInfo.author}
-            onChange={handleChange}
-          />
-        </div>
-
         {/* Submit Button */}
         <button type="submit">Create Recipe</button>
       </form>
+      {/* <img
+        src="/images/strawberry.png"
+        alt="Strawberry"
+        className="corner-fruit"
+      /> */}
 
       {/* Success/Error Message */}
       {messages.success && <p style={{ color: 'green' }}>{messages.success}</p>}

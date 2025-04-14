@@ -1,44 +1,58 @@
+/* General Body Styling */
 body {
-  margin: 0; /* Remove default margin around the body */
-  padding: 0; /* Remove any default padding */
-  overflow-x: hidden; /* Prevent horizontal scrolling */
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden; /* To avoid horizontal scroll */
 }
 
-/* Set the background color for the navbar */
+/* Navbar Styling */
 .navbar {
-  background-color: #a6cb12;
-  /* background-color: #e00543 !important; */
+  background-color: #a6cb12; /* Navbar background */
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 0; /* Only top & bottom padding */
+  padding: 10px 20px; /* Top and bottom padding for the navbar */
   width: 100%;
-  position: fixed; /* Or fixed, depending on your preference */
+  position: fixed;
   top: 0;
   left: 0;
   z-index: 1000; /* Ensure navbar stays on top */
 }
 
-/* Styling for the <ul> inside navbar */
+/* Logo Styling */
+.navbar .logo {
+  font-size: 2.5rem; /* Larger font size for the logo */
+  font-weight: bold;
+  color: #fff; /* Logo color */
+  text-transform: uppercase; /* Make it more professional */
+  margin-right: 30px; /* Add space between logo and navbar items */
+  padding-left: 15px; /* Space from the left */
+}
+
+.navbar .logo a {
+  text-decoration: none;
+  color: inherit; /* Make sure the color of the logo link inherits */
+}
+
+/* Navbar Items */
 ul {
   display: flex;
   list-style: none;
   margin: 0;
   padding: 0;
-  gap: 20px; /* spacing between nav items */
+  gap: 20px; /* Gap between nav items */
 }
 
-/* Styling for individual links */
-a {
-  text-decoration: none; /* Remove underline from links */
-  color: white; /* Text color */
+ul li a {
+  text-decoration: none;
+  color: white;
   font-size: 16px;
 }
 
-/* Hover effect for links */
-a:hover {
-  color: #333; /* Change text color on hover */
-  background-color: #fff; /* Optional background color on hover */
-  padding: 5px 10px; /* Add padding on hover */
+/* Hover Effect for Navbar Links */
+ul li a:hover {
+  color: #333; /* Change color of link */
+  background-color: #fff; /* Background color change on hover */
+  padding: 5px 10px; /* Padding when hovering */
   border-radius: 5px; /* Rounded corners on hover */
 }
