@@ -71,6 +71,17 @@ body {
   font-size: 16px;
 }
 
+.corner-fruit {
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  width: 60px;
+  height: auto;
+  z-index: 50;
+  opacity: 0.95;
+}
+
+
 /* Ensure .main-content grows and takes the remaining space */
 .main-content {
   margin-top: 20px; /* Adjust this based on the navbar height */

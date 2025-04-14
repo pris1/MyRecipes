@@ -9,9 +9,10 @@ const {
   updateRecipe,
   deleteRecipe, // Updated to match the function name in controller
 } = require('../controllers/recipeController');
+const verifyToken = require('../authMiddelware/auth');
 
 // Recipe routes
-router.post('/create', createRecipe);
+router.post('/create', verifyToken, createRecipe);
 
 router.get('/', getRecipesFromAllUsers); // This matches the controller function name
 router.get('/by-author', getRecipesByAuthor);
