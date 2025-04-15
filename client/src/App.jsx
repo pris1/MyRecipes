@@ -7,7 +7,7 @@ import Footer from './components/Footer';
 // Import other components for routes
 import Login from './components/Login';
 import Register from './components/Register';
-import AllMyRecipesHome from './components/AllMyRecipesHome';
+import GetRecipesByAuthor from './components/getRecipesByAuthor';
 import Favorites from './components/Favorites';
 import AddRecipe from './components/AddRecipe';
 import CommunityRecipesFromAllUsers from './components/CommunityRecipesFromAllUsers';
@@ -34,7 +34,7 @@ function App() {
             <Route path="/" element={<Navigate to="/home" />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
-            <Route path="/myrecipes" element={<AllMyRecipesHome />} />
+            <Route path="/myrecipes" element={<GetRecipesByAuthor />} />
             <Route path="/favorites" element={<Favorites />} />
             <Route path="/add-recipe" element={<AddRecipe />} />
             <Route path="/home" element={<CommunityLanding />} />
