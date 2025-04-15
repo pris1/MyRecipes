@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+require('dotenv').config(); // loads env vars into process.env
 const dbconnection = require('./config/connection');
 const mongoose = require('mongoose');
 
@@ -10,8 +11,9 @@ const userRoutes = require('./routes/userRoutes');
 const app = express();
 
 // Enable CORS with explicit configuration for your frontend domain
+// benefits of this setup Works locally with your React dev server (http://localhost:5173) and Works on production with your Netlify frontend
 const corsOptions = {
-  origin: 'https://myrecipesaregood.netlify.app', // your frontend domain
+  origin: process.env.FRONTEND_URL || 'http://localhost:5173', // frontend domain
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   credentials: true, // if you need to send cookies or authorization headers
 };

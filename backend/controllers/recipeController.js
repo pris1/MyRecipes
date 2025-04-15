@@ -82,7 +82,7 @@ const getRecipesByAuthor = async (req, res) => {
   }
 };
 
-//_______________get a single recipe by id_______________________________
+//_______________get a single recipe by id for the viewFullRecipe button frontend_______________________________
 const getRecipeById = async (req, res) => {
   try {
     // const { id } = req.params;
@@ -98,7 +98,7 @@ const getRecipeById = async (req, res) => {
   }
 };
 
-//___________update a recipe______________
+//___________update a recipe for the edit button in the frontend______________
 const updateRecipe = async (req, res) => {
   try {
     const recipeId = req.params.id;
@@ -130,6 +130,7 @@ const updateRecipe = async (req, res) => {
   }
 };
 
+//___________________for the delete recipe button in the frontend________________________________
 const deleteRecipe = async (req, res) => {
   try {
     const id = req.params.id;
