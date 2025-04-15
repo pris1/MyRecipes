@@ -63,19 +63,30 @@ const getRecipesFromAllUsers = async (req, res) => {
   }
 };
 
-// Get recipes by a specific author with pagination
+//____________________-Get recipes by a specific author with pagination________________
 const getRecipesByAuthor = async (req, res) => {
   try {
-    const author = req.query.author?.trim();
+    const userId = req.user.userId;
 
-    // Build a query object only if author is provided
-    const query = author ? { author: new RegExp(`^${author}$`, 'i') } : {};
+    // Pagination Parameters
+    const page = parseInt(req.query.page) || 1;
+    const limit = parseInt(req.query.limit) || 3;
 
-    const recipes = await Recipe.find(query);
+    const skip = (page - 1) * limit;
+
+    // Retrieve the recipes for the user with pagination
+    const totalCount = await Recipe.countDocuments({ author: userId });
+    const totalPages = Math.ceil(totalCount / limit);
+
+    const userRecipes = await Recipe.find({ author: userId })
+      .skip(skip)
+      .limit(limit)
+      .sort({ createdAt: -1 });
 
     res.status(200).json({
-      msg: 'Recipes retrieved successfully',
-      recipes,
+      msg: 'Recipes successfully retrieved',
+      userRecipes,
+      totalPages,
     });
   } catch (error) {
     res.status(500).json({ msg: 'Error retrieving recipes', error });
