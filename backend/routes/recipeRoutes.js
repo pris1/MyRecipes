@@ -15,7 +15,8 @@ const verifyToken = require('../authMiddelware/auth');
 router.post('/create', verifyToken, createRecipe);
 
 router.get('/', getRecipesFromAllUsers); // This matches the controller function name
-router.get('/by-author', getRecipesByAuthor);
+// router.get('/by-author', getRecipesByAuthor);
+router.get("/user", verifyToken, getRecipesByAuthor);
 router.get('/:id', getRecipeById); //route for the viewFullrecipe component in React and or view button on the frontend
 
 router.put('/update/:id', updateRecipe);
