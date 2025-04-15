@@ -101,7 +101,7 @@ function AllMyRecipesHome() {
       <h3>My Recipes</h3>
 
       {/* Author search input */}
-      <div className="search-container">
+      {/* <div className="search-container">
         <input
           type="text"
           placeholder="Search by author's username"
@@ -111,6 +111,10 @@ function AllMyRecipesHome() {
         <button onClick={handleSearchClick} className="search-button">
           Search
         </button>
+      </div> */}
+      <div className="search-container">
+        <input type="text" id="search" placeholder="Search recipes..." />
+        <button className="get-api-button">Get API recipe</button>
       </div>
 
       {/* Display loading, error, or recipes */}
