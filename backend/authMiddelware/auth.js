@@ -7,7 +7,9 @@ const verifyToken = async (req, res, next) => {
 
   //checking if there is a token
   if (!authHeader) {
-    res.status(401).json({ msg: 'Unauthorized user. No token provided.' });
+    return res
+      .status(401)
+      .json({ msg: 'Unauthorized user. No token provided.' });
   }
 
   const clientToken = authHeader.split(' ')[1];
