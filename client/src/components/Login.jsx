@@ -7,12 +7,12 @@ function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState('');
+  const [loading, setLoading] = useState(false); // Loading state
 
   const apiUrl = import.meta.env.VITE_API_URL;
-
   const navigate = useNavigate();
 
-  //handlechange text
+  // Handle text redirection to register page
   function handleTextRegister() {
     navigate('/register');
   }
@@ -23,41 +23,41 @@ function Login() {
     if (name === 'password') setPassword(value);
   }
 
-  //form validation
+  // Form validation
   function validationForm() {
     if (!email || !password) {
       setMessage('Please fill in all fields');
+      return false; // Validation fails
     }
-    return false;
+    return true; // Validation passes
   }
 
   async function handleLogin(e) {
     e.preventDefault();
+
+    // Validate the form before submitting
+    if (!validationForm()) {
+      return;
+    }
+
+    setLoading(true); // Show loading state
+
     try {
       const UserInfo = {
         email,
         password,
       };
-      if (email === '' || password === '') {
-        setMessage('Please fill in all fields');
-        return; // Exit early if fields are not filled
-      }
 
       const res = await axios.post(`${apiUrl}/users/login`, UserInfo);
-      setMessage('Login successful!'); // Show success message
-
-      // Clear input fields
+      setMessage('Login successful!');
       setEmail('');
       setPassword('');
-      // console.log(res);
-      // console.log(res.data);
-      // console.log(res.data.msg);
-      console.log(res.data.token);
-
       localStorage.setItem('token', res.data.token);
       navigate('/my-recipes');
     } catch (error) {
-      setMessage('An error occurred. Please try again.'); // Show error message
+      setMessage('An error occurred. Please try again.');
+    } finally {
+      setLoading(false); // Hide loading state
     }
   }
 
@@ -79,14 +79,17 @@ function Login() {
           value={password}
           onChange={handleChange}
         />
-        <input type="submit" value="Login" />
+        <input
+          type="submit"
+          value={loading ? 'Logging in...' : 'Login'}
+          disabled={loading}
+        />
         <p>
-          Don`t have an account?{' '}
+          Don’t have an account?{' '}
           <span onClick={handleTextRegister}>Register</span>
         </p>
       </form>
-      {/* Display success or error messages */}
-      {message && <p>{message}</p>}
+      {message && <p>{message}</p>} {/* Display messages */}
     </div>
   );
 }
