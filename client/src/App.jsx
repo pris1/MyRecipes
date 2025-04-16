@@ -7,7 +7,7 @@ import Footer from './components/Footer';
 // Import other components for routes
 import Login from './components/Login';
 import Register from './components/Register';
-import GetRecipesByAuthor from './components/getRecipesByAuthor';
+import GetRecipesByAuthor from './components/GetRecipesByAuthor';
 import Favorites from './components/Favorites';
 import AddRecipe from './components/AddRecipe';
 import CommunityRecipesFromAllUsers from './components/CommunityRecipesFromAllUsers';
