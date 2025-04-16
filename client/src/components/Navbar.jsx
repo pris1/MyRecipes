@@ -39,7 +39,7 @@ function Navbar() {
         {token ? (
           <>
             <li>
-              <Link to="/myrecipes">My Recipes</Link>
+              <Link to="/my-recipes">My Recipes</Link>
             </li>
             <li>
               <Link to="/favorites">Favorites</Link>

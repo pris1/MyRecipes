@@ -34,7 +34,7 @@ function App() {
             <Route path="/" element={<Navigate to="/home" />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
-            <Route path="/myrecipes" element={<GetRecipesByAuthor />} />
+            <Route path="/my-recipes" element={<GetRecipesByAuthor />} />
             <Route path="/favorites" element={<Favorites />} />
             <Route path="/add-recipe" element={<AddRecipe />} />
             <Route path="/home" element={<CommunityLanding />} />

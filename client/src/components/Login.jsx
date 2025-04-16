@@ -53,9 +53,9 @@ function Login() {
       // console.log(res.data);
       // console.log(res.data.msg);
       console.log(res.data.token);
-      
+
       localStorage.setItem('token', res.data.token);
-      navigate('/myrecipes');
+      navigate('/my-recipes');
     } catch (error) {
       setMessage('An error occurred. Please try again.'); // Show error message
     }
