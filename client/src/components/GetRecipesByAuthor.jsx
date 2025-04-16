@@ -25,15 +25,28 @@ function GetRecipesByAuthor() {
   };
 
   const handleDelete = async (id) => {
+    // Show a confirmation dialog before proceeding with the deletion
+    const isConfirmed = window.confirm(
+      'Are you sure you want to delete this recipe?'
+    );
+
+    if (!isConfirmed) {
+      return; // If the user cancels, don't proceed with the deletion
+    }
     try {
       // Use the apiUrl from the environment variable to make the DELETE request
-      const response = await axios.delete(`${apiUrl}/recipes/delete/${id}`);
+      const response = await axios.delete(`${apiUrl}/recipes/delete/${id}`, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('token')}`,
+        },
+      });
 
       // Check if the response status is successful (status 200-299)
       if (response.status === 200) {
         console.log(response.data.msg); // "Deleted successfully"
 
-        alert('Recipe deleted successfully!'); // Show a success message
+        // alert('Recipe deleted successfully!');
+        // Show a success message
         // Optionally, update your state to remove the deleted recipe
         setRecipes((prevRecipes) =>
           prevRecipes.filter((recipe) => recipe._id !== id)
