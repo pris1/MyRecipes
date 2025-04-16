@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 
 import '../styles/CommunityRecipesFromAllUsers.css';
 
-function AllMyRecipesHome() {
+function GetRecipesByAuthor() {
   const [recipes, setRecipes] = useState([]); // Initialize as an empty array
   const [author, setAuthor] = useState(''); // Store author's username
   const [loading, setLoading] = useState(false); // Loading state
@@ -165,4 +165,4 @@ function AllMyRecipesHome() {
   );
 }
 
-export default AllMyRecipesHome;
+export default GetRecipesByAuthor;
