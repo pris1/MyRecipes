@@ -12,10 +12,21 @@ const app = express();
 
 // Enable CORS with explicit configuration for your frontend domain
 // benefits of this setup Works locally with your React dev server (http://localhost:5173) and Works on production with your Netlify frontend
+const allowedOrigins = [
+  'http://localhost:5173',
+  'https://myrecipesaregood.netlify.app',
+];
+
 const corsOptions = {
-  origin: process.env.FRONTEND_URL || 'http://localhost:5173', // frontend domain
+  origin: function (origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
-  credentials: true, // if you need to send cookies or authorization headers
+  credentials: true,
 };
 
 // Apply the CORS middleware globally
