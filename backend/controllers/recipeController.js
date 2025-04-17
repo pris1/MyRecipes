@@ -113,25 +113,78 @@ const getRecipeById = async (req, res) => {
 const updateRecipe = async (req, res) => {
   try {
     const recipeId = req.params.id;
+    const userId = req.user.userId; // from verifyToken middleware
 
-    // Get updated fields from the request body
-    const newValue = req.body;
-
-    isRecipeFound = await Recipe.findById(recipeId);
-    if (isRecipeFound) {
-      const updatedRecipe = await Recipe.findByIdAndUpdate(recipeId, newValue, {
-        new: true,
-      });
-
-      // If no recipe is found with the given ID
-      if (!updatedRecipe) {
-        return res.status(404).json({ msg: 'Recipe not found' });
+    //1. Blacklist fields that shouldn`t be updated
+    const forbiddenFields = ['_id', 'author', '__v', 'createdAt', 'updatedAt'];
+    for (let field of forbiddenFields) {
+      if (req.body.hasOwnProperty(field)) {
+        return res
+          .status(400)
+          .json({ msg: `Field "${field}" is not allowed to be updated.` });
       }
-
-      return res
-        .status(200)
-        .json({ msg: 'Recipe updated successfully', updatedRecipe });
     }
+
+    // 2. Whitelist the allowed fields from the request bodyExtract fields from the request body
+    const {
+      recipeTitle,
+      recipeCategory,
+      sourceType,
+      recipeImage,
+      ingredients,
+      steps,
+    } = req.body;
+
+    // 3. Validation for required fields
+    if (!recipeTitle || recipeTitle.trim() === '') {
+      return res.status(400).json({ msg: 'Recipe title is required' });
+    }
+    if (!recipeCategory || recipeCategory.trim() === '') {
+      return res.status(400).json({ msg: 'Recipe category is required' });
+    }
+    if (!sourceType || sourceType.trim() === '') {
+      return res.status(400).json({ msg: 'Source type is required' });
+    }
+    if (
+      !ingredients ||
+      !Array.isArray(ingredients) ||
+      ingredients.length === 0
+    ) {
+      return res.status(400).json({ msg: 'Ingredients are required' });
+    }
+    if (!steps || !Array.isArray(steps) || steps.length === 0) {
+      return res.status(400).json({ msg: 'Steps are required' });
+    }
+
+    //  4. Find the recipe Check if the recipe exists find the existing recipe to check if it exists and belongs to user
+    const existingRecipe = await Recipe.findById(recipeId);
+    if (!existingRecipe) {
+      return res.status(404).json({ msg: 'Recipe not found' });
+    }
+
+    // 5. check owners Ensure the logged-in user is the author of the recipeIn MongoDB with Mongoose, author (or any reference to a user) is stored as an ObjectId (a special Mongoose type, not just a plain string).userId, which comes from your token (req.user.userId), is a plain string (like "661f4ba0fd25bcd20413dd9a").So we convert the ObjectId to a string with .toString() to safely compare them.
+    if (existingRecipe.author.toString() !== userId) {
+      return res.status(403).json({ msg: 'Not authorized' });
+    }
+
+    // 6. Build the update object
+    const updatedFields = {
+      recipeTitle,
+      recipeCategory,
+      sourceType,
+      recipeImage,
+      ingredients,
+      steps,
+    };
+
+    // 7. way 2
+    const updatedRecipe = await Recipe.findByIdAndUpdate(
+      recipeId,
+      updatedFields, // instead of passing each field individually
+      { new: true } // return the updated document
+    );
+
+    res.status(200).json({ msg: 'Recipe successfully updated', updatedRecipe });
   } catch (error) {
     console.error('Error fetching recipe:', error);
     return res.status(500).send({

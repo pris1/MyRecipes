@@ -42,6 +42,9 @@ function Navbar() {
               <Link to="/my-recipes">My Recipes</Link>
             </li>
             <li>
+              <Link to="/add-recipe">Add Recipe</Link>
+            </li>
+            <li>
               <Link to="/favorites">Favorites</Link>
             </li>
             <li>

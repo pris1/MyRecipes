@@ -19,7 +19,7 @@ router.get('/', getRecipesFromAllUsers); // This matches the controller function
 router.get('/user', verifyToken, getRecipesByAuthor);
 router.get('/:id', getRecipeById); //route for the viewFullrecipe component in React and or view button on the frontend
 
-router.put('/update/:id', updateRecipe);
+router.put('/update/:id', verifyToken, updateRecipe);
 
 router.delete('/delete/:id', verifyToken, deleteRecipe); //route for the delete button in React
 

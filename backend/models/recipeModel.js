@@ -13,11 +13,11 @@ const recipeSchema = new mongoose.Schema(
       enum: ['Breakfast', 'Lunch', 'Dinner', 'Dessert', 'Soup', 'Snack'],
     },
     ingredients: {
-      type: String,
+      type: [String],//ARRAY of strings
       required: true,
     },
     steps: {
-      type: String,
+      type: [String],//ARRAY of strings
       required: true,
     },
     recipeImage: {
