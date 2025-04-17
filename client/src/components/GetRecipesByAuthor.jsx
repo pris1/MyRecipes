@@ -20,8 +20,8 @@ function GetRecipesByAuthor() {
     navigate(`/view-recipe/${id}`);
   }
 
-  const handleEditClick = (id) => {
-    navigate(`/edit-recipe/${id}`); // Redirects to EditRecipe component
+  const handleEditClick = (recipe) => {
+    navigate(`/edit-recipe/${recipe._id}`, { state: { recipe } }); // Pass the whole recipe object
   };
 
   const handleDelete = async (id) => {
