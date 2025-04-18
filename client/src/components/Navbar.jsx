@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { jwtDecode } from 'jwt-decode';
+import { jwtDecode } from 'jwt-decode'; // Correct import
 
 function Navbar() {
   let token = null;
@@ -10,20 +10,24 @@ function Navbar() {
   try {
     if (localStorage.getItem('token')) {
       token = localStorage.getItem('token');
+      // console.log(token);
       decodedToken = jwtDecode(token);
+      // console.log(decodedToken);
     }
   } catch (error) {
-    console.log('Invalid token:', error);
+    console.log(error);
   }
 
+  //________________handleLogout Function__________
   function handleLogout() {
     try {
+      // if (localStorage.getItem('token')) {is the same as only leaving token as below:
       if (token) {
         localStorage.removeItem('token');
         navigate('/login');
       }
     } catch (error) {
-      console.log('Logout failed:', error);
+      console.log(error);
     }
   }
 
@@ -34,8 +38,7 @@ function Navbar() {
       </div>
 
       <ul className="nav-links">
-        <h4>Welcome{token && ` ${decodedToken && decodedToken.username}`}!</h4>
-
+        <h4>Welcome {decodedToken && decodedToken.email}</h4>
         {token ? (
           <>
             <li>
