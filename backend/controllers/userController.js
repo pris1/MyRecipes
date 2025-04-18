@@ -24,12 +24,12 @@ const registerUser = async (req, res) => {
   try {
     const { username, email, password } = req.body;
     if (!username || !email || !password) {
-      return res.json({ msg: `All fields are required` });
+      return res.status(400).json({ msg: `All fields are required` });
     }
-    let isEmailFound = await User.findOne({ email });
+    const isEmailFound = await User.findOne({ email });
 
     if (isEmailFound) {
-      return res.json({
+      return res.status(409).json({
         msg: 'User already exists. Please login.',
       });
     }
@@ -37,7 +37,7 @@ const registerUser = async (req, res) => {
     //create new user and save it in the database
     //hash the password first
     const hashedPassword = await bcrypt.hash(password, saltRounds);
-    console.log(hashedPassword);
+    // console.log(hashedPassword);
 
     const newUser = new User({
       username,
@@ -46,10 +46,15 @@ const registerUser = async (req, res) => {
       role: 'user',
     });
 
-    await newUser.save();
+    await newUser.save();// May still fail if somehow a duplicate slips through
 
-    return res.status(200).json({ msg: 'Registered successfully' });
+    return res.status(201).json({ msg: 'Registered successfully' });
   } catch (error) {
+   if(error.code === 11000) {
+     //11000 is the mongodb duplicate key error code
+    return res.status(409).json({msg: 'Email already registered.'})
+   }
+    
     console.error('Error registering user:', error);
     res.status(500).json({ msg: 'Failed to register user', error });
   }

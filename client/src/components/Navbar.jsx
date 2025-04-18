@@ -38,7 +38,7 @@ function Navbar() {
       </div>
 
       <ul className="nav-links">
-        <h4>Welcome {decodedToken && decodedToken.email}</h4>
+        <h4>Welcome {decodedToken && decodedToken.username}!</h4>
         {token ? (
           <>
             <li>

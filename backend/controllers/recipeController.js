@@ -98,7 +98,10 @@ const getRecipeById = async (req, res) => {
   try {
     // const { id } = req.params;
     const id = req.params.id;
-    const recipe = await Recipe.findById(id);
+    // const recipe = await Recipe.findById(id).populate("author");
+    // const recipe = await Recipe.findById(id).populate('author', '-password')
+
+    const recipe = await Recipe.findById(id).populate('author', 'username') // Only allow specific fields
 
     res.status(200).json(recipe);
   } catch (error) {

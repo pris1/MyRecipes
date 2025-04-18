@@ -11,6 +11,7 @@ function Register() {
   const [message, setMessage] = useState('');
 
   const apiUrl = import.meta.env.VITE_API_URL;
+  console.log('API URL:', apiUrl);
 
   const navigate = useNavigate();
 
@@ -36,31 +37,43 @@ function Register() {
 
   async function handleRegister(e) {
     e.preventDefault();
+
+    if (!username || !email || !password) {
+      setMessage('Please fill in all fields');
+      return;
+    }
+
     try {
-      const newUserInfo = {
-        username,
-        email,
-        password,
-      };
-      if (username === '' || email === '' || password === '') {
-        setMessage('Please fill in all fields');
-        return; // Exit early if fields are not filled
-      }
+      const newUserInfo = { username, email, password };
 
       const res = await axios.post(`${apiUrl}/users/register`, newUserInfo);
-      setMessage('Registration successful!'); // Show success message
 
-      // Clear input fields
-      setUsername('');
-      setEmail('');
-      setPassword('');
+      if (res.status === 201) {
+        setMessage('Registration successful!');
+        setUsername('');
+        setEmail('');
+        setPassword('');
 
-      // console.log(res.data);
-      // console.log(res.data.msg);
+        setTimeout(() => {
+          navigate('/login');
+        }, 2000);
+      } else {
+        // Just in case the server returns something unexpected
+        setMessage('Something went wrong. Please try again.');
+      }
     } catch (error) {
-      setMessage('An error occurred. Please try again.'); // Show error message
+      console.error('Full error:', error);
+      console.error('Error toJSON:', error.toJSON?.());
+    
+      if (error.response?.status === 409) {
+        setMessage('This email is already in use. Please login.');
+      } else if (error.response?.data?.msg) {
+        setMessage(error.response.data.msg);
+      } else {
+        setMessage('An error occurred. Please try again.');
+      }
     }
-  }
+  }    
 
   return (
     <div>
