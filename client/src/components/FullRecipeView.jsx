@@ -77,7 +77,7 @@ function FullRecipeView() {
 
           <div className="field">
             <p className="label">Author</p>
-            <p>{recipe.author}</p>
+            <p>{recipe.author?.username || 'Unknown Author'}</p>
           </div>
         </div>
       </div>
