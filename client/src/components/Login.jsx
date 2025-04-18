@@ -7,12 +7,12 @@ function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState('');
-  const [loading, setLoading] = useState(false); // Loading state
+  const [isError, setIsError] = useState(false); // ✅ NEW state
+  const [loading, setLoading] = useState(false);
 
   const apiUrl = import.meta.env.VITE_API_URL;
   const navigate = useNavigate();
 
-  // Handle text redirection to register page
   function handleTextRegister() {
     navigate('/register');
   }
@@ -23,41 +23,46 @@ function Login() {
     if (name === 'password') setPassword(value);
   }
 
-  // Form validation
   function validationForm() {
     if (!email || !password) {
-      setMessage('Please fill in all fields');
-      return false; // Validation fails
+      setIsError(true); // ✅ show as error
+      setMessage('All fields are required');
+      setTimeout(() => setMessage(''), 3000);
+      return false;
     }
-    return true; // Validation passes
+    return true;
   }
 
   async function handleLogin(e) {
     e.preventDefault();
 
-    // Validate the form before submitting
-    if (!validationForm()) {
-      return;
-    }
+    if (!validationForm()) return;
 
-    setLoading(true); // Show loading state
+    setLoading(true);
 
     try {
-      const UserInfo = {
-        email,
-        password,
-      };
+      const UserInfo = { email, password };
 
       const res = await axios.post(`${apiUrl}/users/login`, UserInfo);
+
+      setIsError(false); // ✅ success style
       setMessage('Login successful!');
       setEmail('');
       setPassword('');
       localStorage.setItem('token', res.data.token);
+      setTimeout(() => setMessage(''), 3000);
+
       navigate('/my-recipes');
     } catch (error) {
-      setMessage('An error occurred. Please try again.');
+      setIsError(true); // ✅ error style
+      if (error.response?.data?.msg) {
+        setMessage(error.response.data.msg);
+      } else {
+        setMessage('An error occurred. Please try again.');
+      }
+      setTimeout(() => setMessage(''), 3000);
     } finally {
-      setLoading(false); // Hide loading state
+      setLoading(false);
     }
   }
 
@@ -89,7 +94,12 @@ function Login() {
           <span onClick={handleTextRegister}>Register</span>
         </p>
       </form>
-      {message && <p>{message}</p>} {/* Display messages */}
+
+      {message && (
+        <p style={{ color: isError ? 'red' : 'green', marginTop: '10px' }}>
+          {message}
+        </p>
+      )}
     </div>
   );
 }
