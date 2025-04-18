@@ -31,40 +31,51 @@ function Register() {
   function validationForm() {
     if (!username || !email || !password) {
       setMessage('Please fill in all fields');
+      return false;
     }
-    return false;
+
+    if (username.length < 3) {
+      setMessage('Username must be at least 3 characters');
+      return false;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      setMessage('Please enter a valid email address');
+      return false;
+    }
+
+    if (password.length < 6) {
+      setMessage('Password must be at least 6 characters');
+      return false;
+    }
+    return true;
   }
 
   async function handleRegister(e) {
     e.preventDefault();
 
-    if (!username || !email || !password) {
-      setMessage('Please fill in all fields');
+    if (!validationForm()) {
       return;
     }
 
     try {
       const newUserInfo = { username, email, password };
 
-      const res = await axios.post(`${apiUrl}/users/register`, newUserInfo);
+      await axios.post(`${apiUrl}/users/register`, newUserInfo);
 
-      if (res.status === 201) {
-        setMessage('Registration successful!');
-        setUsername('');
-        setEmail('');
-        setPassword('');
+      setMessage('Registration successful!');
+      setUsername('');
+      setEmail('');
+      setPassword('');
 
-        setTimeout(() => {
-          navigate('/login');
-        }, 2000);
-      } else {
-        // Just in case the server returns something unexpected
-        setMessage('Something went wrong. Please try again.');
-      }
+      setTimeout(() => {
+        navigate('/login');
+      }, 2000);
     } catch (error) {
       console.error('Full error:', error);
       console.error('Error toJSON:', error.toJSON?.());
-    
+
       if (error.response?.status === 409) {
         setMessage('This email is already in use. Please login.');
       } else if (error.response?.data?.msg) {
@@ -73,7 +84,7 @@ function Register() {
         setMessage('An error occurred. Please try again.');
       }
     }
-  }    
+  }
 
   return (
     <div>
