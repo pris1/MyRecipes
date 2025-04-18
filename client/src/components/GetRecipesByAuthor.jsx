@@ -86,71 +86,77 @@ function GetRecipesByAuthor() {
     if (page > 1) setPage((prev) => prev - 1);
   };
 
-  
-    return (
-      <>
-        <div className="main-content">
-          <h3>My Recipes</h3>
-  
-          <div className="search-container">
-            <input type="text" id="search" placeholder="Search recipes..." />
-            <button className="get-api-button">Get API recipe</button>
+  return (
+    <>
+      <div className="main-content">
+        <h3>My Recipes</h3>
+
+        <div className="search-container">
+          <input type="text" id="search" placeholder="Search recipes..." />
+          <button className="get-api-button">Get API recipe</button>
+        </div>
+
+        {loading && <p>Loading recipes...</p>}
+        {error && <p>{error}</p>}
+
+        {recipes.length > 0 && (
+          <div className="recipes-grid">
+            {recipes.map((recipe) => (
+              <div className="recipe-card" key={recipe._id}>
+                <h3>{recipe.recipeTitle}</h3>
+                <img
+                  src={recipe.recipeImage}
+                  alt={recipe.recipeTitle}
+                  className="image"
+                />
+                <button
+                  onClick={() =>
+                    navigate(`/view-recipe/${recipe._id}`, {
+                      state: { recipe },
+                    })
+                  }
+                >
+                  View
+                </button>
+                <button
+                  className="edit-button"
+                  onClick={() =>
+                    navigate(`/edit-recipe/${recipe._id}`, {
+                      state: { recipe },
+                    })
+                  }
+                >
+                  Edit
+                </button>
+                <button
+                  className="delete-button"
+                  onClick={() => handleDelete(recipe._id)}
+                >
+                  Delete
+                </button>
+              </div>
+            ))}
           </div>
-  
-          {loading && <p>Loading recipes...</p>}
-          {error && <p>{error}</p>}
-  
-          {recipes.length > 0 && (
-            <div className="recipes-grid">
-              {recipes.map((recipe) => (
-                <div className="recipe-card" key={recipe._id}>
-                  <h3>{recipe.recipeTitle}</h3>
-                  <img
-                    src={recipe.recipeImage}
-                    alt={recipe.recipeTitle}
-                    className="image"
-                  />
-                  <button
-                    className="view-button"
-                    onClick={() => handleChange(recipe._id)}
-                  >
-                    View
-                  </button>
-                  <button
-                    className="edit-button"
-                    onClick={() => navigate(`/edit-recipe/${recipe._id}`, {state: {recipe}})}
-                  >
-                    Edit
-                  </button>
-                  <button
-                    className="delete-button"
-                    onClick={() => handleDelete(recipe._id)}
-                  >
-                    Delete
-                  </button>
-                </div>
-              ))}
-            </div>
-          )}
-  
-          {!loading && !error && recipes.length === 0 && (
-            <p>No recipes found for this author.</p>
-          )}
-        </div>
-  
-        <div className="pagination-controls">
-          <button onClick={goToPrevPage} disabled={page === 1}>
-            Previous
-          </button>
-          <span>
-            Page {page} of {totalPages}
-          </span>
-          <button onClick={goToNextPage} disabled={page === totalPages}>
-            Next
-          </button>
-        </div>
-      </>
-    );
-  }
-  
-  export default GetRecipesByAuthor;
+        )}
+
+        {!loading && !error && recipes.length === 0 && (
+          <p>No recipes found for this author.</p>
+        )}
+      </div>
+
+      <div className="pagination-controls">
+        <button onClick={goToPrevPage} disabled={page === 1}>
+          Previous
+        </button>
+        <span>
+          Page {page} of {totalPages}
+        </span>
+        <button onClick={goToNextPage} disabled={page === totalPages}>
+          Next
+        </button>
+      </div>
+    </>
+  );
+}
+
+export default GetRecipesByAuthor;

@@ -16,8 +16,8 @@ function CommunityRecipesFromAllUsers() {
 
   const navigate = useNavigate();
 
-  function handleChange(id) {
-    navigate(`/view-recipe/${id}`);
+  function handleChange(recipe) {
+    navigate(`/view-recipe/${recipe._id}`, { state: { recipe } });
   }
 
   async function getRecipesFromAllUsers(page = 1) {
@@ -25,7 +25,7 @@ function CommunityRecipesFromAllUsers() {
     if (recipes.length === 0 || page !== 1)
       try {
         const res = await axios.get(`${apiUrl}/recipes?page=${page}&limit=3`);
-        setRecipes(res.data.retrievedRecipes); 
+        setRecipes(res.data.retrievedRecipes);
         // setRecipes(res.data.retrievedRecipes.reverse);
         setTotalPages(res.data.totalPages);
       } catch (error) {
@@ -66,7 +66,7 @@ function CommunityRecipesFromAllUsers() {
             />
             <button
               className="view-button"
-              onClick={() => handleChange(recipe._id)}
+              onClick={() => handleChange(recipe)}
             >
               View
             </button>
