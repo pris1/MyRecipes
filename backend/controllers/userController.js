@@ -46,15 +46,15 @@ const registerUser = async (req, res) => {
       role: 'user',
     });
 
-    await newUser.save();// May still fail if somehow a duplicate slips through
+    await newUser.save(); // May still fail if somehow a duplicate slips through
 
     return res.status(201).json({ msg: 'Registered successfully' });
   } catch (error) {
-   if(error.code === 11000) {
-     //11000 is the mongodb duplicate key error code
-    return res.status(409).json({msg: 'Email already registered.'})
-   }
-    
+    if (error.code === 11000) {
+      //11000 is the mongodb duplicate key error code
+      return res.status(409).json({ msg: 'Email already registered.' });
+    }
+
     console.error('Error registering user:', error);
     res.status(500).json({ msg: 'Failed to register user', error });
   }
