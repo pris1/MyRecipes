@@ -30,7 +30,7 @@ function Register() {
   //form validation
   function validationForm() {
     if (!username || !email || !password) {
-      setMessage('Please fill in all fields');
+      setMessage('All fields are required');
       return false;
     }
 
@@ -77,7 +77,7 @@ function Register() {
       console.error('Error toJSON:', error.toJSON?.());
 
       if (error.response?.status === 409) {
-        setMessage('This email is already in use. Please login.');
+        setMessage('User already exists. Please login.');
       } else if (error.response?.data?.msg) {
         setMessage(error.response.data.msg);
       } else {
