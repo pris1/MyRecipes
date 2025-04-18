@@ -25,7 +25,6 @@ import './styles/App.css';
 function App() {
   return (
     <div className="app-container">
-      {/* Main flex container */}
       <BrowserRouter>
         <Navbar /> {/* Navbar is at the top */}
         {/* Main content */}
@@ -42,10 +41,9 @@ function App() {
               path="/community-recipes"
               element={<CommunityRecipesFromAllUsers />}
             />
-
-            <Route path="/logout" element={<Logout />} />
             <Route path="/view-recipe/:id" element={<FullRecipeView />} />
             <Route path="/edit-recipe/:id" element={<EditRecipe />} />
+            <Route path="/logout" element={<Logout />} />
             <Route path="/about" element={<AboutUs />} />
             <Route path="/contact" element={<ContactUs />} />
             <Route path="/terms-privacy" element={<TermsAndPrivacy />} />

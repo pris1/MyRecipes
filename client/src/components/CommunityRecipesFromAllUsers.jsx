@@ -25,7 +25,8 @@ function CommunityRecipesFromAllUsers() {
     if (recipes.length === 0 || page !== 1)
       try {
         const res = await axios.get(`${apiUrl}/recipes?page=${page}&limit=3`);
-        setRecipes(res.data.retrievedRecipes);
+        setRecipes(res.data.retrievedRecipes); 
+        // setRecipes(res.data.retrievedRecipes.reverse);
         setTotalPages(res.data.totalPages);
       } catch (error) {
         console.error('Error fetching recipes:', error);

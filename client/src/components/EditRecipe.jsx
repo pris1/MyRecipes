@@ -1,100 +1,158 @@
-import { useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import React, { useState } from 'react';
+import { useLocation, useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 
 function EditRecipe() {
-  const { recipe: passedRecipe } = useLocation().state || {}; // Get the passed recipe
-  const [recipe, setRecipe] = useState(passedRecipe || { // Set the state to the passed recipe
-    recipeTitle: '',
-    recipeCategory: '',
-    ingredients: '',
-    steps: '',
-    recipeImage: '',
-    sourceType: '',
-  });
-
+  const { id } = useParams();
+  const { state } = useLocation();
+  const [recipe, setRecipe] = useState(state?.recipe || {});
+  const [ingredientsText, setIngredientsText] = useState(
+    state?.recipe?.ingredients?.join(', ') || ''
+  );
+  const [stepsText, setStepsText] = useState(
+    state?.recipe?.steps?.join('\n') || ''
+  );
   const [error, setError] = useState('');
   const navigate = useNavigate();
-  const apiUrl = import.meta.env.VITE_API_URL; // Use environment variable
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setRecipe((prevRecipe) => ({
-      ...prevRecipe,
-      [name]: value,
-    }));
-  };
+  const apiUrl = import.meta.env.VITE_API_URL;
 
   const handleUpdate = async () => {
-    if (
-      !recipe.recipeTitle ||
-      !recipe.recipeCategory ||
-      !recipe.ingredients ||
-      !recipe.steps ||
-      !recipe.sourceType
-    ) {
-      setError('Please fill in all required fields');
+    const token = localStorage.getItem('token');
+    let author = null;
+
+    if (token) {
+      try {
+        const payloadBase64 = token.split('.')[1];
+        const decodedPayload = JSON.parse(atob(payloadBase64));
+        author = decodedPayload.userId || null;
+      } catch (err) {
+        console.error('Error decoding token:', err);
+      }
+    }
+
+    console.log('Token:', token);
+    console.log('Author:', author);
+
+    if (!token || !author) {
+      alert('You need to be logged in to update a recipe');
       return;
     }
 
+    const updatedRecipe = {
+      ...recipe,
+      ingredients: ingredientsText
+        .split(',')
+        .map((item) => item.trim())
+        .filter(Boolean),
+      steps: stepsText
+        .split('\n')
+        .map((item) => item.trim())
+        .filter(Boolean),
+    };
+    
+    console.log('Final Payload to API:', updatedRecipe);
+    
+
     try {
       const response = await axios.put(
-        `${apiUrl}/recipes/update/${recipe._id}`,
-        recipe // Send the whole updated recipe object
+        `${apiUrl}/recipes/update/${id}`,
+        updatedRecipe,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
       );
-
       console.log('Recipe updated:', response.data);
-      navigate(`/view-recipe/${recipe._id}`);
+      navigate(`/view-recipe/${id}`);
     } catch (error) {
       console.error('Error updating recipe:', error);
-      setError('Something went wrong. Try again later.');
+      setError(error.response?.data?.message || 'Error updating recipe.');
     }
   };
 
-  if (!passedRecipe) {
-    return <p>No recipe data available to edit.</p>; // Optional fallback if recipe isn't passed correctly
+  const recipeCategories = [
+    'Breakfast',
+    'Lunch',
+    'Dinner',
+    'Dessert',
+    'Soup',
+    'Snack',
+  ];
+
+  const sourceTypes = [
+    'typing',
+    'api',
+    'ai_generated',
+    'scanned_doc',
+    'email',
+    'web_scraped',
+    'voice_input',
+    'cookbook',
+    'social_media',
+    'family_tradition',
+  ];
+
+  if (!recipe._id) {
+    return <p>No recipe found.</p>;
   }
 
   return (
     <div>
       <h3>Edit Recipe</h3>
-      {error && <p>{error}</p>}
+      {error && <p style={{ color: 'red' }}>{error}</p>}
+
       <form onSubmit={(e) => e.preventDefault()}>
         <div>
           <label>Recipe Title</label>
           <input
             type="text"
             name="recipeTitle"
-            value={recipe.recipeTitle}
-            onChange={handleChange}
+            value={recipe.recipeTitle || ''}
+            onChange={(e) =>
+              setRecipe({ ...recipe, recipeTitle: e.target.value })
+            }
           />
         </div>
 
         <div>
           <label>Recipe Category</label>
-          <input
-            type="text"
+          <select
             name="recipeCategory"
-            value={recipe.recipeCategory}
-            onChange={handleChange}
-          />
+            value={recipe.recipeCategory || ''}
+            onChange={(e) =>
+              setRecipe({ ...recipe, recipeCategory: e.target.value })
+            }
+          >
+            <option value="">-- Select Category --</option>
+            {recipeCategories.map((category) => (
+              <option key={category} value={category}>
+                {category}
+              </option>
+            ))}
+          </select>
         </div>
 
         <div>
-          <label>Ingredients</label>
+          <label>Ingredients (comma separated)</label>
           <textarea
             name="ingredients"
-            value={recipe.ingredients}
-            onChange={handleChange}
+            value={ingredientsText}
+            onChange={(e) => setIngredientsText(e.target.value)}
+            rows={4}
+            placeholder="e.g., flour, sugar, eggs"
           />
         </div>
 
         <div>
-          <label>Steps</label>
+          <label>Steps (one per line)</label>
           <textarea
             name="steps"
-            value={recipe.steps}
-            onChange={handleChange}
+            value={stepsText}
+            onChange={(e) => setStepsText(e.target.value)}
+            rows={5}
+            placeholder="Step 1&#10;Step 2&#10;Step 3"
           />
         </div>
 
@@ -103,19 +161,30 @@ function EditRecipe() {
           <input
             type="text"
             name="recipeImage"
-            value={recipe.recipeImage}
-            onChange={handleChange}
+            value={recipe.recipeImage || ''}
+            onChange={(e) =>
+              setRecipe({ ...recipe, recipeImage: e.target.value })
+            }
+            placeholder="https://example.com/image.jpg"
           />
         </div>
 
         <div>
           <label>Source Type</label>
-          <input
-            type="text"
+          <select
             name="sourceType"
-            value={recipe.sourceType}
-            onChange={handleChange}
-          />
+            value={recipe.sourceType || ''}
+            onChange={(e) =>
+              setRecipe({ ...recipe, sourceType: e.target.value })
+            }
+          >
+            <option value="">-- Select Source Type --</option>
+            {sourceTypes.map((type) => (
+              <option key={type} value={type}>
+                {type.replace('_', ' ')}
+              </option>
+            ))}
+          </select>
         </div>
 
         <button type="button" onClick={handleUpdate}>
