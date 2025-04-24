@@ -1,24 +1,32 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+# --- Build & Dependency folders ---
+dist/
+dist-ssr/
+node_modules/
 
-node_modules
-dist
-dist-ssr
+# --- Environment files ---
+.env*
 *.local
 
-# Editor directories and files
-.vscode/*
+# --- Editor and system files ---
+.vscode/
 !.vscode/extensions.json
-.idea
+.idea/
 .DS_Store
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+
+# --- Jasmine Testing ---
+tests/lib/              # Ignore Jasmine core files (can re-download)
+tests/*.stackdump       # Ignore any crash dumps or junk logs
+
+# --- Optional Logs ---
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*

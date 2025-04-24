@@ -91,10 +91,10 @@ function GetRecipesByAuthor() {
       <div className="main-content">
         <h3>My Recipes</h3>
 
-        <div className="search-container">
+        {/* <div className="search-container">
           <input type="text" id="search" placeholder="Search recipes..." />
           <button className="get-api-button">Get API recipe</button>
-        </div>
+        </div> */}
 
         {loading && <p>Loading recipes...</p>}
         {error && <p>{error}</p>}

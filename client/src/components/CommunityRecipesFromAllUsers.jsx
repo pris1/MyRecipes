@@ -1,19 +1,17 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import '../styles/CommunityRecipesFromAllUsers.css';
-import { useNavigate } from 'react-router-dom';
 
 function CommunityRecipesFromAllUsers() {
-  // Log when this component is rendered
   console.log('Rendering CommunityRecipesFromAllUsers');
 
   const [recipes, setRecipes] = useState([]);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
+  const [searchQuery, setSearchQuery] = useState('');
 
-  const apiUrl = import.meta.env.VITE_API_URL;
-
+  const apiUrl = 'http://localhost:4000';
   const navigate = useNavigate();
 
   function handleChange(recipe) {
@@ -21,23 +19,26 @@ function CommunityRecipesFromAllUsers() {
   }
 
   async function getRecipesFromAllUsers(page = 1) {
-    // Prevent refetching if data is already available for the current page
-    if (recipes.length === 0 || page !== 1)
-      try {
-        const res = await axios.get(`${apiUrl}/recipes?page=${page}&limit=3`);
-        setRecipes(res.data.retrievedRecipes);
-        // setRecipes(res.data.retrievedRecipes.reverse);
-        setTotalPages(res.data.totalPages);
-      } catch (error) {
-        console.error('Error fetching recipes:', error);
-      }
+    console.log('Fetching recipes with searchQuery:', searchQuery);
+
+    try {
+      const res = await axios.get(`${apiUrl}/recipes`, {
+        params: {
+          page: page,
+          limit: 3,
+          search: searchQuery,
+        },
+      });
+      setRecipes(res.data.retrievedRecipes);
+      setTotalPages(res.data.totalPages);
+    } catch (error) {
+      console.error('Error fetching recipes:', error);
+    }
   }
 
-  // Fetch the recipes when the component mounts or the page changes
   useEffect(() => {
-    console.log('Fetching recipes...');
     getRecipesFromAllUsers(page);
-  }, [page]); //Run only when the page changes
+  }, [page, searchQuery]);
 
   const goToNextPage = () => {
     if (page < totalPages) setPage((prev) => prev + 1);
@@ -47,18 +48,55 @@ function CommunityRecipesFromAllUsers() {
     if (page > 1) setPage((prev) => prev - 1);
   };
 
+  const handleSearchChange = (event) => {
+    setSearchQuery(event.target.value);
+  };
+
+  const handleSearchSubmit = () => {
+    setPage(1);
+    console.log('Search submitted for:', searchQuery);
+  };
+
+  const fetchExternalApiRecipes = async () => {
+    try {
+      const res = await axios.get(`${apiUrl}/recipes/api-recipes`, {
+        params: {
+          search: searchQuery,
+        },
+      });
+      setRecipes(res.data.apiRecipes);
+      setTotalPages(1); // Assuming no pagination from API
+    } catch (error) {
+      console.error('Error fetching API recipes:', error);
+    }
+  };
+
   return (
     <div className="community-recipes-page">
-      {/* Welcome Section with CTAs */}
-
+      {/* Search Bar */}
       <div className="search-container">
-        <input type="text" id="search" placeholder="Search recipes..." />
-        <button className="get-api-button">Get API recipe</button>
+        <input
+          type="text"
+          id="search"
+          placeholder="Search recipes..."
+          value={searchQuery}
+          onChange={handleSearchChange}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') handleSearchSubmit();
+          }}
+        />
+        <button className="get-api-button" onClick={fetchExternalApiRecipes}>
+          Get API recipe
+        </button>
       </div>
-      {/* existing code to display public recipes */}
+
+      {/* Recipes Grid */}
       <div className="recipes-grid">
-        {recipes.map((recipe) => (
-          <div className="recipe-card" key={recipe._id}>
+        {recipes.map((recipe, index) => (
+          <div
+            className="recipe-card"
+            key={recipe._id || `${recipe.recipeTitle}-${index}`} // ✅ Fixed key warning
+          >
             <h3>{recipe.recipeTitle}</h3>
             <img
               src={recipe.recipeImage}
@@ -74,6 +112,7 @@ function CommunityRecipesFromAllUsers() {
         ))}
       </div>
 
+      {/* Pagination */}
       <div className="pagination-controls">
         <button onClick={goToPrevPage} disabled={page === 1}>
           Previous
@@ -88,15 +127,5 @@ function CommunityRecipesFromAllUsers() {
     </div>
   );
 }
-
-const buttonStyle = {
-  padding: '0.75rem 1.25rem',
-  fontSize: '1rem',
-  border: 'none',
-  borderRadius: '0.5rem',
-  backgroundColor: '#4CAF50',
-  color: 'white',
-  cursor: 'pointer',
-};
 
 export default CommunityRecipesFromAllUsers;
