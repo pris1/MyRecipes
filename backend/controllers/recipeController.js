@@ -194,27 +194,41 @@ const deleteRecipe = async (req, res) => {
   }
 };
 
-///___fetching external recipe___________
+//______________________Save Recipe of the Day for logged-in user______________________________
+const saveRecipeOfTheDay = async (req, res) => {
+  try {
+    const userId = req.user.userId; // Get the user from the token
 
-// const fetchExternalRecipes = async (req, res) => {
-//   try {
-//     const query = req.query.search || 'chicken';
+    // The recipe data passed in the request body
+    const {
+      recipeTitle,
+      recipeCategory,
+      ingredients,
+      steps,
+      recipeImage,
+      sourceType,
+    } = req.body;
 
-//     const apiUrl = `https://www.themealdb.com/api/json/v1/1/search.php?s=${query}`;
-//     const response = await axios.get(apiUrl);
+    // Create a new recipe document to save
+    let newRecipe = new Recipe({
+      recipeTitle,
+      recipeCategory,
+      ingredients,
+      steps,
+      recipeImage,
+      sourceType,
+      author: userId, // Associate the recipe with the user
+    });
 
-//     const apiRecipes = response.data.meals || [];
-//     console.log(apiRecipes);
+    // Save the recipe to the database
+    await newRecipe.save();
 
-//     res.status(200).json({
-//       msg: 'API recipes fetched successfully',
-//       apiRecipes,
-//     });
-//   } catch (error) {
-//     console.error('Error fetching API recipes:', error);
-//     res.status(500).json({ msg: 'Failed to fetch API recipes', error });
-//   }
-// };
+    res.status(201).json({ msg: 'Recipe saved successfully', newRecipe });
+  } catch (error) {
+    console.error('Error saving recipe:', error);
+    res.status(500).json({ msg: 'Failed to save recipe', error });
+  }
+};
 
 module.exports = {
   createRecipe,
@@ -223,4 +237,5 @@ module.exports = {
   getRecipeById,
   updateRecipe,
   deleteRecipe,
+  saveRecipeOfTheDay,
 };
