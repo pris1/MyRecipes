@@ -196,24 +196,25 @@ const deleteRecipe = async (req, res) => {
 
 ///___fetching external recipe___________
 
-const fetchExternalRecipes = async (req, res) => {
-  try {
-    const query = req.query.search || 'chicken';
+// const fetchExternalRecipes = async (req, res) => {
+//   try {
+//     const query = req.query.search || 'chicken';
 
-    const apiUrl = `https://www.themealdb.com/api/json/v1/1/search.php?s=${query}`;
-    const response = await axios.get(apiUrl);
+//     const apiUrl = `https://www.themealdb.com/api/json/v1/1/search.php?s=${query}`;
+//     const response = await axios.get(apiUrl);
 
-    const apiRecipes = response.data.meals || [];
+//     const apiRecipes = response.data.meals || [];
+//     console.log(apiRecipes);
 
-    res.status(200).json({
-      msg: 'API recipes fetched successfully',
-      apiRecipes,
-    });
-  } catch (error) {
-    console.error('Error fetching API recipes:', error);
-    res.status(500).json({ msg: 'Failed to fetch API recipes', error });
-  }
-};
+//     res.status(200).json({
+//       msg: 'API recipes fetched successfully',
+//       apiRecipes,
+//     });
+//   } catch (error) {
+//     console.error('Error fetching API recipes:', error);
+//     res.status(500).json({ msg: 'Failed to fetch API recipes', error });
+//   }
+// };
 
 module.exports = {
   createRecipe,
@@ -222,5 +223,4 @@ module.exports = {
   getRecipeById,
   updateRecipe,
   deleteRecipe,
-  fetchExternalRecipes,
 };
