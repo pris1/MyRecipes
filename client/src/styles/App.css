@@ -1,8 +1,10 @@
-/* no default margin/padding sneaks in from the browser or any element. */
-* {
+/* Ensure body doesn't overflow horizontally */
+html,
+body {
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
+  overflow-x: hidden; /* Prevent horizontal overflow */
+  width: 100%; /* Ensure full width */
 }
 
 /* Remove margin from body and html */
@@ -36,7 +38,7 @@ body {
 .navbar {
   width: 100vw; /* Full viewport width */
   margin: 0;
-  padding: 10px 0; /* No side padding */
+  padding: 5px 20px; /* Added padding on the sides */
   background-color: #a6cb12;
   display: flex;
   justify-content: space-between;
@@ -45,7 +47,10 @@ body {
   top: 0;
   left: 0;
   z-index: 1000;
+  box-sizing: border-box; /* Prevent padding from affecting the width */
+  overflow-x: hidden; /* Prevent overflow */
 }
+
 
 .navbar .logo,
 .navbar ul,
@@ -80,7 +85,6 @@ body {
   z-index: 50;
   opacity: 0.95;
 }
-
 
 /* Ensure .main-content grows and takes the remaining space */
 .main-content {
