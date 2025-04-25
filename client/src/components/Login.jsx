@@ -89,7 +89,7 @@ function Login() {
           value={loading ? 'Logging in...' : 'Login'}
           disabled={loading}
         />
-        <p>
+        <p className="register-link">
           Don’t have an account?{' '}
           <span onClick={handleTextRegister}>Register</span>
         </p>

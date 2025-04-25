@@ -112,7 +112,7 @@ function Register() {
           onChange={handleChange}
         />
         <input type="submit" value="Register" />
-        <p>
+        <p className="login-link">
           Already have an account? <span onClick={handleTextLogin}>Login</span>
         </p>
       </form>

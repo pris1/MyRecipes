@@ -1,55 +1,9 @@
-h3 {
-  text-align: center;
-}
-
-/* Container for all recipes */
-.recipes-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr); /* exactly 3 columns */
-  gap: 20px;
-  padding: 20px;
-}
-
-/* Each recipe card */
-.recipe-card {
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  padding: 12px;
-  text-align: center;
-  background-color: #fff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-}
-
-/* Recipe image */
-.recipe-card img {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  border-radius: 6px;
-  margin-bottom: 10px;
-}
-
-.view-button,
-.edit-button,
-.delete-button {
-  font-size: 14px;
-  padding: 4px 10px;
-  border: 1px solid #999;
-  background-color: transparent; /* No background color */
-  background-color: #e00543;
-  cursor: pointer;
-  border-radius: 4px;
-  text-decoration: none;
-  width: 60px;
-  margin-right: 10px;
-}
-
 /* Styling for the layout of the search input and button */
 .search-container {
   display: flex;
   justify-content: center; /* Center the search box and button horizontally */
   gap: 20px; /* Space between the input and button */
-  margin-top: 20px; /* Space between the h1 and search input + button */
+  margin-top: 80px; /* Increased margin-top to give space below navbar */
   margin-bottom: 20px; /* Space between the search section and the recipes grid */
   width: 100%; /* Ensures the container spans the full width */
   align-items: center; /* Ensures vertical alignment */
@@ -84,6 +38,48 @@ h3 {
   align-items: center; /* Vertically center the button text */
   justify-content: center; /* Horizontally center the button text */
   margin: 0; /* Remove any margin */
+}
+
+/* Container for all recipes */
+.recipes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* exactly 3 columns */
+  gap: 5px;
+  padding: 5px;
+}
+
+/* Each recipe card */
+.recipe-card {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Recipe image */
+.recipe-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.view-button,
+.edit-button,
+.delete-button {
+  font-size: 14px;
+  padding: 4px 10px;
+  border: 1px solid #999;
+  background-color: transparent; /* No background color */
+  background-color: #e00543;
+  cursor: pointer;
+  border-radius: 4px;
+  text-decoration: none;
+  width: 60px;
+  margin-right: 10px;
 }
 
 /* Pagination styles */

@@ -1,3 +1,4 @@
+const axios = require('axios');
 const Recipe = require('../models/recipeModel');
 const verifyToken = require('../authMiddelware/auth.js');
 
@@ -44,10 +45,22 @@ const getRecipesFromAllUsers = async (req, res) => {
 
     const skip = (page - 1) * limit;
 
+    const searchQuery = req.query.search || ''; // Get the search term
+    console.log('Search Query:', searchQuery); // Log the search query
+
+    // Search by title or ingredients
+    const query = {
+      $or: [
+        { recipeTitle: { $regex: searchQuery, $options: 'i' } },
+        { ingredients: { $elemMatch: { $regex: searchQuery, $options: 'i' } } },
+        { recipeCategory: { $regex: searchQuery, $options: 'i' } },
+      ],
+    };
+
     const totalCount = await Recipe.countDocuments();
     const totalPages = Math.ceil(totalCount / limit);
 
-    const retrievedRecipes = await Recipe.find()
+    const retrievedRecipes = await Recipe.find(query)
       .skip(skip)
       .limit(limit)
       .sort({ createdAt: -1 });
@@ -101,7 +114,7 @@ const getRecipeById = async (req, res) => {
     // const recipe = await Recipe.findById(id).populate("author");
     // const recipe = await Recipe.findById(id).populate('author', '-password')
 
-    const recipe = await Recipe.findById(id).populate('author', 'username') // Only allow specific fields
+    const recipe = await Recipe.findById(id).populate('author', 'username'); // Only allow specific fields
 
     res.status(200).json(recipe);
   } catch (error) {
@@ -181,6 +194,27 @@ const deleteRecipe = async (req, res) => {
   }
 };
 
+///___fetching external recipe___________
+
+const fetchExternalRecipes = async (req, res) => {
+  try {
+    const query = req.query.search || 'chicken';
+
+    const apiUrl = `https://www.themealdb.com/api/json/v1/1/search.php?s=${query}`;
+    const response = await axios.get(apiUrl);
+
+    const apiRecipes = response.data.meals || [];
+
+    res.status(200).json({
+      msg: 'API recipes fetched successfully',
+      apiRecipes,
+    });
+  } catch (error) {
+    console.error('Error fetching API recipes:', error);
+    res.status(500).json({ msg: 'Failed to fetch API recipes', error });
+  }
+};
+
 module.exports = {
   createRecipe,
   getRecipesFromAllUsers,
@@ -188,4 +222,5 @@ module.exports = {
   getRecipeById,
   updateRecipe,
   deleteRecipe,
+  fetchExternalRecipes,
 };
