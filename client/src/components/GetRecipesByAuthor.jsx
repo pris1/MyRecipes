@@ -92,8 +92,20 @@ function GetRecipesByAuthor() {
         <h3>My Recipes</h3>
 
         {/* <div className="search-container">
-          <input type="text" id="search" placeholder="Search recipes..." />
-          <button className="get-api-button">Get API recipe</button>
+          <input
+            type="text"
+            id="search"
+            placeholder="Search recipe by name, ingredient or category"
+            value={searchQuery}
+            onChange={handleSearchChange}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') handleSearchSubmit();
+            }}
+          />
+          
+          <button className="get-api-button" onClick={fetchRecipeOfTheDay}>
+            Get recipe of the day
+          </button>
         </div> */}
 
         {loading && <p>Loading recipes...</p>}

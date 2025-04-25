@@ -5,7 +5,7 @@ import React from 'react';
 function Favorites() {
   return (
     <div className="main-content">
-      <h1>Favorites</h1>
+      <p>Favorites page is still under construction...</p>
       {/* Add your favorite recipes content here */}
     </div>
   );
