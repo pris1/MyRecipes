@@ -34,7 +34,7 @@ input[type='password']:focus {
 }
 
 input[type='submit'] {
-  background-color: #e00543; 
+  background-color: #e00543;
   color: white;
   border: none;
   padding: 6px;
@@ -57,4 +57,34 @@ p {
 p.message {
   font-weight: bold;
   color: #e63946; /* error color */
+}
+
+.login-link {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.login-link span {
+  color: #007bff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-link span:hover {
+  text-decoration: underline;
+}
+
+.register-link {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.register-link span {
+  color: #007bff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.register-link span:hover {
+  text-decoration: underline;
 }
