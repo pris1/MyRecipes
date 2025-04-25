@@ -1,26 +1,21 @@
-import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom'; // Import the useNavigate hook
 import axios from 'axios';
 import '../styles/CommunityRecipesFromAllUsers.css';
 
 function CommunityRecipesFromAllUsers() {
-  console.log('Rendering CommunityRecipesFromAllUsers');
-
   const [recipes, setRecipes] = useState([]);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [searchQuery, setSearchQuery] = useState('');
-
   const apiUrl = 'http://localhost:4000';
-  const navigate = useNavigate();
+  const navigate = useNavigate(); // Hook for navigation
 
   function handleChange(recipe) {
     navigate(`/view-recipe/${recipe._id}`, { state: { recipe } });
   }
 
   async function getRecipesFromAllUsers(page = 1) {
-    console.log('Fetching recipes with searchQuery:', searchQuery);
-
     try {
       const res = await axios.get(`${apiUrl}/recipes`, {
         params: {
@@ -54,39 +49,30 @@ function CommunityRecipesFromAllUsers() {
 
   const handleSearchSubmit = () => {
     setPage(1);
-    console.log('Search submitted for:', searchQuery);
   };
 
-  const fetchExternalApiRecipes = async () => {
-    try {
-      const res = await axios.get(`${apiUrl}/recipes/api-recipes`, {
-        params: {
-          search: searchQuery,
-        },
-      });
-      setRecipes(res.data.apiRecipes);
-      setTotalPages(1); // Assuming no pagination from API
-    } catch (error) {
-      console.error('Error fetching API recipes:', error);
-    }
+  // Fetch the API Recipe when the button is clicked
+  const fetchRecipeOfTheDay = () => {
+    navigate('/recipe-of-the-day'); // Navigating to the API recipe page
   };
 
   return (
     <div className="community-recipes-page">
-      {/* Search Bar */}
+      {/* Search Bar with the Get API Recipe button inside */}
       <div className="search-container">
         <input
           type="text"
           id="search"
-          placeholder="Search recipes..."
+          placeholder="Search recipe by name, ingredient or category"
           value={searchQuery}
           onChange={handleSearchChange}
           onKeyDown={(e) => {
             if (e.key === 'Enter') handleSearchSubmit();
           }}
         />
-        <button className="get-api-button" onClick={fetchExternalApiRecipes}>
-          Get API recipe
+        {/* Get API Recipe Button */}
+        <button className="get-api-button" onClick={fetchRecipeOfTheDay}>
+          Get recipe of the day
         </button>
       </div>
 
@@ -95,7 +81,7 @@ function CommunityRecipesFromAllUsers() {
         {recipes.map((recipe, index) => (
           <div
             className="recipe-card"
-            key={recipe._id || `${recipe.recipeTitle}-${index}`} // ✅ Fixed key warning
+            key={recipe._id || `${recipe.recipeTitle}-${index}`}
           >
             <h3>{recipe.recipeTitle}</h3>
             <img

@@ -11,6 +11,7 @@ import GetRecipesByAuthor from './components/GetRecipesByAuthor';
 import Favorites from './components/Favorites';
 import AddRecipe from './components/AddRecipe';
 import CommunityRecipesFromAllUsers from './components/CommunityRecipesFromAllUsers';
+import RecipeOfTheDay from './components/RecipeOfTheDay';
 import CommunityLanding from './components/CommunityLanding';
 import FullRecipeView from './components/FullRecipeView';
 import EditRecipe from './components/EditRecipe';
@@ -41,6 +42,7 @@ function App() {
               path="/community-recipes"
               element={<CommunityRecipesFromAllUsers />}
             />
+            <Route path="/recipe-of-the-day" element={<RecipeOfTheDay />} />
             <Route path="/view-recipe/:id" element={<FullRecipeView />} />
             <Route path="/edit-recipe/:id" element={<EditRecipe />} />
             <Route path="/logout" element={<Logout />} />
