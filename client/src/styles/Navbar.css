@@ -1,59 +1,84 @@
+/* Global Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 /* General Body Styling */
+html,
 body {
   margin: 0;
   padding: 0;
-  overflow-x: hidden; /* To avoid horizontal scroll */
+  overflow-x: hidden; /* 🚫 disables horizontal scroll */
+  width: 100%;
+  max-width: 100vw;
+  font-family: sans-serif;
 }
 
 /* Navbar Styling */
 .navbar {
-  background-color: #a6cb12; /* Navbar background */
+  background-color: #a6cb12;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 20px; /* Top and bottom padding for the navbar */
+  padding: 10px 20px;
   width: 100%;
+  max-width: 100vw; /* 👈 prevent navbar overflow */
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 1000; /* Ensure navbar stays on top */
+  z-index: 1000;
+  box-sizing: border-box; /* 👈 ensure padding doesn't add width */
+  overflow-x: hidden;
 }
 
 /* Logo Styling */
 .navbar .logo {
-  font-size: 2.5rem; /* Larger font size for the logo */
+  font-size: 2.5rem;
   font-weight: bold;
-  color: #fff; /* Logo color */
-  /* text-transform: uppercase;  */
-  /* Make it more professional */
-  margin-right: 30px; /* Add space between logo and navbar items */
-  padding-left: 15px; /* Space from the left */
+  color: #fff;
+  margin-right: 30px;
+  padding-left: 15px;
 }
 
 .navbar .logo a {
   text-decoration: none;
-  color: inherit; /* Make sure the color of the logo link inherits */
+  color: inherit;
 }
 
 /* Navbar Items */
 ul {
   display: flex;
+  flex-wrap: wrap; /* ✅ allows wrapping on smaller screens */
   list-style: none;
   margin: 0;
   padding: 0;
-  gap: 20px; /* Gap between nav items */
+  gap: 20px;
 }
 
 ul li a {
   text-decoration: none;
   color: white;
-  font-size: 16px;
+  font-size: 15px;
+  white-space: nowrap; /* ✅ prevents text from wrapping inside link */
 }
 
 /* Hover Effect for Navbar Links */
 ul li a:hover {
-  color: #333; /* Change color of link */
-  background-color: #fff; /* Background color change on hover */
-  padding: 5px 10px; /* Padding when hovering */
-  border-radius: 5px; /* Rounded corners on hover */
+  color: #333;
+  background-color: #fff;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+/* Nav links container */
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding-right: 10px;
 }
