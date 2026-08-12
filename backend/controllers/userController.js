@@ -86,6 +86,8 @@ const loginUser = async function (req, res) {
 
     if (!alreadyRegisteredUser) {
       return res
+
+      
         .status(404)
         .json({ msg: 'User not found, please register first.' });
     }

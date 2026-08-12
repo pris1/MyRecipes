@@ -109,13 +109,29 @@ const getRecipesByAuthor = async (req, res) => {
 //_______________get a single recipe by id for the viewFullRecipe button frontend_______________________________
 const getRecipeById = async (req, res) => {
   try {
-    // const { id } = req.params;
     const id = req.params.id;
-    // const recipe = await Recipe.findById(id).populate("author");
-    // const recipe = await Recipe.findById(id).populate('author', '-password')
 
-    const recipe = await Recipe.findById(id).populate('author', 'username'); // Only allow specific fields
+    // Fetch the recipe by ID, populating the author with only the 'username'
+    const recipe = await Recipe.findById(id).populate('author', 'username');
 
+    // Check if the recipe exists
+    if (!recipe) {
+      return res.status(404).json({ msg: 'Recipe not found' });
+    }
+
+    // Ensure ingredients is an array. If it's a string, split it by commas and trim spaces.
+    if (typeof recipe.ingredients === 'string') {
+      recipe.ingredients = recipe.ingredients
+        .split(',')
+        .map((item) => item.trim());
+    }
+
+    // Ensure steps is an array. If it's a string, split it by commas and trim spaces.
+    if (typeof recipe.steps === 'string') {
+      recipe.steps = recipe.steps.split(',').map((item) => item.trim());
+    }
+
+    // Send back the recipe as JSON
     res.status(200).json(recipe);
   } catch (error) {
     console.error('Error fetching recipe:', error);
@@ -123,7 +139,7 @@ const getRecipeById = async (req, res) => {
       .status(500)
       .json({ msg: 'Error retrieving recipe', error: error.message });
   }
-};
+}
 
 //___________update a recipe for the edit button in the frontend______________
 const updateRecipe = async (req, res) => {
