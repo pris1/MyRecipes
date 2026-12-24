@@ -1,6 +1,4 @@
-const axios = require('axios');
 const Recipe = require('../models/recipeModel');
-const verifyToken = require('../authMiddelware/auth.js');
 
 //_____________post recipe________________________
 const createRecipe = async (req, res) => {
@@ -139,7 +137,7 @@ const getRecipeById = async (req, res) => {
       .status(500)
       .json({ msg: 'Error retrieving recipe', error: error.message });
   }
-}
+};
 
 //___________update a recipe for the edit button in the frontend______________
 const updateRecipe = async (req, res) => {
@@ -171,7 +169,7 @@ const updateRecipe = async (req, res) => {
     const updatedRecipe = await Recipe.findByIdAndUpdate(
       recipeId,
       updatedFields, // Pass the updated fields here
-      { new: true } // Return the updated document
+      { new: true }, // Return the updated document
     );
 
     // 5. Return the updated recipe to the client
