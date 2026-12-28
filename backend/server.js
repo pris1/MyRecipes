@@ -1,6 +1,16 @@
 const express = require('express');
 const cors = require('cors');
 require('dotenv').config(); // loads env vars into process.env
+// Validate required environment variables.
+if (!process.env.SECRET_KEY?.trim()) {
+  console.error('Missing required environment variable: SECRET_KEY');
+  process.exit(1);
+}
+
+if (!process.env.MONGODB_URI?.trim()) {
+  console.error('Missing required environment variable: MONGODB_URI');
+  process.exit(1);
+}
 const dbconnection = require('./config/connection');
 const mongoose = require('mongoose');
 
