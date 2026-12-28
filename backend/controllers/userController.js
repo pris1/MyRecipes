@@ -11,13 +11,18 @@ const saltRounds = Number(process.env.SALT_ROUNDS) || 10;
 //______________pesudo code registering a new user__________
 // _________________Register_________________
 /**
-1.  check if the provided email, username, and password are all present. If any field is missing, the system will return an error message stating that all fields are required.
-2.  Check if there is already a user in the database with the provided email.
-- If a user with that email exists, return a message saying "User already exists. Please login."
-- If the email does not exist, proceed to the next step.
-3. Encrypt the password provided by the user using a secure hashing algorithm like bcrypt.
-4. Save the user's information (username, email, and encrypted password) in the database.
-5. Return a success message confirming that the user has been successfully registered.
+ * Registration workflow:
+ *
+ * 1. Validate that username, email and password are provided as text.
+ * 2. Trim the username; trim and lowercase the email.
+ * 3. Check required fields, username length and email format.
+ * 4. Require at least 15 password characters and no more than 72 UTF-8 bytes.
+ * 5. Check whether the email is already registered (409 if so).
+ * 6. Hash the password using bcrypt.
+ * 7. Save the new user with the standard "user" role.
+ * 8. Return a successful registration response (201).
+ * 9. Handle duplicate database keys with a 409 response.
+ * 10. Handle unexpected errors without exposing sensitive details.
  */
 
 const registerUser = async (req, res) => {
@@ -111,17 +116,19 @@ const registerUser = async (req, res) => {
 
 // ______________Login a user____________
 /**
-1. Check if both the email and password are provided.
-   - If either field is missing, return an error message stating that both fields are required.
-2. Check if there is a user in the database with the provided email.[PRISCA IF THE USER IS ALREADY REGISTERED FINDONE({EMAIL}) ]
-   - If no such user is found, return an error message saying "User not found, please register first."
-   - If the user is found, proceed to the next step.
-3. Compare the entered password with the hashed password stored in the database.
-   - If the passwords match, generate a session token (like a JWT) that includes the user's ID and username.
-   - Send the token back as part of the response. This token can be used for future authentication requests.
-   - If the password does not match, return an error message saying "Wrong password."
+ * Login workflow:
+ *
+ * 1. Validate that email and password are provided as text.
+ * 2. Trim and normalize the email address.
+ * 3. Check required fields and the password byte-length limit.
+ * 4. Search the database for the registered user.
+ * 5. If the user does not exist, return a generic 401 response.
+ * 6. Compare the supplied password with the stored bcrypt hash.
+ * 7. If the password is incorrect, return the same generic 401 response.
+ * 8. If authentication succeeds, generate a JWT valid for one hour.
+ * 9. Return the token and a successful login response.
+ * 10. Handle unexpected errors without exposing sensitive details.
  */
-
 const loginUser = async function (req, res) {
   try {
     let { email, password } = req.body || {};
