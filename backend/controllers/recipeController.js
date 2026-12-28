@@ -183,27 +183,34 @@ const updateRecipe = async (req, res) => {
   }
 };
 
-//___________________for the delete recipe button in the frontend________________________________
+//___________________Delete a recipe (owner only)________________________________
 const deleteRecipe = async (req, res) => {
   try {
+    //Retrieve the two IDs.
     const id = req.params.id;
-    console.log('Deleting recipe with ID:', id); // Log the received ID
+    const userId = req.user.userId; // from verifyToken middleware
+    console.log('Deleting recipe with ID:', id); // TODO (MR-02): remove debug logging
 
-    const isRecipeFound = await Recipe.findById(id);
+    // Authorization: delete only if the recipe exists AND belongs to the logged-in user.
+    // Matching both fields in one query prevents users from deleting each other's recipes.
+    const deletedRecipe = await Recipe.findOneAndDelete({
+      _id: id,
+      author: userId,
+    });
 
-    if (isRecipeFound) {
-      const deletedRecipe = await Recipe.findByIdAndDelete(id);
+    if (deletedRecipe) {
       return res
         .status(200)
         .json({ msg: 'Deleted successfully', deletedId: deletedRecipe._id });
     } else {
-      return res.status(400).json({ msg: 'Recipe not found' });
+      // Return 404 for both missing and non-owned recipes.
+      return res.status(404).json({ msg: 'Recipe not found' });
     }
   } catch (error) {
     return res.status(500).json({
       msg: 'Unable to delete the recipe.Our server is currently down.',
       status: false,
-      error: error.message,
+      error: error.message, // TODO (MR-02): do not send error details to the client
     });
   }
 };
