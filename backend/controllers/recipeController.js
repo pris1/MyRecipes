@@ -139,7 +139,7 @@ const getRecipeById = async (req, res) => {
   }
 };
 
-//___________update a recipe for the edit button in the frontend______________
+//___________Update a recipe (owner only)_____________
 const updateRecipe = async (req, res) => {
   try {
     const recipeId = req.params.id;
@@ -166,18 +166,38 @@ const updateRecipe = async (req, res) => {
     };
 
     // 4. Update the recipe in the database
-    const updatedRecipe = await Recipe.findByIdAndUpdate(
-      recipeId,
+    // Authorization: update only a recipe owned by the authenticated user.
+    // Enable schema validation
+    const updatedRecipe = await Recipe.findOneAndUpdate(
+      {
+        _id: recipeId,
+        author: userId,
+      },
       updatedFields, // Pass the updated fields here
-      { new: true }, // Return the updated document
+      { new: true, runValidators: true }, // Return the updated document
     );
 
     // 5. Return the updated recipe to the client
-    res.status(200).json({ msg: 'Recipe successfully updated', updatedRecipe });
+    if (updatedRecipe) {
+      return res
+        .status(200)
+        .json({ msg: 'Recipe successfully updated', updatedRecipe });
+    } else {
+      // Return 404 for both missing and non-owned recipes.
+      return res.status(404).json({ msg: 'Recipe not found' });
+    }
   } catch (error) {
+    // Handle invalid recipe data.
+    if (error.name === 'ValidationError') {
+      return res.status(400).json({
+        msg: 'Invalid recipe data',
+        status: false,
+      });
+    }
+    // Log unexpected errors on the server.
     console.error('Error updating recipe:', error);
     return res.status(500).send({
-      msg: 'Unable to update the recipe. Our server is currently down. Please try again later.',
+      msg: 'Unable to update the recipe. Please try again later.',
       status: false,
     });
   }
