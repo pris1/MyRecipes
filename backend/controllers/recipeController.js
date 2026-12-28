@@ -29,8 +29,9 @@ const createRecipe = async (req, res) => {
     await newRecipe.save();
     res.status(201).json({ msg: 'Recipe is added successfully', newRecipe });
   } catch (error) {
-    console.error('Error creating recipe:', error);
-    res.status(500).json({ msg: 'Failed to add recipe', error });
+    // Log the error name on the server without exposing internal details.
+    console.error('Error creating recipe:', error.name);
+    return res.status(500).json({ msg: 'Failed to add recipe' });
   }
 };
 
@@ -44,7 +45,6 @@ const getRecipesFromAllUsers = async (req, res) => {
     const skip = (page - 1) * limit;
 
     const searchQuery = req.query.search || ''; // Get the search term
-    console.log('Search Query:', searchQuery); // Log the search query
 
     // Search by title or ingredients
     const query = {
@@ -69,8 +69,8 @@ const getRecipesFromAllUsers = async (req, res) => {
       totalPages,
     });
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ msg: 'Error retrieving recipes', error });
+    console.error('Error retrieving community recipes:', error.name);
+    return res.status(500).json({ msg: 'Error retrieving recipes' });
   }
 };
 
@@ -100,7 +100,8 @@ const getRecipesByAuthor = async (req, res) => {
       totalPages,
     });
   } catch (error) {
-    res.status(500).json({ msg: 'Error retrieving recipes', error });
+    console.error('Error retrieving user recipes:', error.name);
+    return res.status(500).json({ msg: 'Error retrieving recipes' });
   }
 };
 
@@ -132,10 +133,8 @@ const getRecipeById = async (req, res) => {
     // Send back the recipe as JSON
     res.status(200).json(recipe);
   } catch (error) {
-    console.error('Error fetching recipe:', error);
-    res
-      .status(500)
-      .json({ msg: 'Error retrieving recipe', error: error.message });
+    console.error('Error fetching recipe:', error.name);
+    return res.status(500).json({ msg: 'Error retrieving recipe' });
   }
 };
 
@@ -195,7 +194,7 @@ const updateRecipe = async (req, res) => {
       });
     }
     // Log unexpected errors on the server.
-    console.error('Error updating recipe:', error);
+    console.error('Error updating recipe:', error.name);
     return res.status(500).send({
       msg: 'Unable to update the recipe. Please try again later.',
       status: false,
@@ -209,7 +208,6 @@ const deleteRecipe = async (req, res) => {
     //Retrieve the two IDs.
     const id = req.params.id;
     const userId = req.user.userId; // from verifyToken middleware
-    console.log('Deleting recipe with ID:', id); // TODO (MR-02): remove debug logging
 
     // Authorization: delete only if the recipe exists AND belongs to the logged-in user.
     // Matching both fields in one query prevents users from deleting each other's recipes.
@@ -227,10 +225,10 @@ const deleteRecipe = async (req, res) => {
       return res.status(404).json({ msg: 'Recipe not found' });
     }
   } catch (error) {
+    console.error('Error deleting recipe:', error.name);
     return res.status(500).json({
-      msg: 'Unable to delete the recipe.Our server is currently down.',
+      msg: 'Unable to delete the recipe. Please try again later.',
       status: false,
-      error: error.message, // TODO (MR-02): do not send error details to the client
     });
   }
 };
@@ -266,8 +264,8 @@ const saveRecipeOfTheDay = async (req, res) => {
 
     res.status(201).json({ msg: 'Recipe saved successfully', newRecipe });
   } catch (error) {
-    console.error('Error saving recipe:', error);
-    res.status(500).json({ msg: 'Failed to save recipe', error });
+    console.error('Error saving recipe:', error.name);
+    res.status(500).json({ msg: 'Failed to save recipe' });
   }
 };
 

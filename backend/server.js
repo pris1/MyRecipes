@@ -15,7 +15,7 @@ app.use(
   cors({
     origin: 'http://localhost:5173', // React dev server (local)
     credentials: true,
-  })
+  }),
 );
 
 // Enable CORS with explicit configuration for your frontend domain
@@ -59,15 +59,15 @@ app.use((req, res, next) => {
 
 // Global error handler
 app.use((err, req, res, next) => {
-  console.error(err.stack);
-  res.status(500).json({ msg: 'Something went wrong!', error: err.message });
+  console.error('Unhandled server error:', err.name);
+  return res.status(500).json({ msg: 'Something went wrong!' });
 });
 
 // Start the server
 const port = process.env.PORT || 4000;
 app.listen(port, (err) => {
   if (err) {
-    console.error('Error starting server:', err);
+    console.error('Error starting server:', err.name, err.code);
   } else {
     console.log(`Server is listening on port ${port}`);
   }

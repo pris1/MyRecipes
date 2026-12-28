@@ -49,13 +49,15 @@ const registerUser = async (req, res) => {
 
     return res.status(201).json({ msg: 'Registered successfully' });
   } catch (error) {
+    // Handle duplicate email registration.
     if (error.code === 11000) {
       //11000 is the mongodb duplicate key error code
       return res.status(409).json({ msg: 'Email already registered.' });
     }
 
-    console.error('Error registering user:', error);
-    res.status(500).json({ msg: 'Failed to register user', error });
+    // Log unexpected errors without exposing sensitive details.
+    console.error('Error registering user:', error.name);
+    return res.status(500).json({ msg: 'Failed to register user' });
   }
 };
 
@@ -117,8 +119,8 @@ const loginUser = async function (req, res) {
       token,
     });
   } catch (error) {
-    console.error('Error logging in:', error);
-    res.status(500).json({ msg: 'Login failed', error: error.message });
+    console.error('Error logging in:', error.name);
+    return res.status(500).json({ msg: 'Login failed' });
   }
 };
 
