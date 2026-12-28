@@ -33,3 +33,22 @@ export function decodeValidToken(token) {
     return null;
   }
 }
+
+export function handleUnauthorized(error, requestToken, navigate) {
+  // 1. Check whether the backend returned a 401 response.
+  if (error?.response?.status !== 401) {
+    return false;
+  }
+
+  // 2. Check whether the rejected token is still the stored token.
+  if (localStorage.getItem('token') === requestToken) {
+    // 3. Remove the rejected token.
+    localStorage.removeItem('token');
+
+    // 4. Redirect the user to the login page.
+    navigate('/login', { replace: true });
+  }
+
+  // 5. Indicate that the unauthorized response has been handled.
+  return true;
+}

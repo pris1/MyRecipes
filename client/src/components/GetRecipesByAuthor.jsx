@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
+import { handleUnauthorized } from '../utils/tokenUtils';
 
 function GetRecipesByAuthor() {
   const [recipes, setRecipes] = useState([]);
@@ -17,12 +18,15 @@ function GetRecipesByAuthor() {
   const getRecipesByAuthor = async () => {
     setLoading(true);
     setError('');
+
+    const requestToken = localStorage.getItem('token');
+
     try {
       const response = await axios.get(
         `${apiUrl}/recipes/user?page=${page}&limit=3&search=${searchQuery}`, // Pass searchQuery to API
         {
           headers: {
-            Authorization: `Bearer ${localStorage.getItem('token')}`,
+            Authorization: `Bearer ${requestToken}`,
           },
         },
       );
@@ -43,6 +47,11 @@ function GetRecipesByAuthor() {
         'Error fetching recipes:',
         err?.response?.status ?? 'Request failed',
       );
+
+      if (handleUnauthorized(err, requestToken, navigate)) {
+        return;
+      }
+
       setError('Error fetching recipes');
     } finally {
       setLoading(false);
@@ -63,10 +72,12 @@ function GetRecipesByAuthor() {
     );
     if (!isConfirmed) return;
 
+    const requestToken = localStorage.getItem('token');
+
     try {
       const response = await axios.delete(`${apiUrl}/recipes/delete/${id}`, {
         headers: {
-          Authorization: `Bearer ${localStorage.getItem('token')}`,
+          Authorization: `Bearer ${requestToken}`,
         },
       });
 
@@ -82,6 +93,8 @@ function GetRecipesByAuthor() {
         'Error deleting recipe:',
         error?.response?.status ?? 'Request failed',
       );
+
+      handleUnauthorized(error, requestToken, navigate);
     }
   };
 

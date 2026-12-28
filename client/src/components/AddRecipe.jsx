@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
+import { handleUnauthorized } from '../utils/tokenUtils';
 import '../styles/AddRecipes.css';
 
 function AddRecipes() {
@@ -19,6 +21,8 @@ function AddRecipes() {
     success: '',
     error: '',
   });
+
+  const navigate = useNavigate();
 
   // Handle form input change
   function handleChange(e) {
@@ -68,17 +72,19 @@ function AddRecipes() {
       return;
     }
 
+    //extracting the token from the localstorage/browser
+    const requestToken = localStorage.getItem('token');
+
     // Send the form data to the backend
     try {
       const apiUrl = import.meta.env.VITE_API_URL; // Assuming you're using an environment variable for the API URL
 
-      //extracting the token from the localstorage/browser
       const response = await axios.post(
         `${apiUrl}/recipes/create`,
         recipeInfo,
         {
           headers: {
-            Authorization: `Bearer ${localStorage.getItem('token')}`,
+            Authorization: `Bearer ${requestToken}`,
           },
         },
       );
@@ -91,6 +97,11 @@ function AddRecipes() {
         'Error creating recipe:',
         error?.response?.status ?? 'Request failed',
       );
+
+      if (handleUnauthorized(error, requestToken, navigate)) {
+        return;
+      }
+
       setMessages({
         error: 'An error occurred. Please try again.',
         success: '',

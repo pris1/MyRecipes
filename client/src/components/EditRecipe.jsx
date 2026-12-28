@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { handleUnauthorized } from '../utils/tokenUtils';
 import { useParams, useNavigate } from 'react-router-dom';
 
 function EditRecipe() {
@@ -51,6 +52,7 @@ function EditRecipe() {
 
     if (!token) {
       alert('You need to be logged in to update the recipe.');
+      navigate('/login', { replace: true });
       return;
     }
 
@@ -79,6 +81,11 @@ function EditRecipe() {
         'Error updating recipe:',
         error?.response?.status ?? 'Request failed',
       );
+
+      if (handleUnauthorized(error, token, navigate)) {
+        return;
+      }
+
       setError('Something went wrong. Try again later.');
     }
   };
