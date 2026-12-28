@@ -1,3 +1,5 @@
+const mongoose = require('mongoose');
+
 const Recipe = require('../models/recipeModel');
 
 //_____________post recipe________________________
@@ -110,6 +112,13 @@ const getRecipeById = async (req, res) => {
   try {
     const id = req.params.id;
 
+    // Validate the recipe ID format.
+    if (!mongoose.isObjectIdOrHexString(id)) {
+      return res.status(400).json({
+        msg: 'Invalid recipe ID.',
+      });
+    }
+
     // Fetch the recipe by ID, populating the author with only the 'username'
     const recipe = await Recipe.findById(id).populate('author', 'username');
 
@@ -142,6 +151,13 @@ const getRecipeById = async (req, res) => {
 const updateRecipe = async (req, res) => {
   try {
     const recipeId = req.params.id;
+
+    // Validate the recipe ID format.
+    if (!mongoose.isObjectIdOrHexString(recipeId)) {
+      return res.status(400).json({
+        msg: 'Invalid recipe ID.',
+      });
+    }
     const userId = req.user.userId; // from verifyToken middleware
 
     // 2. Extract fields from the request body
@@ -207,6 +223,13 @@ const deleteRecipe = async (req, res) => {
   try {
     //Retrieve the two IDs.
     const id = req.params.id;
+    // Validate the recipe ID format.
+    if (!mongoose.isObjectIdOrHexString(id)) {
+      return res.status(400).json({
+        msg: 'Invalid recipe ID.',
+      });
+    }
+
     const userId = req.user.userId; // from verifyToken middleware
 
     // Authorization: delete only if the recipe exists AND belongs to the logged-in user.
