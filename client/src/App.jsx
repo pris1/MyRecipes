@@ -1,6 +1,8 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 
+import ProtectedRoute from './components/ProtectedRoute';
+
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 
@@ -34,9 +36,30 @@ function App() {
             <Route path="/" element={<Navigate to="/home" />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
-            <Route path="/my-recipes" element={<GetRecipesByAuthor />} />
-            <Route path="/favorites" element={<Favorites />} />
-            <Route path="/add-recipe" element={<AddRecipe />} />
+            <Route
+              path="/my-recipes"
+              element={
+                <ProtectedRoute>
+                  <GetRecipesByAuthor />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/favorites"
+              element={
+                <ProtectedRoute>
+                  <Favorites />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/add-recipe"
+              element={
+                <ProtectedRoute>
+                  <AddRecipe />
+                </ProtectedRoute>
+              }
+            />
             <Route path="/home" element={<CommunityLanding />} />
             <Route
               path="/community-recipes"
@@ -44,7 +67,14 @@ function App() {
             />
             <Route path="/recipe-of-the-day" element={<RecipeOfTheDay />} />
             <Route path="/view-recipe/:id" element={<FullRecipeView />} />
-            <Route path="/edit-recipe/:id" element={<EditRecipe />} />
+            <Route
+              path="/edit-recipe/:id"
+              element={
+                <ProtectedRoute>
+                  <EditRecipe />
+                </ProtectedRoute>
+              }
+            />
             <Route path="/logout" element={<Logout />} />
             <Route path="/about" element={<AboutUs />} />
             <Route path="/contact" element={<ContactUs />} />
