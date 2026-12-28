@@ -27,7 +27,10 @@ function CommunityRecipesFromAllUsers() {
       setRecipes(res.data.retrievedRecipes);
       setTotalPages(res.data.totalPages);
     } catch (error) {
-      console.error('Error fetching recipes:', error);
+      console.error(
+        'Error fetching recipes:',
+        error?.response?.status ?? 'Request failed',
+      );
     }
   }
 

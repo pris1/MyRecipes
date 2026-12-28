@@ -12,19 +12,20 @@ function RecipeOfTheDay() {
     const fetchRecipeOfTheDay = async () => {
       try {
         const response = await axios.get(
-          'https://www.themealdb.com/api/json/v1/1/random.php'
+          'https://www.themealdb.com/api/json/v1/1/random.php',
         );
-        console.log('API Response:', response.data); // Log full response to check structure
 
         if (response.data.meals && response.data.meals.length > 0) {
           const recipe = response.data.meals[0];
-          console.log('Recipe of the Day:', recipe); // Log recipe data
           setRecipeOfTheDay(recipe);
         } else {
           console.error('No meals found in the response');
         }
       } catch (error) {
-        console.error('Error fetching Recipe of the Day:', error);
+        console.error(
+          'Error fetching Recipe of the Day:',
+          error?.response?.status ?? 'Request failed',
+        );
       }
     };
 
@@ -43,9 +44,6 @@ function RecipeOfTheDay() {
     const { strMeal, strCategory, strMealThumb, strInstructions } =
       recipeOfTheDay;
 
-    // Log the relevant fields to check the values
-    console.log('strInstructions:', strInstructions); // Log instructions
-
     // Handle ingredients from the API (strIngredient1, strIngredient2, ..., strIngredientN)
     const ingredients = [];
     for (let i = 1; i <= 20; i++) {
@@ -55,9 +53,6 @@ function RecipeOfTheDay() {
       }
     }
 
-    // Log ingredients array after processing
-    console.log('Formatted ingredients:', ingredients);
-
     // Handle steps (instructions) from the API
     const steps = strInstructions
       ? strInstructions
@@ -65,9 +60,6 @@ function RecipeOfTheDay() {
           .map((step) => step.trim())
           .filter((step) => step !== '') // Split, trim, and remove empty steps
       : [];
-
-    // Log steps after processing
-    console.log('Formatted steps:', steps);
 
     const categoryMap = {
       Vegetarian: 'Dinner', // Example mapping, adjust as needed
@@ -83,21 +75,18 @@ function RecipeOfTheDay() {
       'Soup',
       'Snack',
     ];
-    const recipeCategory = categoryMap[strCategory] || validCategories[0]; // Default to 'Breakfast'
+    const recipeCategory = categoryMap[strCategory] || validCategories[0];
 
-    const sourceType = 'api'; // Set sourceType to 'api' as required by the backend
+    const sourceType = 'api';
 
     const recipeData = {
       recipeTitle: strMeal,
-      recipeCategory, // Use mapped or default category
-      ingredients, // Use formatted ingredients array
-      steps, // Use formatted steps array
+      recipeCategory,
+      ingredients,
+      steps,
       recipeImage: strMealThumb,
-      sourceType, // Set sourceType to 'api'
+      sourceType,
     };
-
-    // Log the data before posting to backend
-    console.log('Recipe data to save:', recipeData);
 
     try {
       const response = await axios.post(
@@ -107,12 +96,15 @@ function RecipeOfTheDay() {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`, // Authorization header
           },
-        }
+        },
       );
 
       setMessage(response.data.msg); // Success message
     } catch (error) {
-      console.error('Error saving recipe:', error);
+      console.error(
+        'Error saving recipe:',
+        error?.response?.status ?? 'Request failed',
+      );
       setMessage('Failed to save the recipe.');
     }
   };

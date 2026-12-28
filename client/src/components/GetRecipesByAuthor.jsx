@@ -24,7 +24,7 @@ function GetRecipesByAuthor() {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`,
           },
-        }
+        },
       );
 
       if (
@@ -39,7 +39,10 @@ function GetRecipesByAuthor() {
         setError('No recipes found for this author');
       }
     } catch (err) {
-      console.error('Error fetching recipes:', err);
+      console.error(
+        'Error fetching recipes:',
+        err?.response?.status ?? 'Request failed',
+      );
       setError('Error fetching recipes');
     } finally {
       setLoading(false);
@@ -56,7 +59,7 @@ function GetRecipesByAuthor() {
 
   const handleDelete = async (id) => {
     const isConfirmed = window.confirm(
-      'Are you sure you want to delete this recipe?'
+      'Are you sure you want to delete this recipe?',
     );
     if (!isConfirmed) return;
 
@@ -69,13 +72,16 @@ function GetRecipesByAuthor() {
 
       if (response.status === 200) {
         setRecipes((prevRecipes) =>
-          prevRecipes.filter((recipe) => recipe._id !== id)
+          prevRecipes.filter((recipe) => recipe._id !== id),
         );
       } else {
         console.error('Failed to delete recipe:', response.status);
       }
     } catch (error) {
-      console.error('Error deleting recipe:', error);
+      console.error(
+        'Error deleting recipe:',
+        error?.response?.status ?? 'Request failed',
+      );
     }
   };
 

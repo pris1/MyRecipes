@@ -26,7 +26,10 @@ function EditRecipe() {
         setRecipe(response.data);
         setLoading(false);
       } catch (error) {
-        console.error('Error fetching recipe:', error);
+        console.error(
+          'Error fetching recipe:',
+          error?.response?.status ?? 'Request failed',
+        );
         setError('Error fetching recipe details.');
         setLoading(false);
       }
@@ -66,13 +69,16 @@ function EditRecipe() {
           headers: {
             Authorization: `Bearer ${token}`, // Include token in the Authorization header
           },
-        }
+        },
       );
 
-      console.log('Recipe updated:', response.data);
+      console.log('Recipe updated:', response.status);
       navigate(`/view-recipe/${id}`);
     } catch (error) {
-      console.error('Error updating recipe:', error);
+      console.error(
+        'Error updating recipe:',
+        error?.response?.status ?? 'Request failed',
+      );
       setError('Something went wrong. Try again later.');
     }
   };

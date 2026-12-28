@@ -80,14 +80,17 @@ function AddRecipes() {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`,
           },
-        }
+        },
       );
 
       if (response.data && response.data.msg) {
         setMessages({ success: response.data.msg, error: '' });
       }
     } catch (error) {
-      console.error('Error creating recipe:', error);
+      console.error(
+        'Error creating recipe:',
+        error?.response?.status ?? 'Request failed',
+      );
       setMessages({
         error: 'An error occurred. Please try again.',
         success: '',

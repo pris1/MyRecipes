@@ -15,7 +15,7 @@ function FullRecipeView() {
         const res = await axios.get(`${apiUrl}/recipes/${id}`);
         setRecipe(res.data); // Adjust based on your backend response shape
       } catch (error) {
-        console.error('Failed to fetch recipe:', error);
+        console.error('Failed to fetch recipe:', error?.response?.status ?? 'Request failed');
       } finally {
         setLoading(false);
       }
