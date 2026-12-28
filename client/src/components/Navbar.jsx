@@ -1,34 +1,31 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { jwtDecode } from 'jwt-decode'; // Correct import
+import { useEffect } from 'react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { decodeValidToken } from '../utils/tokenUtils';
 
 function Navbar() {
-  let token = null;
-  let decodedToken = null;
   const navigate = useNavigate();
+  const location = useLocation();
 
-  try {
-    if (localStorage.getItem('token')) {
-      token = localStorage.getItem('token');
-      // console.log(token);
-      decodedToken = jwtDecode(token);
-      // console.log(decodedToken);
+  // Retrieve the stored token.
+  const token = localStorage.getItem('token');
+
+  // Check whether the token is usable and unexpired.
+  const decodedToken = decodeValidToken(token);
+
+  // Determine the frontend authentication state.
+  const isLoggedIn = decodedToken !== null;
+
+  // Remove expired or malformed tokens from localStorage.
+  useEffect(() => {
+    if (token && !isLoggedIn) {
+      localStorage.removeItem('token');
     }
-  } catch (error) {
-    console.log(error);
-  }
+  }, [token, isLoggedIn, location.pathname]);
 
-  //________________handleLogout Function__________
+  // Handle logout.
   function handleLogout() {
-    try {
-      // if (localStorage.getItem('token')) {is the same as only leaving token as below:
-      if (token) {
-        localStorage.removeItem('token');
-        navigate('/login');
-      }
-    } catch (error) {
-      console.log(error);
-    }
+    localStorage.removeItem('token');
+    navigate('/login');
   }
 
   return (
@@ -38,8 +35,8 @@ function Navbar() {
       </div>
 
       <ul className="nav-links">
-        <h4>Welcome {decodedToken && decodedToken.username}!</h4>
-        {token ? (
+        {isLoggedIn && <h4>Welcome {decodedToken.username}!</h4>}
+        {isLoggedIn ? (
           <>
             <li>
               <Link to="/my-recipes">My Recipes</Link>
