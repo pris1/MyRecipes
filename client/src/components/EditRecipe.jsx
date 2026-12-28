@@ -10,7 +10,6 @@ function EditRecipe() {
     ingredients: '',
     steps: '',
     recipeImage: '',
-    sourceType: '',
     author: '',
   });
   const [error, setError] = useState(''); // Define setError function
@@ -78,7 +77,6 @@ function EditRecipe() {
           ingredients: recipe.ingredients,
           steps: recipe.steps,
           recipeImage: recipe.recipeImage,
-          sourceType: recipe.sourceType,
         },
         {
           headers: {
@@ -170,28 +168,6 @@ function EditRecipe() {
               value={recipe.recipeImage}
               onChange={handleChange}
             />
-          </div>
-
-          {/* Source Type */}
-          <div>
-            <label htmlFor="sourceType">Choose a source type:</label>
-            <select
-              name="sourceType"
-              id="sourceType"
-              value={recipe.sourceType}
-              onChange={handleChange}
-            >
-              <option value="typing">typing</option>
-              <option value="api">api</option>
-              <option value="ai_generated">ai_generated</option>
-              <option value="scanned_doc">scanned_doc</option>
-              <option value="email">email</option>
-              <option value="web_scraped">web_scraped</option>
-              <option value="voice_input">voice_input</option>
-              <option value="cookbook">cookbook</option>
-              <option value="social_media">social_media</option>
-              <option value="family_tradition">family_tradition</option>
-            </select>
           </div>
 
           <button type="button" onClick={handleUpdate}>

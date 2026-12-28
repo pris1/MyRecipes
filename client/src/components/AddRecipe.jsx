@@ -12,7 +12,6 @@ function AddRecipes() {
     ingredients: '',
     steps: '',
     recipeImage: '',
-    sourceType: '',
     author: '',
   });
 
@@ -54,10 +53,7 @@ function AddRecipes() {
       formErrors.steps = 'Steps are required';
       isValid = false;
     }
-    if (!recipeInfo.sourceType) {
-      formErrors.sourceType = 'Source Type is required';
-      isValid = false;
-    }
+
     if (!recipeInfo.recipeImage) {
       formErrors.recipeImage = 'Recipe Image URL is required';
       isValid = false;
@@ -181,28 +177,6 @@ function AddRecipes() {
             value={recipeInfo.recipeImage}
             onChange={handleChange}
           />
-        </div>
-
-        {/* Source Type */}
-        <div>
-          <label htmlFor="sourceType">Choose a source type:</label>
-          <select
-            name="sourceType"
-            id="sourceType"
-            value={recipeInfo.sourceType}
-            onChange={handleChange}
-          >
-            <option value="typing">typing</option>
-            <option value="api">api</option>
-            <option value="ai_generated">ai_generated</option>
-            <option value="scanned_doc">scanned_doc</option>
-            <option value="email">email</option>
-            <option value="web_scraped">web_scraped</option>
-            <option value="voice_input">voice_input</option>
-            <option value="cookbook">cookbook</option>
-            <option value="social_media">social_media</option>
-            <option value="family_tradition">family_tradition</option>
-          </select>
         </div>
 
         {/* Submit Button */}

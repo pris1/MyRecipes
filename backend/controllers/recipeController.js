@@ -13,7 +13,6 @@ const createRecipe = async (req, res) => {
       ingredients,
       steps,
       recipeImage, // URL of image
-      sourceType,
     } = req.body;
 
     // Create the new recipe with the provided data
@@ -23,7 +22,7 @@ const createRecipe = async (req, res) => {
       ingredients, //from the req.body
       steps, //from the req.body
       recipeImage: recipeImage || '', // Ensure recipeImage is a URL, or set to empty string if not provided//from the req.body
-      sourceType, //from the req.body
+      sourceType: 'typing', // Manual recipe entry is the only supported MVP creation method.
       author: userId, //from the token ie req.user=decodedToken=playload objecct added to the request object
     });
 
@@ -161,25 +160,17 @@ const updateRecipe = async (req, res) => {
     const userId = req.user.userId; // from verifyToken middleware
 
     // 2. Extract fields from the request body
-    const {
-      recipeTitle,
-      recipeCategory,
-      sourceType,
-      recipeImage,
-      ingredients,
-      steps,
-    } = req.body;
+    const { recipeTitle, recipeCategory, recipeImage, ingredients, steps } =
+      req.body;
 
     // 3. Create the updatedFields object
     const updatedFields = {
       recipeTitle,
       recipeCategory,
-      sourceType,
       recipeImage,
       ingredients,
       steps,
     };
-
     // 4. Update the recipe in the database
     // Authorization: update only a recipe owned by the authenticated user.
     // Enable schema validation
