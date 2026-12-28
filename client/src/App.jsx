@@ -17,7 +17,6 @@ import RecipeOfTheDay from './components/RecipeOfTheDay';
 import CommunityLanding from './components/CommunityLanding';
 import FullRecipeView from './components/FullRecipeView';
 import EditRecipe from './components/EditRecipe';
-import Logout from './components/Logout';
 import AboutUs from './components/AboutUs';
 import ContactUs from './components/ContactUs';
 import TermsAndPrivacy from './components/TermsAndPrivacy';
@@ -75,7 +74,6 @@ function App() {
                 </ProtectedRoute>
               }
             />
-            <Route path="/logout" element={<Logout />} />
             <Route path="/about" element={<AboutUs />} />
             <Route path="/contact" element={<ContactUs />} />
             <Route path="/terms-privacy" element={<TermsAndPrivacy />} />
