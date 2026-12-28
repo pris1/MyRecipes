@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { handleUnauthorized } from '../utils/tokenUtils';
+import { decodeValidToken, handleUnauthorized } from '../utils/tokenUtils';
 import { useParams, useNavigate } from 'react-router-dom';
 
 function EditRecipe() {
@@ -19,9 +19,22 @@ function EditRecipe() {
   const navigate = useNavigate();
   const apiUrl = import.meta.env.VITE_API_URL; // Use environment variable
 
+  // Retrieve the logged-in user's ID from the token.
+  const decodedToken = decodeValidToken(localStorage.getItem('token'));
+  const userId = decodedToken?.userId;
+
+  // Retrieve the recipe owner's ID.
+  const authorId = recipe.author?._id;
+
+  // Check whether the logged-in user owns this recipe.
+  const isOwner = Boolean(userId && authorId && userId === authorId);
+
   // Fetch the current recipe data to edit
   useEffect(() => {
     const fetchRecipe = async () => {
+      setLoading(true);
+      setError('');
+
       try {
         const response = await axios.get(`${apiUrl}/recipes/${id}`);
         setRecipe(response.data);
@@ -97,6 +110,10 @@ function EditRecipe() {
         <p>Loading...</p>
       ) : error ? (
         <p>{error}</p>
+      ) : recipe._id !== id?.toLowerCase() ? (
+        <p>Loading...</p>
+      ) : !isOwner ? (
+        <p>You can only edit your own recipes.</p>
       ) : (
         <form onSubmit={(e) => e.preventDefault()}>
           <div>
