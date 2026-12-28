@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const { isNonEmptyStringArray } = require('../utils/recipeValidation');
 
 //_______________recipe schema___________
 const recipeSchema = new mongoose.Schema(
@@ -13,12 +14,20 @@ const recipeSchema = new mongoose.Schema(
       enum: ['Breakfast', 'Lunch', 'Dinner', 'Dessert', 'Soup', 'Snack'],
     },
     ingredients: {
-      type: [String],//ARRAY of strings
+      type: [String],
       required: true,
+      validate: {
+        validator: isNonEmptyStringArray,
+        message: 'Ingredients must contain at least one non-blank string.',
+      },
     },
     steps: {
-      type: [String],//ARRAY of strings
+      type: [String],
       required: true,
+      validate: {
+        validator: isNonEmptyStringArray,
+        message: 'Steps must contain at least one non-blank string.',
+      },
     },
     recipeImage: {
       type: String, //URL string
@@ -47,7 +56,7 @@ const recipeSchema = new mongoose.Schema(
       required: true,
     },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 //________________recipe model____________

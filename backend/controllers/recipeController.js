@@ -1,6 +1,8 @@
 const mongoose = require('mongoose');
 
 const Recipe = require('../models/recipeModel');
+//Import the validator
+const { isNonEmptyStringArray } = require('../utils/recipeValidation');
 
 //_____________post recipe________________________
 const createRecipe = async (req, res) => {
@@ -13,7 +15,14 @@ const createRecipe = async (req, res) => {
       ingredients,
       steps,
       recipeImage, // URL of image
-    } = req.body;
+    } = req.body ?? {};
+
+    // Validate ingredients and steps before Mongoose type casting.
+    if (!isNonEmptyStringArray(ingredients) || !isNonEmptyStringArray(steps)) {
+      return res.status(400).json({
+        msg: 'Ingredients and steps must be non-empty arrays of non-blank strings.',
+      });
+    }
 
     // Create the new recipe with the provided data
     let newRecipe = new Recipe({
@@ -126,18 +135,6 @@ const getRecipeById = async (req, res) => {
       return res.status(404).json({ msg: 'Recipe not found' });
     }
 
-    // Ensure ingredients is an array. If it's a string, split it by commas and trim spaces.
-    if (typeof recipe.ingredients === 'string') {
-      recipe.ingredients = recipe.ingredients
-        .split(',')
-        .map((item) => item.trim());
-    }
-
-    // Ensure steps is an array. If it's a string, split it by commas and trim spaces.
-    if (typeof recipe.steps === 'string') {
-      recipe.steps = recipe.steps.split(',').map((item) => item.trim());
-    }
-
     // Send back the recipe as JSON
     res.status(200).json(recipe);
   } catch (error) {
@@ -161,7 +158,14 @@ const updateRecipe = async (req, res) => {
 
     // 2. Extract fields from the request body
     const { recipeTitle, recipeCategory, recipeImage, ingredients, steps } =
-      req.body;
+      req.body ?? {};
+
+    // Validate ingredients and steps before Mongoose type casting.
+    if (!isNonEmptyStringArray(ingredients) || !isNonEmptyStringArray(steps)) {
+      return res.status(400).json({
+        msg: 'Ingredients and steps must be non-empty arrays of non-blank strings.',
+      });
+    }
 
     // 3. Create the updatedFields object
     const updatedFields = {

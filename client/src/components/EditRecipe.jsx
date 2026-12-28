@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { decodeValidToken, handleUnauthorized } from '../utils/tokenUtils';
+import { textToArray, arrayToText } from '../utils/recipeUtils';
 import { useParams, useNavigate } from 'react-router-dom';
 
 function EditRecipe() {
@@ -13,6 +14,7 @@ function EditRecipe() {
     author: '',
   });
   const [error, setError] = useState(''); // Define setError function
+  const [formError, setFormError] = useState('');
   const [loading, setLoading] = useState(true);
   const { id } = useParams(); // Get the recipe ID from the URL
   const navigate = useNavigate();
@@ -33,10 +35,16 @@ function EditRecipe() {
     const fetchRecipe = async () => {
       setLoading(true);
       setError('');
+      setFormError('');
 
       try {
         const response = await axios.get(`${apiUrl}/recipes/${id}`);
-        setRecipe(response.data);
+        // Convert stored ingredient and step arrays into editable text.
+        setRecipe({
+          ...response.data,
+          ingredients: arrayToText(response.data.ingredients),
+          steps: arrayToText(response.data.steps),
+        });
         setLoading(false);
       } catch (error) {
         console.error(
@@ -68,14 +76,25 @@ function EditRecipe() {
       return;
     }
 
+    setFormError('');
+
+    // Convert multiline input into arrays before validation.
+    const ingredientsArray = textToArray(recipe.ingredients);
+    const stepsArray = textToArray(recipe.steps);
+
+    if (ingredientsArray.length === 0 || stepsArray.length === 0) {
+      setFormError('Please enter at least one ingredient and one step.');
+      return;
+    }
+
     try {
       const response = await axios.put(
         `${apiUrl}/recipes/update/${id}`,
         {
           recipeTitle: recipe.recipeTitle,
           recipeCategory: recipe.recipeCategory,
-          ingredients: recipe.ingredients,
-          steps: recipe.steps,
+          ingredients: ingredientsArray,
+          steps: stepsArray,
           recipeImage: recipe.recipeImage,
         },
         {
@@ -143,7 +162,7 @@ function EditRecipe() {
           </div>
 
           <div>
-            <label>Ingredients</label>
+            <label>Ingredients (one per line)</label>
             <textarea
               name="ingredients"
               value={recipe.ingredients}
@@ -152,7 +171,7 @@ function EditRecipe() {
           </div>
 
           <div>
-            <label>Steps</label>
+            <label>Steps (one per line)</label>
             <textarea
               name="steps"
               value={recipe.steps}
@@ -169,7 +188,11 @@ function EditRecipe() {
               onChange={handleChange}
             />
           </div>
-
+          {formError && (
+            <p role="alert" style={{ color: 'red' }}>
+              {formError}
+            </p>
+          )}
           <button type="button" onClick={handleUpdate}>
             Update Recipe
           </button>

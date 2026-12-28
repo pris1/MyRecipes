@@ -3,6 +3,7 @@ import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import { handleUnauthorized } from '../utils/tokenUtils';
 import '../styles/AddRecipes.css';
+import { textToArray } from '../utils/recipeUtils';
 
 function AddRecipes() {
   // Single State Object: Initialize state for recipe information
@@ -36,6 +37,10 @@ function AddRecipes() {
     let isValid = true;
     let formErrors = {};
 
+    // Convert multiline input into arrays before validation.
+    const ingredientsArray = textToArray(recipeInfo.ingredients);
+    const stepsArray = textToArray(recipeInfo.steps);
+
     // Validation logic
     if (!recipeInfo.recipeTitle) {
       formErrors.recipeTitle = 'Recipe Title is required';
@@ -45,11 +50,11 @@ function AddRecipes() {
       formErrors.recipeCategory = 'Category is required';
       isValid = false;
     }
-    if (!recipeInfo.ingredients) {
+    if (ingredientsArray.length === 0) {
       formErrors.ingredients = 'Ingredients are required';
       isValid = false;
     }
-    if (!recipeInfo.steps) {
+    if (stepsArray.length === 0) {
       formErrors.steps = 'Steps are required';
       isValid = false;
     }
@@ -77,7 +82,11 @@ function AddRecipes() {
 
       const response = await axios.post(
         `${apiUrl}/recipes/create`,
-        recipeInfo,
+        {
+          ...recipeInfo,
+          ingredients: ingredientsArray,
+          steps: stepsArray,
+        },
         {
           headers: {
             Authorization: `Bearer ${requestToken}`,
@@ -142,30 +151,29 @@ function AddRecipes() {
 
         {/* Ingredients */}
         <div>
-          <label htmlFor="ingredients">Ingredients</label>
-          <input
-            type="text"
+          <label htmlFor="ingredients">Ingredients (one per line)</label>
+          <textarea
             id="ingredients"
-            placeholder="Enter e.g. tomato, onion, oil"
+            placeholder="Enter one ingredient per line"
             name="ingredients"
             value={recipeInfo.ingredients}
             onChange={handleChange}
+            rows={5}
           />
         </div>
 
         {/* Steps */}
         <div>
-          <label htmlFor="steps">Steps</label>
-          <input
-            type="text"
+          <label htmlFor="steps">Steps (one per line)</label>
+          <textarea
             id="steps"
-            placeholder="Enter e.g. 1. Heat oil. 2. Cut onion."
+            placeholder="Enter one preparation step per line"
             name="steps"
             value={recipeInfo.steps}
             onChange={handleChange}
+            rows={5}
           />
         </div>
-
         {/* Recipe Image */}
         <div>
           <label htmlFor="recipeImage">Recipe Image URL</label>
