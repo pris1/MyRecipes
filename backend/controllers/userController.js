@@ -37,7 +37,6 @@ const registerUser = async (req, res) => {
     //create new user and save it in the database
     //hash the password first
     const hashedPassword = await bcrypt.hash(password, saltRounds);
-    // console.log(hashedPassword);
 
     const newUser = new User({
       username,
@@ -75,7 +74,6 @@ const registerUser = async (req, res) => {
 
 const loginUser = async function (req, res) {
   try {
-    console.log('Login request:', req.body);
     const { email, password } = req.body;
     if (!email || !password) {
       return res.json({ msg: `All fields are required` });
@@ -87,7 +85,6 @@ const loginUser = async function (req, res) {
     if (!alreadyRegisteredUser) {
       return res
 
-      
         .status(404)
         .json({ msg: 'User not found, please register first.' });
     }
@@ -95,7 +92,7 @@ const loginUser = async function (req, res) {
     // Compare password
     const isPasswordCorrect = await bcrypt.compare(
       password,
-      alreadyRegisteredUser.password
+      alreadyRegisteredUser.password,
     );
 
     if (!isPasswordCorrect) {

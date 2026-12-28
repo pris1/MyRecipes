@@ -3,7 +3,6 @@ const jwt = require('jsonwebtoken');
 //_____________middleware to verify the token_______________________________
 const verifyToken = async (req, res, next) => {
   const authHeader = req.headers.authorization;
-  console.log('Authorization Header:', authHeader);
 
   //checking if there is a token
   if (!authHeader) {
@@ -13,7 +12,6 @@ const verifyToken = async (req, res, next) => {
   }
 
   const clientToken = authHeader.split(' ')[1];
-  console.log(clientToken);
 
   try {
     // Decode and verify the token
