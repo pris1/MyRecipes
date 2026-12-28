@@ -4,7 +4,9 @@ dist-ssr/
 node_modules/
 
 # --- Environment files ---
-.env*
+.env
+.env.*
+!.env.example
 *.local
 
 # --- Editor and system files ---
@@ -19,8 +21,11 @@ node_modules/
 *.sw?
 
 # --- Jasmine Testing ---
-tests/lib/              # Ignore Jasmine core files (can re-download)
-tests/*.stackdump       # Ignore any crash dumps or junk logs
+# Ignore downloaded Jasmine library files
+tests/lib/
+
+# Ignore crash dumps
+*.stackdump
 
 # --- Optional Logs ---
 logs/
