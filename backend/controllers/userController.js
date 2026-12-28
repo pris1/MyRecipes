@@ -22,9 +22,57 @@ const saltRounds = Number(process.env.SALT_ROUNDS) || 10;
 
 const registerUser = async (req, res) => {
   try {
-    const { username, email, password } = req.body;
+    let { username, email, password } = req.body || {};
+
+    // Validate input types.
+    if (
+      typeof username !== 'string' ||
+      typeof email !== 'string' ||
+      typeof password !== 'string'
+    ) {
+      return res.status(400).json({
+        msg: 'All fields are required and must be text.',
+      });
+    }
+
+    // Normalize username and email.
+    username = username.trim();
+    email = email.trim().toLowerCase();
+
+    // Check for empty fields.
     if (!username || !email || !password) {
-      return res.status(400).json({ msg: `All fields are required` });
+      return res.status(400).json({
+        msg: 'All fields are required.',
+      });
+    }
+    // Validate username length.
+    if (username.length > 50) {
+      return res.status(400).json({
+        msg: 'Username must not exceed 50 characters.',
+      });
+    }
+
+    // Validate email format.
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(email) || email.length > 254) {
+      return res.status(400).json({
+        msg: 'Please enter a valid email address.',
+      });
+    }
+
+    // Validate password length.
+    if ([...password].length < 15) {
+      return res.status(400).json({
+        msg: 'Password must contain at least 15 characters.',
+      });
+    }
+
+    // Prevent bcrypt password truncation.
+    if (Buffer.byteLength(password, 'utf8') > 72) {
+      return res.status(400).json({
+        msg: 'Password exceeds the maximum length.',
+      });
     }
     const isEmailFound = await User.findOne({ email });
 
@@ -76,19 +124,39 @@ const registerUser = async (req, res) => {
 
 const loginUser = async function (req, res) {
   try {
-    const { email, password } = req.body;
+    let { email, password } = req.body || {};
+
+    // Validate input types.
+    if (typeof email !== 'string' || typeof password !== 'string') {
+      return res.status(400).json({
+        msg: 'Email and password are required and must be text.',
+      });
+    }
+
+    // Normalize email.
+    email = email.trim().toLowerCase();
+
+    // Check for empty fields.
     if (!email || !password) {
-      return res.json({ msg: `All fields are required` });
+      return res.status(400).json({
+        msg: 'Email and password are required.',
+      });
+    }
+
+    // Prevent bcrypt password truncation.
+    if (Buffer.byteLength(password, 'utf8') > 72) {
+      return res.status(400).json({
+        msg: 'Password exceeds the maximum length.',
+      });
     }
 
     // Check if the user exists
     let alreadyRegisteredUser = await User.findOne({ email });
 
     if (!alreadyRegisteredUser) {
-      return res
-
-        .status(404)
-        .json({ msg: 'User not found, please register first.' });
+      return res.status(401).json({
+        msg: 'Invalid email or password.',
+      });
     }
 
     // Compare password
@@ -99,7 +167,7 @@ const loginUser = async function (req, res) {
 
     if (!isPasswordCorrect) {
       return res.status(401).json({
-        msg: 'Wrong password',
+        msg: 'Invalid email or password.',
       });
     }
 
