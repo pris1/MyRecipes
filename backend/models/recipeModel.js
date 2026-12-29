@@ -1,5 +1,8 @@
 const mongoose = require('mongoose');
-const { isNonEmptyStringArray } = require('../utils/recipeValidation');
+const {
+  isNonEmptyStringArray,
+  isValidImageUrl,
+} = require('../utils/recipeValidation');
 
 //_______________recipe schema___________
 const recipeSchema = new mongoose.Schema(
@@ -7,6 +10,7 @@ const recipeSchema = new mongoose.Schema(
     recipeTitle: {
       type: String,
       required: true,
+      trim: true,
     },
     recipeCategory: {
       type: String,
@@ -32,7 +36,11 @@ const recipeSchema = new mongoose.Schema(
     recipeImage: {
       type: String, //URL string
       required: false, // Image is optional but should be a URL if provided
-      match: [/^https?:\/\/[^\s]+$/, 'Invalid URL format'], // Validate URL format
+      trim: true,
+      validate: {
+        validator: isValidImageUrl,
+        message: 'Invalid image URL format.',
+      },
     },
     sourceType: {
       type: String,

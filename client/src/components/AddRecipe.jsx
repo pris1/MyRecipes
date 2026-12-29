@@ -3,7 +3,7 @@ import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import { handleUnauthorized } from '../utils/tokenUtils';
 import '../styles/AddRecipes.css';
-import { textToArray } from '../utils/recipeUtils';
+import { textToArray, isValidImageUrl } from '../utils/recipeUtils';
 
 function AddRecipes() {
   // Single State Object: Initialize state for recipe information
@@ -13,7 +13,6 @@ function AddRecipes() {
     ingredients: '',
     steps: '',
     recipeImage: '',
-    author: '',
   });
 
   // State for error and success messages
@@ -40,12 +39,15 @@ function AddRecipes() {
     // Convert multiline input into arrays before validation.
     const ingredientsArray = textToArray(recipeInfo.ingredients);
     const stepsArray = textToArray(recipeInfo.steps);
+    const trimmedTitle = recipeInfo.recipeTitle.trim();
+    const trimmedImageUrl = recipeInfo.recipeImage.trim();
 
     // Validation logic
-    if (!recipeInfo.recipeTitle) {
+    if (!trimmedTitle) {
       formErrors.recipeTitle = 'Recipe Title is required';
       isValid = false;
     }
+
     if (!recipeInfo.recipeCategory) {
       formErrors.recipeCategory = 'Category is required';
       isValid = false;
@@ -58,21 +60,18 @@ function AddRecipes() {
       formErrors.steps = 'Steps are required';
       isValid = false;
     }
-
-    if (!recipeInfo.recipeImage) {
-      formErrors.recipeImage = 'Recipe Image URL is required';
+    if (!isValidImageUrl(trimmedImageUrl)) {
+      formErrors.recipeImage = 'Please enter a valid HTTP or HTTPS image URL.';
       isValid = false;
     }
-
     // If validation fails, show errors and don't submit
     if (!isValid) {
       setMessages({
-        error: 'Please fill in all required fields.',
+        error: Object.values(formErrors).join(' '),
         success: '',
       });
       return;
     }
-
     //extracting the token from the localstorage/browser
     const requestToken = localStorage.getItem('token');
 
@@ -84,8 +83,10 @@ function AddRecipes() {
         `${apiUrl}/recipes/create`,
         {
           ...recipeInfo,
+          recipeTitle: trimmedTitle,
           ingredients: ingredientsArray,
           steps: stepsArray,
+          recipeImage: trimmedImageUrl,
         },
         {
           headers: {
@@ -140,6 +141,9 @@ function AddRecipes() {
             value={recipeInfo.recipeCategory}
             onChange={handleChange}
           >
+            <option value="" disabled>
+              Choose a category
+            </option>
             <option value="Breakfast">Breakfast</option>
             <option value="Lunch">Lunch</option>
             <option value="Dinner">Dinner</option>
@@ -176,12 +180,12 @@ function AddRecipes() {
         </div>
         {/* Recipe Image */}
         <div>
-          <label htmlFor="recipeImage">Recipe Image URL</label>
+          <label htmlFor="recipeImage">Recipe Image URL (optional)</label>
           <input
             type="text"
             id="recipeImage"
             name="recipeImage"
-            placeholder="Enter image URL"
+            placeholder="https://example.com/image.jpg"
             value={recipeInfo.recipeImage}
             onChange={handleChange}
           />

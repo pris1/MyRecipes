@@ -2,7 +2,10 @@ const mongoose = require('mongoose');
 
 const Recipe = require('../models/recipeModel');
 //Import the validator
-const { isNonEmptyStringArray } = require('../utils/recipeValidation');
+const {
+  isNonEmptyStringArray,
+  isValidImageUrl,
+} = require('../utils/recipeValidation');
 
 //_____________post recipe________________________
 const createRecipe = async (req, res) => {
@@ -17,6 +20,13 @@ const createRecipe = async (req, res) => {
       recipeImage, // URL of image
     } = req.body ?? {};
 
+    // Validate the recipe title before Mongoose type casting.
+    if (typeof recipeTitle !== 'string' || recipeTitle.trim().length === 0) {
+      return res.status(400).json({
+        msg: 'Recipe title must be a non-blank string.',
+      });
+    }
+
     // Validate ingredients and steps before Mongoose type casting.
     if (!isNonEmptyStringArray(ingredients) || !isNonEmptyStringArray(steps)) {
       return res.status(400).json({
@@ -24,6 +34,12 @@ const createRecipe = async (req, res) => {
       });
     }
 
+    // Validate the optional image URL before Mongoose type casting.
+    if (!isValidImageUrl(recipeImage)) {
+      return res.status(400).json({
+        msg: 'Please enter a valid HTTP or HTTPS image URL.',
+      });
+    }
     // Create the new recipe with the provided data
     let newRecipe = new Recipe({
       recipeTitle, //from the req.body
@@ -39,6 +55,13 @@ const createRecipe = async (req, res) => {
     await newRecipe.save();
     res.status(201).json({ msg: 'Recipe is added successfully', newRecipe });
   } catch (error) {
+    // Handle invalid recipe data.
+    if (error.name === 'ValidationError') {
+      return res.status(400).json({
+        msg: 'Invalid recipe data.',
+      });
+    }
+
     // Log the error name on the server without exposing internal details.
     console.error('Error creating recipe:', error.name);
     return res.status(500).json({ msg: 'Failed to add recipe' });
@@ -160,10 +183,23 @@ const updateRecipe = async (req, res) => {
     const { recipeTitle, recipeCategory, recipeImage, ingredients, steps } =
       req.body ?? {};
 
+    // Validate the recipe title before Mongoose type casting.
+    if (typeof recipeTitle !== 'string' || recipeTitle.trim().length === 0) {
+      return res.status(400).json({
+        msg: 'Recipe title must be a non-blank string.',
+      });
+    }
+
     // Validate ingredients and steps before Mongoose type casting.
     if (!isNonEmptyStringArray(ingredients) || !isNonEmptyStringArray(steps)) {
       return res.status(400).json({
         msg: 'Ingredients and steps must be non-empty arrays of non-blank strings.',
+      });
+    }
+    // Validate the optional image URL before Mongoose type casting.
+    if (!isValidImageUrl(recipeImage)) {
+      return res.status(400).json({
+        msg: 'Please enter a valid HTTP or HTTPS image URL.',
       });
     }
 

@@ -14,3 +14,19 @@ export function arrayToText(items) {
 
   return typeof items === 'string' ? items : '';
 }
+// Allow an empty image URL or a valid HTTP/HTTPS URL.
+export function isValidImageUrl(value) {
+  if (value === '') {
+    return true;
+  }
+
+  if (!/^https?:\/\/[^\s]+$/.test(value)) {
+    return false;
+  }
+
+  try {
+    return Boolean(new URL(value).hostname);
+  } catch {
+    return false;
+  }
+}

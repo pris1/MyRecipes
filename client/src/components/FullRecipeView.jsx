@@ -15,7 +15,10 @@ function FullRecipeView() {
         const res = await axios.get(`${apiUrl}/recipes/${id}`);
         setRecipe(res.data); // Adjust based on your backend response shape
       } catch (error) {
-        console.error('Failed to fetch recipe:', error?.response?.status ?? 'Request failed');
+        console.error(
+          'Failed to fetch recipe:',
+          error?.response?.status ?? 'Request failed',
+        );
       } finally {
         setLoading(false);
       }
@@ -33,11 +36,15 @@ function FullRecipeView() {
       <div className="recipe-grid">
         {/* Left Column */}
         <div className="left-column">
-          <img
-            src={recipe.recipeImage}
-            alt={recipe.recipeTitle}
-            className="image"
-          />
+          {recipe.recipeImage ? (
+            <img
+              src={recipe.recipeImage}
+              alt={recipe.recipeTitle}
+              className="image"
+            />
+          ) : (
+            <p>No image provided.</p>
+          )}
         </div>
 
         {/* Right Column */}
