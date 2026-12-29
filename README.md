@@ -39,7 +39,7 @@ The MVP focuses on manual recipe entry and a complete recipe management workflow
 | dotenv | Backend environment configuration |
 | Git and GitHub | Version control |
 | Thunder Client | Manual API testing |
-| Trello | Project planning |
+| Trello | Initial project planning (2025) |
 
 ## Architecture
 
