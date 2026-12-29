@@ -20,6 +20,9 @@ const userRoutes = require('./routes/userRoutes');
 // Initialize the express app
 const app = express();
 
+// Trust Render's proxy so the login rate limiter sees the real client IP.
+app.set('trust proxy', 1);
+
 // Allow local development and the deployed frontend
 const allowedOrigins = [
   'http://localhost:5173',
