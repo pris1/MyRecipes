@@ -20,35 +20,18 @@ const userRoutes = require('./routes/userRoutes');
 // Initialize the express app
 const app = express();
 
-// Enable CORS only for local development
+// Allow local development and the deployed frontend
+const allowedOrigins = [
+  'http://localhost:5173',
+  'https://myrecipesaregood.netlify.app',
+];
+
 app.use(
   cors({
-    origin: 'http://localhost:5173', // React dev server (local)
+    origin: allowedOrigins,
     credentials: true,
   }),
 );
-
-// Enable CORS with explicit configuration for your frontend domain
-// benefits of this setup Works locally with your React dev server (http://localhost:5173) and Works on production with your Netlify frontend
-// const allowedOrigins = [
-//   'http://localhost:5173',
-//   'https://myrecipesaregood.netlify.app',
-// ];
-
-// const corsOptions = {
-//   origin: function (origin, callback) {
-//     if (!origin || allowedOrigins.includes(origin)) {
-//       callback(null, true);
-//     } else {
-//       callback(new Error('Not allowed by CORS'));
-//     }
-//   },
-//   methods: ['GET', 'POST', 'PUT', 'DELETE'],
-//   credentials: true,
-// };
-
-// Apply the CORS middleware globally
-// app.use(cors(corsOptions));
 
 // Health check endpoint
 app.get('/health', (req, res) => {
