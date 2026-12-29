@@ -180,3 +180,36 @@ body {
   position: relative;
   margin-top: auto;
 } */
+
+/* Hide features outside the current MVP scope */
+#root .search-container {
+  display: none;
+}
+
+/* Equal-sized View, Edit and Delete buttons */
+#root div:has(> .edit-button):has(> .delete-button) > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100px;
+  min-width: 100px;
+  height: 40px;
+  padding: 8px 12px;
+  margin: 4px;
+  font-size: 15px;
+  border-radius: 6px;
+  vertical-align: middle;
+}
+/* Keep all three buttons underneath the recipe image */
+#root div:has(> .edit-button):has(> .delete-button) > img {
+  display: block;
+  margin: 0 auto 12px;
+  max-width: 100%;
+}
+
+/* Hide unfinished Favorites feature */
+#root .navbar li:has(a[href='/favorites']),
+#root .navbar a[href='/favorites'] {
+  display: none;
+}
