@@ -1,89 +1,59 @@
 # MyRecipes
 
-A full-stack MERN application for storing, organizing, retrieving and managing recipes in one place.
+A full-stack MERN application for storing, organizing and managing personal recipes and browsing recipes shared by other users.
 
-**Project status:** Core MVP implemented and manually tested locally. Live deployment for this release has not yet been verified.
+**Status (30 December 2026):** Core MVP implemented and deployed. Core production workflows and selected security checks passed; isolation of login rate-limit counters between clients requires further investigation.
 
-## Project Overview and Motivation
+**Live demo:** [MyRecipes](https://myrecipesaregood.netlify.app/) · [Community Recipes](https://myrecipesaregood.netlify.app/community-recipes) (no login required).
 
-MyRecipes was inspired by the challenge of keeping recipes organized across handwritten notebooks, cookbooks, emails and websites. The application brings recipes together in a personal collection and a shared, read-only community collection, making them easier to find and manage.
+The first recipe request after a period of inactivity may take longer. On 30 December, recipes appeared automatically after an initial delay, without refreshing the page.
 
-I originally developed MyRecipes in 2025 during my full-stack development training. In December 2026, I revisited the project to review the existing implementation, strengthen its technical foundations and improve the core user experience.
+## Project Overview and MVP
 
-### MVP Scope
+MyRecipes was inspired by the challenge of keeping recipes organized across handwritten notebooks, cookbooks, emails and websites. I originally developed the application during my full-stack development training in 2025 and revisited it in December 2026 to improve its technical foundations and core user experience.
 
-The MVP focuses on manual recipe entry and a complete recipe management workflow: Create, Read, Update and Delete (CRUD), with authentication, ownership-based authorization and public recipe discovery. Core recipe management, authentication, ownership-based authorization and input validation take priority over additional functionality. Other recipe import methods, image uploads and automated recipe extraction are outside the current MVP scope.
+The MVP focuses on manual recipe entry and complete CRUD (Create, Read, Update and Delete) functionality, with authentication, ownership-based authorization and public recipe discovery.
 
-## Current Features
+### Current Features
 
 - User registration, login and logout.
-- Personal recipe collections for authenticated users.
-- Creating, viewing, editing and deleting recipes, with modifications restricted to the recipe owner.
-- Public, read-only community recipes and recipe detail pages.
-- Pagination for recipe collections.
-- Recipes containing a title, category, ingredients, preparation steps and an optional image URL.
-- One-item-per-line entry for ingredients and preparation steps, with ingredient bullets and numbered instructions on the recipe detail page.
-- Protected frontend pages and authenticated backend endpoints.
+- Personal recipe collections; only the owner can modify or delete their recipes.
+- Public, read-only community recipes and full recipe details.
+- Forward and backward pagination for recipe collections.
+- Recipe title, category, ingredients, preparation steps and optional image URL.
+- One-item-per-line entry, displayed as ingredient bullets and numbered instructions.
+- Protected frontend pages, authenticated backend endpoints and server-side validation.
 
-<!--
-After saving the three screenshot files in docs/screenshots/, remove this
-comment's opening and closing markers to enable the gallery.
-
-## Application Screenshots
-
-### My Recipes
-![My Recipes: recipe cards, action buttons and pagination](docs/screenshots/my-recipes.png)
-
-### View Recipe
-![Recipe details: image, ingredient list and preparation instructions](docs/screenshots/view-recipe.png)
-
-### Add Recipe
-![Add Recipe: recipe creation form](docs/screenshots/add-recipe.png)
--->
+Favorites, external recipe saving, Recipe of the Day, image uploads and automated recipe extraction are outside the current MVP.
 
 ## Technology Stack
 
-| Technology                        | Purpose                                                                                       |
-| --------------------------------- | --------------------------------------------------------------------------------------------- |
-| JavaScript, React, Vite           | Frontend development                                                                          |
-| Figma                             | Wireframing and UI design                                                                     |
-| React Router                      | Client-side navigation                                                                        |
-| Axios                             | HTTP requests from the frontend                                                               |
-| HTML and CSS                      | Page structure and styling                                                                    |
-| Node.js and Express               | Backend runtime and REST API                                                                  |
-| MongoDB and Mongoose              | Database, data modelling and validation                                                       |
-| JSON Web Tokens (JWT), jwt-decode | Token-based authentication and client-side token decoding                                     |
-| bcrypt                            | Password hashing                                                                              |
-| express-rate-limit                | Login rate limiting                                                                           |
-| dotenv                            | Backend environment configuration                                                             |
-| Git and GitHub                    | Version control                                                                               |
-| Thunder Client                    | Manual REST API testing                                                                       |
-| Chrome DevTools                   | Inspecting browser requests, responses and application behaviour during testing and debugging |
-| Trello                            | Project planning                                                                              |
+| Area                             | Technologies                                            |
+| -------------------------------- | ------------------------------------------------------- |
+| Frontend                         | JavaScript, React, Vite, React Router, Axios, HTML, CSS |
+| Backend                          | Node.js, Express, MongoDB, Mongoose                     |
+| Authentication and configuration | JWT, jwt-decode, bcrypt, express-rate-limit, dotenv     |
+| Development and testing          | Git, GitHub, Thunder Client, Chrome DevTools            |
+| Planning and design              | Trello (2025), Figma                                    |
+| Hosting                          | Netlify, Render, MongoDB Atlas                          |
 
-## Architecture
+## Architecture and Project Structure
 
 ```text
-React client
-     │ HTTP requests / JSON responses
-     ▼
-Express REST API
-     │ Routes, authentication middleware and controllers
-     ▼
-Mongoose models
-     │
-     ▼
-MongoDB database
+React client ── HTTP / JSON ──▶ Express REST API
+                                │ Routes, middleware, controllers
+                                ▼
+                             Mongoose
+                                ▼
+                             MongoDB
 ```
 
-The client handles navigation, forms and presentation. The backend handles authentication, authorization, input validation, application logic and database access. Mongoose defines the data models and their relationships.
-
-### Project Structure
+React handles navigation, forms and presentation. Express handles authentication, authorization, validation and application logic. Mongoose defines the data models and enables database access.
 
 ```text
 MyRecipes/
 ├── backend/
-│   ├── authMiddelware/       # JWT verification middleware
+│   ├── authMiddelware/       # JWT verification
 │   ├── config/              # Database connection
 │   ├── controllers/         # Request handling and application logic
 │   ├── models/              # User and Recipe models
@@ -92,27 +62,21 @@ MyRecipes/
 │   ├── server.js            # Express entry point
 │   └── package.json
 ├── client/
+│   ├── public/_redirects    # Netlify SPA routing
 │   ├── src/
-│   │   ├── components/      # React components, including ProtectedRoute
-│   │   └── utils/           # Token handling and recipe data transformation helpers
+│   │   ├── components/      # React UI and ProtectedRoute
+│   │   └── utils/           # Token and recipe transformation helpers
 │   └── package.json
-├── docs/                    # Project documentation
-│   └── testing-and-review.md
+├── docs/testing-and-review.md
 ├── .gitignore
 └── README.md
 ```
 
 ## Getting Started
 
-### Prerequisites
+**Prerequisites:** Node.js and npm (tested locally with Node.js 24.13.0), Git and a MongoDB database for development and testing.
 
-- Node.js and npm (local development has been tested with Node.js 24.13.0).
-- Git.
-- A MongoDB database for local development and testing.
-
-### Installation
-
-With access to the repository, clone the current development branch:
+Clone the current development branch:
 
 ```bash
 git clone --branch prisca https://github.com/pris1/MyRecipes.git
@@ -121,9 +85,7 @@ npm --prefix backend install
 npm --prefix client install
 ```
 
-### Environment Variables
-
-Create a `backend/.env` file with your own local development configuration:
+Create `backend/.env` with your own local configuration:
 
 ```dotenv
 MONGODB_URI=your_mongodb_connection_string
@@ -132,309 +94,261 @@ SALT_ROUNDS=10
 PORT=4000
 ```
 
-| Variable      | Description                                                                               |
-| ------------- | ----------------------------------------------------------------------------------------- |
-| `MONGODB_URI` | Required MongoDB connection string                                                        |
-| `SECRET_KEY`  | Required JWT signing and verification secret; use a strong, independently generated value |
-| `SALT_ROUNDS` | bcrypt cost factor; defaults to 10                                                        |
-| `PORT`        | Backend HTTP port; defaults to 4000                                                       |
+`MONGODB_URI` and `SECRET_KEY` are required and checked at startup. The bcrypt cost factor defaults to 10 and the HTTP port to 4000. Use a strong, independently generated signing secret, separate test credentials/database, and never commit actual secrets, tokens or environment files.
 
-The server checks for the required variables at startup. The values above are placeholders, not usable credentials. Keep actual environment files, passwords, signing secrets and tokens out of version control. Use a separate test database and credentials from production.
-
-Create a `client/.env` file for the frontend API base URL:
+Create `client/.env`:
 
 ```dotenv
 VITE_API_URL=http://localhost:4000
 ```
 
-The Vite environment variable is used by recipe components to configure API requests. Remaining hard-coded local URLs must be checked before deployment. Variables prefixed with `VITE_` are included in the frontend build and must not contain secrets.
+The client reads `import.meta.env.VITE_API_URL`; Netlify supplies the production API URL. Variables prefixed with `VITE_` are included in the frontend build and must not contain secrets.
 
-### Running the Application
+### Running Locally
 
-From the project root, start the backend in one terminal:
+From the project root, run the backend and frontend in separate terminals:
 
 ```bash
 npm --prefix backend start
-```
-
-In a second terminal, start the frontend:
-
-```bash
 npm --prefix client run dev
 ```
 
-| Service                  | Local address                  |
-| ------------------------ | ------------------------------ |
-| Frontend                 | `http://localhost:5173`        |
-| Backend API              | `http://localhost:4000`        |
-| HTTP server health check | `http://localhost:4000/health` |
+- Frontend: `http://localhost:5173`
+- Backend: `http://localhost:4000`
+- HTTP health check: `http://localhost:4000/health`
 
-The backend must be running and connected to MongoDB for database-backed operations. The current health endpoint checks that the HTTP server responds; it is not yet a database readiness check.
+Database-backed operations require a running backend connected to MongoDB. The health endpoint currently checks HTTP server responsiveness, not database readiness.
 
-### Available Scripts
+Other available commands:
 
-Run these commands from the project root.
-
-| Command                           | Purpose                                       |
-| --------------------------------- | --------------------------------------------- |
-| `npm --prefix backend start`      | Start the backend                             |
-| `npm --prefix client run dev`     | Start the Vite development server             |
-| `npm --prefix client run build`   | Create the frontend production build          |
-| `npm --prefix client run lint`    | Run ESLint on the frontend                    |
-| `npm --prefix client run preview` | Preview the frontend production build locally |
+| Command                           | Purpose                      |
+| --------------------------------- | ---------------------------- |
+| `npm --prefix client run build`   | Production build             |
+| `npm --prefix client run lint`    | ESLint                       |
+| `npm --prefix client run preview` | Preview the production build |
 
 ## Application Routes
 
-| Page                                            | Access                                                       |
-| ----------------------------------------------- | ------------------------------------------------------------ |
-| Home, Register, Login                           | Public                                                       |
-| Community Recipes and individual recipe details | Public                                                       |
-| My Recipes (`/my-recipes`)                      | Authenticated                                                |
-| Add Recipe (`/add-recipe`)                      | Authenticated                                                |
-| Edit Recipe (`/edit-recipe/:id`)                | Authenticated; the backend permits updates only by the owner |
+| Page                                                                       | Access                                             |
+| -------------------------------------------------------------------------- | -------------------------------------------------- |
+| Home (`/`), Register (`/register`), Login (`/login`)                       | Public                                             |
+| Community Recipes (`/community-recipes`), View Recipe (`/view-recipe/:id`) | Public                                             |
+| My Recipes (`/my-recipes`), Add Recipe (`/add-recipe`)                     | Authenticated                                      |
+| Edit Recipe (`/edit-recipe/:id`)                                           | Authenticated; backend updates restricted to owner |
 
-React route protection improves navigation and access management for users. The backend independently enforces authentication and recipe ownership.
+Frontend route protection supports navigation; backend authentication and authorization independently enforce access.
 
 ## REST API
 
-### Users
+| Method | Endpoint              | Access / purpose                           |
+| ------ | --------------------- | ------------------------------------------ |
+| POST   | `/users/register`     | Public — register                          |
+| POST   | `/users/login`        | Public, rate limited — receive JWT         |
+| GET    | `/recipes`            | Public — paginated community recipes       |
+| GET    | `/recipes/user`       | Authenticated — paginated personal recipes |
+| GET    | `/recipes/:id`        | Public — retrieve recipe                   |
+| POST   | `/recipes/create`     | Authenticated — create recipe              |
+| PUT    | `/recipes/update/:id` | Owner — update recipe                      |
+| DELETE | `/recipes/delete/:id` | Owner — delete recipe                      |
+| GET    | `/health`             | Public — HTTP health check                 |
 
-| Method | Endpoint          | Access               | Description                    |
-| ------ | ----------------- | -------------------- | ------------------------------ |
-| POST   | `/users/register` | Public               | Register a new account         |
-| POST   | `/users/login`    | Public, rate limited | Authenticate and receive a JWT |
-
-### Recipes (Core MVP)
-
-| Method | Endpoint              | Access        | Description                                     |
-| ------ | --------------------- | ------------- | ----------------------------------------------- |
-| GET    | `/recipes`            | Public        | Retrieve community recipes with pagination      |
-| GET    | `/recipes/user`       | Authenticated | Retrieve the user's own recipes with pagination |
-| GET    | `/recipes/:id`        | Public        | Retrieve an individual recipe                   |
-| POST   | `/recipes/create`     | Authenticated | Create a recipe                                 |
-| PUT    | `/recipes/update/:id` | Recipe owner  | Update a recipe                                 |
-| DELETE | `/recipes/delete/:id` | Recipe owner  | Delete a recipe                                 |
-
-`GET /health` is a public HTTP server health check. The legacy `POST /recipes/save-recipe-of-the-day` route described in the original implementation is outside the core MVP; it is not presented as supported functionality.
-
-Protected endpoints expect an authorization header:
+Protected endpoints expect:
 
 ```http
 Authorization: Bearer YOUR_JWT_TOKEN
 ```
 
-### Response Codes
+The legacy `POST /recipes/save-recipe-of-the-day` route remains outside the MVP and requires review before supporting external recipe saving.
 
-| Status | Meaning                                                                                                                                                          |
-| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 200    | Successful retrieval, login, update or deletion                                                                                                                  |
-| 201    | Successful registration or recipe creation                                                                                                                       |
-| 400    | Invalid input covered by server validation, such as a malformed recipe ID, blank title, invalid ingredient or step arrays, invalid category or invalid image URL |
-| 401    | Missing or invalid authentication, or incorrect login credentials                                                                                                |
-| 404    | Resource or route not found; also used for non-owned recipe modification requests                                                                                |
-| 409    | Duplicate email registration                                                                                                                                     |
-| 429    | Login rate limit exceeded                                                                                                                                        |
-| 500    | Unexpected server error; the client receives a generic message                                                                                                   |
+**Response codes:** `200` success; `201` creation/registration; `400` invalid input or malformed recipe ID; `401` missing/invalid authentication or incorrect credentials; `404` missing resource or non-owned recipe modification; `409` duplicate email; `429` login rate limit; `500` unexpected server error with a generic client response.
 
 ## Database Design
 
-The application defines two primary Mongoose models: `User` and `Recipe`.
+The application uses two Mongoose models. One user can create many recipes; a recipe references its creator through `author`. This relationship enables personal recipe retrieval and ownership checks.
 
-### User
+| User field               | Description                                              |
+| ------------------------ | -------------------------------------------------------- |
+| `_id`                    | MongoDB identifier                                       |
+| `username`               | Required, trimmed display name                           |
+| `email`                  | Required, lowercase, unique in schema                    |
+| `password`               | bcrypt password hash                                     |
+| `role`                   | `user` (default) or `admin`; registration assigns `user` |
+| `favorites`              | Recipe ObjectId references; outside MVP                  |
+| `createdAt`, `updatedAt` | Mongoose timestamps                                      |
 
-| Field                    | Description                                                               |
-| ------------------------ | ------------------------------------------------------------------------- |
-| `_id`                    | MongoDB document identifier                                               |
-| `username`               | Required display name, stored trimmed                                     |
-| `email`                  | Required email, normalized to lowercase and declared unique in the schema |
-| `password`               | Stored bcrypt password hash                                               |
-| `role`                   | `user` or `admin`; defaults to `user`                                     |
-| `favorites`              | Array of recipe ObjectId references; outside the current MVP              |
-| `createdAt`, `updatedAt` | Mongoose timestamps                                                       |
+| Recipe field             | Description                                      |
+| ------------------------ | ------------------------------------------------ |
+| `_id`                    | MongoDB identifier                               |
+| `recipeTitle`            | Required, trimmed, non-blank                     |
+| `recipeCategory`         | Breakfast, Lunch, Dinner, Dessert, Soup or Snack |
+| `ingredients`, `steps`   | Non-empty arrays of non-blank strings            |
+| `recipeImage`            | Optional HTTP/HTTPS image URL                    |
+| `sourceType`             | Server assigns `typing` for manual entry         |
+| `author`                 | Required ObjectId reference to User              |
+| `createdAt`, `updatedAt` | Mongoose timestamps                              |
 
-Public registration assigns the `user` role. Administrative functionality is not part of this MVP.
-
-### Recipe
-
-| Field                    | Description                                                                                       |
-| ------------------------ | ------------------------------------------------------------------------------------------------- |
-| `_id`                    | MongoDB document identifier                                                                       |
-| `recipeTitle`            | Required, trimmed recipe name; blank titles are rejected                                          |
-| `recipeCategory`         | Breakfast, Lunch, Dinner, Dessert, Soup or Snack                                                  |
-| `ingredients`            | Non-empty array of non-blank ingredient strings                                                   |
-| `steps`                  | Non-empty array of non-blank preparation instruction strings                                      |
-| `recipeImage`            | Optional HTTP or HTTPS image URL                                                                  |
-| `sourceType`             | Set by the server to `typing` for manual entry; other classifications are outside the current MVP |
-| `author`                 | Required ObjectId reference to `User`                                                             |
-| `createdAt`, `updatedAt` | Mongoose timestamps                                                                               |
-
-### Recipe Data Transformation and Validation
-
-The MVP uses manual entry. Ingredients and preparation steps are entered one item per line in textareas, transformed into arrays of strings and stored in MongoDB. Meaningful punctuation, including commas inside an ingredient, is preserved.
-
-```text
-Textarea (multiline string)
-        │ textToArray()
-        ▼
-Array of strings (JSON request)
-        │ controller validation and Mongoose schema validation
-        ▼
-MongoDB
-        │ REST API response
-        ├── View: render ingredients as bullets and steps as a numbered list
-        └── Edit: arrayToText() converts arrays back into multiline strings
-```
-
-The frontend performs input checks and normalization to support the user. The backend validates raw ingredient and step arrays before Mongoose type casting, and Mongoose also applies schema validation where enabled. Client-side checks are not a substitute for server-side validation.
-
-### Relationships and Data Minimization
-
-One user can create many recipes. Each recipe references its creator through the `author` field. The relationship supports personal recipe retrieval and ownership checks.
-
-When retrieving a single recipe, the controller uses Mongoose `populate()` with a field selection:
+Administrative functionality is outside the MVP. When retrieving a single recipe, the controller uses:
 
 ```javascript
 const recipe = await Recipe.findById(id).populate('author', 'username');
 ```
 
-This resolves the author reference while limiting the returned author fields to the username and the identifier included by default. It avoids exposing the author's email and password hash in that populated response.
+This returns the author's username and default identifier, not their email or password hash.
+
+### Data Transformation and Validation
+
+```text
+Multiline textarea
+       │ textToArray()
+       ▼
+Array of strings (JSON)
+       │ Controller and Mongoose schema validation
+       ▼
+MongoDB
+       │ API response
+       ├── View: ingredient bullets, numbered steps
+       └── Edit: arrayToText() restores multiline text
+```
+
+Blank lines are removed while meaningful punctuation, including ingredient commas, is preserved. The frontend performs input checks and normalization; the backend validates raw ingredient/step arrays before Mongoose casting and rejects invalid input, including blank titles, malformed IDs, invalid categories and image URLs. Client-side checks are not a substitute for server-side validation.
 
 ## Authentication, Authorization and Security
 
-The application implements a custom authentication workflow using bcrypt, signed JWTs and Express middleware.
+- **Registration:** Checks required fields, types, email format and length, trims usernames, normalizes emails to lowercase and rejects duplicates. New passwords require at least 15 Unicode code points and at most 72 UTF-8 bytes. Passwords are hashed using bcrypt; existing accounts can still log in with their correct password.
+- **Login and JWT verification:** Correct credentials return a signed JWT valid for one hour. Protected routes verify Bearer format, signing algorithm, signature, expiration and required claims. Incorrect credentials return a generic `401` response.
+- **Ownership:** Update and delete operations match both the recipe ID and authenticated user ID in one database operation. Non-owned and nonexistent recipes return `404`. Updates enable Mongoose schema validators; invalid ObjectIds are rejected before database access.
+- **Frontend authentication:** ProtectedRoute and token utilities handle missing, malformed and expired tokens. A reusable protected-request `401` handler clears the rejected token and redirects to login if that token is still stored. Token decoding in the browser is not signature verification.
+- **Rate limiting:** Login is configured for 10 unsuccessful requests per client IP within a 15-minute window using an in-memory store; successful requests are excluded from the final count and excess attempts receive `429`. Enforcement was observed in development and production; correct separation of production client counters has not been established.
+- **Logout:** Clears the browser token and updates navigation, but does not revoke an issued JWT on the server.
+- **Configuration and errors:** Required backend environment variables are checked at startup; sensitive password/token logging was removed and error responses sanitized.
 
-**Registration.** The server validates required fields and input types, normalizes usernames and email addresses, checks email format and length, requires a minimum of 15 password characters for new accounts, rejects passwords exceeding 72 UTF-8 bytes, checks for duplicate emails and hashes the password before saving the user.
+These are implemented safeguards, not a production security audit.
 
-**Login and token verification.** The server compares the supplied password with the stored hash and, on success, returns a signed JWT valid for one hour. Protected routes use middleware to verify the Bearer token format, expected signing algorithm, signature, expiration and required claims. Incorrect credentials receive a generic login error message.
+## Development Workflow and Deployment
 
-**Access control.** Recipe updates and deletions match both the recipe ID and the authenticated user's ID in a single database operation. Non-owned and nonexistent recipes return the same `404` response for these operations. Update operations also enable Mongoose schema validation. Invalid MongoDB recipe identifiers are rejected before database access.
+The December 2026 refinement improves the existing application rather than rewriting it. I worked incrementally with task identifiers: identify the issue, define expected behaviour, implement, test, fix and retest, commit, deploy and verify.
 
-**Frontend authentication.** A reusable protected route component and token validation utilities handle missing, malformed and expired tokens during navigation. Protected recipe requests use a reusable handler for `401` responses: when the rejected token is still the stored token, the client clears it and redirects to login. Frontend token decoding is not a substitute for backend signature verification or authorization.
+| Component  | Production configuration                                                                                  |
+| ---------- | --------------------------------------------------------------------------------------------------------- |
+| Frontend   | [Netlify](https://myrecipesaregood.netlify.app/) — automatic publishing from `prisca`                     |
+| Backend    | [Render HTTP health endpoint](https://myrecipes-753k.onrender.com/health) — manually triggered deployment |
+| Database   | MongoDB Atlas — dedicated production database and scoped database credentials                             |
+| Repository | [pris1/MyRecipes](https://github.com/pris1/MyRecipes), development branch `prisca`                        |
 
-**Login rate limiting.** The login endpoint applies a per-client rate limit of 10 unsuccessful requests in a 15-minute window using an in-memory store. Successful requests are excluded from the count. Requests over the limit receive `429` responses.
+### Environment Separation
 
-**Logout.** Logging out clears the token from browser storage and updates navigation. It does not revoke a previously issued token on the server.
+| Environment       | Frontend API URL (`VITE_API_URL`)     | Database         |
+| ----------------- | ------------------------------------- | ---------------- |
+| Local development | `http://localhost:4000`               | `myrecipes_test` |
+| Production        | `https://myrecipes-753k.onrender.com` | `MyRecipes`      |
 
-**Configuration and error handling.** The refinement work removed sensitive password and token logging, sanitized backend error responses and added startup checks for missing required environment variables.
+Dedicated database service accounts restrict access to the respective environment's recipe and user collections. These are separate from application user accounts. Production credentials and JWT secrets remain on the backend, not in frontend environment variables or version control.
 
-These are implemented safeguards, not a claim that the application has completed a production security assessment.
+### Examples of Debugging and Release Verification
 
-## Development Workflow
+- **29 December — API URL fix (commit `3966593`):** Community Recipes failed in production because the component requested `localhost:4000`. I identified the failure in Chrome DevTools, replaced the hard-coded URL with `import.meta.env.VITE_API_URL`, checked all of `client/src` for remaining localhost references, built the client and verified the Netlify deployment.
+- **30 December — SPA routing fix (commit `2180086`):** Direct links returned Netlify 404 pages even though in-app React Router navigation worked. I added `client/public/_redirects` with the rule `/*    /index.html    200`, confirmed it was copied into `client/dist` during the successful build, pushed the fix and verified the published Netlify deployment. Direct links to login, register and community recipes now open correctly.
 
-The original project was developed in 2025. The December 2026 refinement work focuses on improving the existing implementation rather than rewriting the application.
-
-During the December 2026 refinement, I worked incrementally on the existing application using task identifiers and focused changes. The workflow was:
-
-1. **Identify the problem or requirement:** Review existing functionality and identify areas requiring improvement.
-2. **Define expected behaviour:** Predict the expected outcomes and prepare positive and negative test scenarios.
-3. **Implement the solution:** Make focused changes to the frontend, backend or database model. This included analysing and improving the existing update and delete functionality.
-4. **Test the implementation:** Perform manual API, browser functional, authorization and data-validation tests using Thunder Client, Chrome DevTools and direct model checks as appropriate.
-5. **Fix and retest:** Investigate unexpected behaviour, correct identified issues and retest affected functionality.
-6. **Commit changes:** Track related changes with Git and GitHub and use descriptive, task-linked commit messages.
-7. **Deploy and verify:** Deploy the frontend and backend and verify core functionality in the live environment.
-
-The first six steps were applied during the MVP refinement. Live deployment verification is pending. This project gave me practical experience in debugging, data transformation, scenario-based testing, version control and improving an existing codebase.
+These changes provided practical experience in debugging, data transformation, scenario-based testing, version control, environment configuration and deployment.
 
 ## Testing and Verification
 
-Testing was conducted manually using a separate local test database. I defined test scenarios, predicted the expected behaviour, executed the tests and compared actual responses with expected outcomes.
+Testing combined local development checks, live browser-based functional tests and direct API checks against both Express environments. Local security tests were performed on 29 December 2026; selected production security tests were repeated on 30 December using the deployed Render API.
 
-### Testing Approach
+I used manual API tests (Thunder Client), browser checks and request inspection (Chrome DevTools), direct model validation, positive/negative scenarios, password boundary checks, integration testing, regression retesting and smoke checks, comparing actual behaviour with expected results.
 
-| Technique                         | Application in MyRecipes                                                                                    |
-| --------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Positive testing                  | Valid registration, login and recipe operations                                                             |
-| Negative testing                  | Invalid credentials, invalid inputs, missing tokens and unauthorized requests                               |
-| Boundary-value checks             | Password length limits                                                                                      |
-| Manual API testing                | Sending REST requests and checking HTTP status codes and responses in Thunder Client                        |
-| Frontend functional testing       | Checking forms, navigation, recipe cards and CRUD through the browser                                       |
-| Backend and authorization testing | Checking controller validation, authenticated endpoints and recipe ownership                                |
-| Schema validation checks          | Checking Mongoose model validation for ingredient and step arrays                                           |
-| Integration testing               | Exercising recipe workflows across React, Express and MongoDB                                               |
-| Regression checks                 | Retesting affected functionality after changes                                                              |
-| Smoke checks                      | Checking builds, application startup and basic functionality during refinement; repeat for the live release |
+### Selected Results from the Refinement
 
-Chrome DevTools was also used for browser-side testing and debugging, including examining request/response behaviour and authentication state. These activities were manual checks rather than an automated test suite or formal security assessment.
+| Area                                        | Observed result                                                                                                                                            |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Registration and login                      | Valid registration `201`, login `200`; invalid email, missing/empty fields, non-text inputs and password length violations `400`; duplicate email `409`    |
+| Email normalization and invalid credentials | Uppercase email login succeeds; wrong password and unregistered email return generic `401`                                                                 |
+| CRUD and recipe details                     | Created, read, updated and deleted recipes; public details accessible without authentication                                                               |
+| Array validation and formatting             | Empty, blank or invalid ingredient/step arrays rejected; direct Mongoose model checks; ingredient commas preserved, blank lines removed and steps numbered |
+| Recipe IDs                                  | Malformed ID `400`; valid but nonexistent ID `404`                                                                                                         |
+| Protected navigation and logout             | Unauthenticated users redirected; logout returns user to login                                                                                             |
+| Startup configuration                       | Missing required environment variables prevent startup                                                                                                     |
 
-### Selected Observed Test Results
+Blank-title and image-URL validation are implemented in create/update controllers; complete API-level coverage across both operations is not claimed.
 
-The following are examples recorded during the refinement work:
+### Direct Backend Security Tests — Development and Production
 
-| Area                                   | Observed result                                                                                                                      |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Valid registration and login           | `201` and `200` respectively                                                                                                         |
-| Invalid registration inputs            | `400` for invalid email, missing/empty fields, non-text inputs and password length violations                                        |
-| Duplicate registration                 | Duplicate email rejected (`409`)                                                                                                     |
-| Email normalization                    | Login succeeds using an uppercase version of the registered email                                                                    |
-| Incorrect credentials (Thunder Client) | Generic `401` responses for an existing test account with a wrong password and for an unregistered email                             |
-| Protected API requests                 | Missing or malformed authentication rejected                                                                                         |
-| Repeated failed login attempts         | `429` after the configured limit                                                                                                     |
-| Core CRUD workflow                     | Created, retrieved, updated and deleted recipes using the application and API checks                                                 |
-| Recipe ownership                       | Owner-scoped modification works; non-owner modification requests are rejected                                                        |
-| Recipe array validation                | Empty, blank or invalid ingredient/step array inputs tested and rejected                                                             |
-| Recipe field validation                | Blank titles and invalid image URLs rejected with `400` in the reported checks                                                       |
-| Ingredient and step formatting         | Commas within an ingredient are preserved; blank lines are removed; ingredients appear as bullets and instructions as numbered steps |
-| Schema validation                      | Ingredient and step array validation checked directly with Mongoose models                                                           |
-| Recipe identifiers                     | Invalid IDs return `400`; a valid but nonexistent ID returns `404`                                                                   |
-| Public recipe details                  | Existing recipe can be retrieved without authentication                                                                              |
-| Frontend navigation and logout         | Protected pages redirect unauthenticated visitors; logout returns the user to the login page                                         |
-| Startup configuration                  | Missing required environment variables prevent startup                                                                               |
+Thunder Client requests were sent to the local backend and the deployed Render API using two test accounts and disposable recipes in their respective databases. JWT checks used `GET /recipes/user`; rate limiting was tested on `POST /users/login`.
 
-These observations describe selected manual checks, not exhaustive test coverage. Final live smoke testing and dependency and deployment verification remain pending. A dedicated accessibility review is outside the current MVP.
+| Scenario                                            | Expected                                                  | Local (29 Dec)                     | Production (30 Dec)                                                                                              |
+| --------------------------------------------------- | --------------------------------------------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Non-owner PUT to existing recipe                    | `404`                                                     | Passed                             | Passed                                                                                                           |
+| Non-owner DELETE of same recipe                     | `404`                                                     | Passed                             | Passed                                                                                                           |
+| GET after unauthorized modification attempts        | `200`, original recipe intact                             | Passed, checked after each attempt | Passed, checked after both attempts                                                                              |
+| Owner PUT                                           | `200`                                                     | Passed                             | Not repeated via direct API; live UI update passed                                                               |
+| Owner DELETE                                        | `200`                                                     | Passed                             | Passed                                                                                                           |
+| GET after owner deletion                            | `404`                                                     | Passed                             | Passed                                                                                                           |
+| Personal recipes without JWT                        | `401`, no token provided                                  | Passed                             | Passed                                                                                                           |
+| Personal recipes with malformed JWT                 | `401`, invalid token                                      | Passed; `JsonWebTokenError` logged | Passed; `JsonWebTokenError` logged                                                                               |
+| Personal recipes with expired JWT                   | `401`                                                     | Passed; `TokenExpiredError` logged | Not repeated                                                                                                     |
+| Repeated failed logins                              | `429` at limit                                            | Passed                             | Passed; zero remaining attempts and reset headers observed                                                       |
+| Separate rate-limit counters across client networks | One client's lockout must not block an independent client | Not tested                         | Inconclusive: phone also received the rate-limit message; independent network path was not verified conclusively |
 
-See [Testing and Review Findings](docs/testing-and-review.md) for the recorded baseline review. The development commit history documents subsequent fixes.
+In production, creating the disposable recipe also returned `201`. Its original title and contents remained intact after both non-owner requests; owner deletion returned `200` and a subsequent GET returned `404`. The test recipe was removed without intentionally altering the eight demo recipes.
 
-## Responsive Design and Accessibility
+The production rate-limit response showed a quota of 10 requests, a 900-second window and zero remaining requests. A follow-up test through an independent mobile network could not be completed. The observed enforcement does not establish correct per-client isolation or verify the exact Render proxy chain.
 
-The original wireframes and current interface are primarily designed for desktop use. Dedicated responsive layout improvements, semantic HTML improvements and accessibility verification (including form labels, keyboard navigation and colour contrast) are planned future improvements and were not completed as part of this MVP.
+### Production MVP Verification — 29–30 December 2026
 
-## Known Limitations and Remaining Release Work
+| Test                                  | Observed result                                                                                                                  |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Open application, register and log in | Production application and demo accounts work                                                                                    |
+| My Recipes                            | Each account shows its own collection                                                                                            |
+| Create and read recipe                | Newly created recipe appears; full details show image, title, category, ingredients, steps and author                            |
+| Update own recipe                     | Corrected title displayed after saving                                                                                           |
+| Delete own disposable recipe          | Removed; collection and pagination reflect deletion on refresh                                                                   |
+| Public community browsing             | Eight demo recipes across three pages (3 / 3 / 2), without logging in                                                            |
+| Next and Previous                     | Both directions work; boundary buttons disabled on first/last page                                                               |
+| View another user's recipe            | Accessible while signed in; community cards have no Edit or Delete controls                                                      |
+| Logout                                | Login/register navigation restored; public browsing remains available                                                            |
+| Direct links (30 December)            | Login, register and community routes load after the Netlify routing fix; recipes appeared after an initial delay without refresh |
 
-- Pagination is implemented. Search and more comprehensive pagination checks (including bounded parameters and result counts) are outside the verification completed for this MVP.
-- Frontend API URLs, cross-origin configuration and production environment settings require final deployment verification.
-- JWTs are stored in browser `localStorage`, which is readable by scripts running on the page. Logout is local rather than server-side token revocation.
-- Login rate limit counts are held in memory and reset on server restart. Deployment behind a reverse proxy requires verified configuration.
-- Favorites is hidden from the navigation. Favorites and Recipe of the Day are unfinished features outside the agreed MVP.
-- The interface is desktop-focused; responsiveness, semantic HTML improvements and accessibility verification are future work.
-- Dependency audit findings, final live smoke testing, database readiness checks and deployment configuration need further attention.
-- Verification to date is manual and does not constitute a complete automated regression suite or a production security audit.
+The listed user-facing checks passed. The direct-link verification does not separately establish refresh behaviour or the cause of the initial recipe-loading delay.
 
-## Future Improvements
+### Build, Startup and Dependency Checks
 
-Potential improvements beyond the completed core MVP include:
+- Frontend production builds succeeded after the API URL and SPA routing fixes.
+- Backend dependencies were updated, including bcrypt 6 and Mongoose 9. The reported backend production-dependency audit (`npm audit --omit=dev`) returned zero known vulnerabilities at the time of the check.
+- Render deployed backend commit `0253633` with zero vulnerabilities reported during installation; the server started, connected to the database and responded to its HTTP health check.
 
-- Responsive layouts for different screen sizes.
-- Better semantic HTML and a dedicated accessibility review.
-- Automated unit, integration and end-to-end testing.
-- Search and more comprehensive pagination checks.
-- Session-management improvements and database readiness checks.
-- Favorites, image uploads and recipe import from external sources.
-- Recipe recommendations and automated recipe extraction.
+The dependency audit covers known advisories within its scope, not application security. Testing is manual and selected, rather than exhaustive or an automated regression suite. See [Testing and Review Findings](docs/testing-and-review.md) for the recorded baseline review; subsequent fixes are documented in the commit history.
 
-These are future possibilities, not currently supported MVP features.
+## Known Limitations and Future Improvements
 
-## Documentation and Demo Photography
+| Area                                | Remaining work                                                                                                                                                                                                                                               |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Responsive design and accessibility | Desktop-focused interface; improve responsive layouts, semantic HTML, form labels, keyboard navigation and colour contrast, then verify accessibility                                                                                                        |
+| Search and pagination               | Add search and review bounded pagination parameters and filtered result counts; basic forward/backward pagination works                                                                                                                                      |
+| Session management                  | JWTs are stored in browser `localStorage`, readable by page scripts; implement improved session management and consider server-side revocation                                                                                                               |
+| Rate limiting                       | In-memory counters reset on restart; production blocks repeated attempts, but a second device also reported a lockout. Verify the independent network path, counter partitioning and Render reverse-proxy configuration before claiming per-client isolation |
+| External functionality              | Favorites, Recipe of the Day and external recipe saving are not MVP requirements; review legacy save endpoint before enabling it                                                                                                                             |
+| Maintenance                         | Add database readiness checks, continue dependency and configuration monitoring and review repository secrets                                                                                                                                                |
+| Backend observations                | Mongoose warns about deprecated `new: true` update option; an earlier `SyntaxError` log was not investigated                                                                                                                                                 |
+| Testing and security                | Add automated unit, integration and end-to-end testing; dedicated production security and accessibility reviews have not been completed                                                                                                                      |
+| Loading feedback                    | Provide clearer feedback while the first recipe request is pending                                                                                                                                                                                           |
+| Additional features                 | Image uploads, external recipe imports, recommendations and automated extraction                                                                                                                                                                             |
 
-The `docs/` directory contains the baseline testing and review findings. The development commit history records incremental fixes.
+These are future improvements, not claims of currently supported functionality.
 
-The six demo recipes were entered manually into the local application. The recipe text is sample content for the demonstration. Their photographs are sourced from Unsplash under the free Unsplash licence:
+## Demo Data and Photo Credits
+
+The live demo contains eight manually entered sample recipes across two fictitious demo accounts (six and two), created through the recipe entry workflow. The sample recipe text illustrates the application rather than representing real community users.
+
+The original six recipe photos were sourced from Unsplash:
 
 - Pancakes with strawberries — [Yulia Khlebnikova](https://unsplash.com/photos/pancakes-with-strawberry-on-white-ceramic-plate-Aa4p91tib58).
 - Grilled chicken salad — [Shoeib Abolhassani](https://unsplash.com/photos/grilled-chicken-pieces-served-with-fresh-salad-and-vegetables-KqdeNDVdngU).
-- Beef stew with herb dumplings (illustrative beef stew photograph) — [Eric Zhu](https://unsplash.com/photos/beef-stew-served-on-dish-a-gPTenlS0U).
+- Beef stew with herb dumplings (illustrative beef stew photo) — [Eric Zhu](https://unsplash.com/photos/beef-stew-served-on-dish-a-gPTenlS0U).
 - Crispy vegetable samosas — [Iqbal Pohan](https://unsplash.com/photos/crispy-samosas-are-artfully-displayed-with-sauce-S6Jjml1YdB8).
 - Carrot cake with cream cheese frosting — [Sofia Lasheva](https://unsplash.com/photos/a-delicious-carrot-cake-with-cream-cheese-frosting-and-nuts-32JVXRNA-z8).
 - Sweet potato and red bean stew — [Svitlana](https://unsplash.com/photos/a-bowl-of-food-VAbBclifmvY).
 
-The photos illustrate the demo recipes and are not presented as my own food photography.
-
-## Deployment
-
-The intended deployment setup uses Netlify for the React frontend, Render for the Express backend and MongoDB Atlas for the database.
-
-Before public release, verify repository history for sensitive credentials, configure the production environment and allowed frontend origin, and test the deployed registration, login and CRUD workflows. Demo recipes will need to be recreated or safely transferred to the separate live database. Live demo links will be added after the release checks have been completed.
-
-The current MVP runs locally and is not presented as a production-audited application.
+The exact source pages and photographer credits for the two additional photos (Blueberry and Granola Yogurt Bowl; Mediterranean Pasta with Spinach and Olives) still need to be recorded. The photographs illustrate the recipes and are not presented as my own work.
 
 ## Author
 
