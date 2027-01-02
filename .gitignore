@@ -1,2 +1,13 @@
 node_modules
 .env
+
+# Environment configuration
+.env.*
+!.env.example
+
+# Archives and diagnostic files
+*.zip
+*.rar
+*.7z
+*.stackdump
+*.log

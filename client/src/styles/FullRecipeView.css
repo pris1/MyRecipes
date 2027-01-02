@@ -5,38 +5,26 @@
   padding: 2rem;
   max-width: 900px;
   margin: 0 auto;
+  font-family: Arial, sans-serif; /* Adds a clean font for the recipe */
 }
 
+/* Grid layout for recipe content */
 .recipe-grid {
   display: grid;
   grid-template-columns: 1fr 2fr;
   gap: 2rem;
   align-items: start;
+  margin-top: 2rem;
 }
 
+/* Left Column (Image and buttons) */
 .left-column {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-/* Styling for the label/heading (e.g., Category, Ingredients, etc.) */
-.recipe-content .label {
-  font-weight: bold; /* Makes the label bold */
-  margin-bottom: 0.5rem;
-  font-size: 1.1rem;
-  color: #333;
-}
-
-/* Styling for the content text (e.g., Category value, Ingredients, etc.) */
-p {
-  font-size: 16px;
-  line-height: 0.1; /* Adjust line-height for better readability */
-  color: #444;
-  margin: 0.2rem 0;
-  font-weight: normal; /* Ensures the content text is not bold */
-}
-
+/* Styling for the recipe image */
 .image {
   width: 100%;
   max-width: 300px;
@@ -44,46 +32,126 @@ p {
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
+/* Right Column (Recipe details) */
 .right-column {
   text-align: left;
+  max-width: 100%;
 }
 
+/* Field styling for each section (Ingredients, Steps, etc.) */
 .field {
-  margin-bottom: 2px;
+  margin-bottom: 1rem; /* Space between sections */
 }
 
 .label {
   font-weight: bold;
   font-size: 1.1rem;
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.5rem;
   color: #333;
 }
 
-/* Align buttons in a single row */
-.button-group {
-  display: flex;
-  gap: 0.8rem; /* Space between buttons */
-  justify-content: flex-start; /* Align buttons to the left */
-  margin-top: 1rem;
+/* Styling for the content text (e.g., Category value, Ingredients, etc.) */
+p {
+  font-size: 16px;
+  line-height: 1.6; /* Adjust line-height for better readability */
+  color: #444;
+  margin: 0.3rem 0;
+  font-weight: normal; /* Ensures the content text is not bold */
 }
 
-/* Individual button colors */
+/* Ingredients list styling */
+ul {
+  padding-left: 20px; /* Indentation for ingredients */
+  margin: 0;
+}
+
+ul li {
+  margin-bottom: 8px;
+  font-size: 16px;
+  color: #555;
+}
+
+/* Steps list styling */
+ol {
+  padding-left: 20px; /* Indentation for steps */
+  margin: 0;
+}
+
+ol li {
+  margin-bottom: 8px;
+  font-size: 16px;
+  color: #555;
+}
+
+/* Card-like container for Ingredients and Steps */
+.card {
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.card .label {
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.card ul,
+.card ol {
+  padding-left: 20px; /* Indentation for ingredients/steps */
+  margin: 0;
+}
+
+.card li {
+  margin-bottom: 8px;
+  font-size: 16px;
+  color: #555;
+}
+
+/* Styling for the action buttons (Edit, Delete, Back) */
+.button-group {
+  display: flex;
+  gap: 1rem; /* Space between buttons */
+  justify-content: flex-start; /* Align buttons to the left */
+  margin-top: 2rem;
+}
+
 .edit-button,
 .delete-button,
 .back-to-home-button {
   font-size: 14px;
-  padding: 4px 10px;
+  padding: 6px 12px;
   border: 1px solid #999;
-  background-color: transparent; /* No background color */
-  background-color: #e00543;
+  background-color: #e00543; /* Red background for action buttons */
+  color: white;
   cursor: pointer;
   border-radius: 4px;
   text-decoration: none;
-  width: 60px;
-  margin-right: 10px;
+  transition: background-color 0.3s ease;
 }
 
-/* Hover effect for buttons */
-button:hover {
-  opacity: 0.9;
+.edit-button:hover,
+.delete-button:hover,
+.back-to-home-button:hover {
+  background-color: #c00437; /* Darker red for hover effect */
+}
+
+/* Back-to-home button style */
+.back-to-home-button {
+  background-color: #007bff; /* Blue background for Back button */
+}
+
+.back-to-home-button:hover {
+  background-color: #0056b3; /* Darker blue on hover */
+}
+
+/* Responsive Layout */
+@media (max-width: 768px) {
+  .recipe-grid {
+    grid-template-columns: 1fr; /* Stack the columns for mobile devices */
+  }
 }

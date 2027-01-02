@@ -8,7 +8,7 @@ function CommunityRecipesFromAllUsers() {
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [searchQuery, setSearchQuery] = useState('');
-  const apiUrl = 'http://localhost:4000';
+  const apiUrl = import.meta.env.VITE_API_URL;
   const navigate = useNavigate(); // Hook for navigation
 
   function handleChange(recipe) {
@@ -27,7 +27,10 @@ function CommunityRecipesFromAllUsers() {
       setRecipes(res.data.retrievedRecipes);
       setTotalPages(res.data.totalPages);
     } catch (error) {
-      console.error('Error fetching recipes:', error);
+      console.error(
+        'Error fetching recipes:',
+        error?.response?.status ?? 'Request failed',
+      );
     }
   }
 

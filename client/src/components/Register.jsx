@@ -11,7 +11,6 @@ function Register() {
   const [message, setMessage] = useState('');
 
   const apiUrl = import.meta.env.VITE_API_URL;
-  console.log('API URL:', apiUrl);
 
   const navigate = useNavigate();
 
@@ -73,8 +72,10 @@ function Register() {
         navigate('/login');
       }, 2000);
     } catch (error) {
-      console.error('Full error:', error);
-      console.error('Error toJSON:', error.toJSON?.());
+      console.error(
+        'Registration failed:',
+        error?.response?.status ?? 'Request failed',
+      );
 
       if (error.response?.status === 409) {
         setMessage('User already exists. Please login.');
